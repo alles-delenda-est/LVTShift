@@ -195,3 +195,38 @@ LYON_EXTRA_MUROS = [
     ("69293", "Sathonay-Village", "69"),
     ("69296", "Solaize", "69"),
 ]
+
+# Lille (59350) + its 18 bordering communes (geo.api.gouv.fr, 2026-12-01).
+LILLE_PREMIERE_COURONNE = [
+    ("59009", "Villeneuve-d'Ascq", "59"),
+    ("59128", "Capinghem", "59"),
+    ("59195", "Englos", "59"),
+    ("59196", "Ennetières-en-Weppes", "59"),
+    ("59220", "Faches-Thumesnil", "59"),
+    ("59328", "Lambersart", "59"),
+    ("59346", "Lezennes", "59"),
+    ("59350", "Lille", "59"),
+    ("59356", "Lompret", "59"),
+    ("59360", "Loos", "59"),
+    ("59368", "La Madeleine", "59"),
+    ("59378", "Marcq-en-Barœul", "59"),
+    ("59410", "Mons-en-Barœul", "59"),
+    ("59457", "Pérenchies", "59"),
+    ("59470", "Prémesques", "59"),
+    ("59507", "Ronchin", "59"),
+    ("59527", "Saint-André-lez-Lille", "59"),
+    ("59566", "Sequedin", "59"),
+    ("59648", "Wattignies", "59"),
+]
+
+# Brest Métropole (EPCI SIREN 242900314) — all 8 communes (geo.api.gouv.fr, 2026-12-01).
+BREST_METROPOLE = [
+    ("29011", "Bohars", "29"),
+    ("29019", "Brest", "29"),
+    ("29061", "Gouesnou", "29"),
+    ("29069", "Guilers", "29"),
+    ("29075", "Guipavas", "29"),
+    ("29189", "Plougastel-Daoulas", "29"),
+    ("29212", "Plouzané", "29"),
+    ("29235", "Le Relecq-Kerhuon", "29"),
+]

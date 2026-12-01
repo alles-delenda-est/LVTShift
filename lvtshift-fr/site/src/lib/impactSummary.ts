@@ -16,8 +16,12 @@ import { signedPct } from "@/lib/format";
  */
 export interface LegCounts {
   housesPayMore: number;
+  /** Territories that contain small buildings of 2–4 dwellings ("Condominium"). */
+  smallBuildingsAnalysable: number;
   /** Small buildings of 2–4 dwellings ("Condominium") paying less. */
   smallBuildingsPayLess: number;
+  /** Territories that contain large blocks of 5+ dwellings. */
+  blocksAnalysable: number;
   /** Large blocks of 5+ dwellings, where most flats are, paying less. */
   blocksPayLess: number;
   poorestAnalysable: number;
@@ -100,10 +104,14 @@ function legInputs(c: Commune, leg: SensitivityLeg): Inputs {
 
 function count(inputs: Inputs[]): LegCounts {
   const analysable = inputs.filter((i) => i.q1 != null && i.q5 != null);
+  const withSmall = inputs.filter((i) => i.small != null);
+  const withBlocks = inputs.filter((i) => i.block != null);
   return {
     housesPayMore: inputs.filter((i) => i.house != null && i.house > 0).length,
-    smallBuildingsPayLess: inputs.filter((i) => i.small != null && i.small < 0).length,
-    blocksPayLess: inputs.filter((i) => i.block != null && i.block < 0).length,
+    smallBuildingsAnalysable: withSmall.length,
+    smallBuildingsPayLess: withSmall.filter((i) => i.small! < 0).length,
+    blocksAnalysable: withBlocks.length,
+    blocksPayLess: withBlocks.filter((i) => i.block! < 0).length,
     poorestAnalysable: analysable.length,
     poorestPayLess: analysable.filter((i) => i.q1! < 0).length,
     poorestBelowRichest: analysable.filter((i) => i.q1! < i.q5!).length,
@@ -246,8 +254,11 @@ export function bothPayLessNote(communes: Commune[], gaps: QuintileGap[]): strin
   const total = (c: Commune | undefined, cat: string) =>
     c?.by_category.find((r) => r.category === cat)?.total_change_pct ?? null;
   const place = (name: string) =>
-    /extra-muros/.test(name) ? (/^Lyon/.test(name) ? "dans la couronne lyonnaise" : "dans la petite couronne")
-      : `à ${name}`;
+    /extra-muros/.test(name)
+      ? (/^Lyon/.test(name) ? "dans la couronne lyonnaise" : "dans la petite couronne")
+      : /première couronne|métropole/i.test(name)
+        ? `dans ${name}`
+        : `à ${name}`;
   const multiples = both
     .map((g) => ({ g, m: median(byKey.get(g.commune_key), "Vacant Land") }))
     .filter((x) => x.m != null && x.m > 0)

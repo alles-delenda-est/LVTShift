@@ -1281,16 +1281,30 @@ Same columns as above, payloads published since:
 | Lyon | 28.3 | +74.3 | +22.7 | −16.0 | +11.8 | −17.1 / +9.1 |
 | Paris extra-muros (petite couronne) | 35.1 | +40.2 | +12.8 | −35.5 | +28.4 | −7.9 / +2.1 |
 | Lyon extra-muros (Métropole hors Lyon) | 38.3 | +39.9 | 0.0 | −39.8 | −27.8 | −5.5 / −1.1 |
+| Lille | 37.2 | −7.6 | −20.8 | −20.7 | −75.8 | −2.7 / +6.7 |
+| Lille et première couronne (19 communes) | 38.0 | +11.7 | −12.9 | −27.5 | −63.0 | +2.6 / +8.9 |
+| Brest | 36.9 | +23.2 | −1.2 | −31.9 | −16.6 | −11.5 / +16.4 |
+| Brest et Brest métropole (8 communes) | 38.7 | −2.3 | −14.5 | −36.4 | −38.9 | −11.5 / +16.4 |
+| Bourg-en-Bresse *(2024 REI)* | 37.9 | +71.3 | +8.3 | −34.4 | +12.3 | +14.1 / +2.3 |
+| Angoulême | 38.9 | +7.2 | −21.2 | −53.2 | +2.9 | −12.1 / +11.6 |
+| Épernay | 39.2 | +43.4 | +0.5 | −44.2 | −20.7 | +12.1 / +25.9 |
+| Marboz *(2024 REI)* | 36.9 | +29.4 | −3.8 | −16.9 | −75.3 | — / — |
+| Gimont | 53.7 | −35.8 | −59.3 | −56.7 | −69.8 | — / — |
+| Équennes-Éramecourt *(8 DVF sales)* | 38.0 | −17.0 | — | — | — | — / — |
 
 - **The correction runs both ways.** Vacant land's share of the levy falls
   where building-plot sales had priced it above built land (Grenoble
   11.8 → 3.5 %, La Rochelle 13.1 → 10.5 %) and rises where they had priced it
   below (Annemasse 7.0 → 13.2 %, Paris 1.1 → 1.7 %; Villeurbanne's plot price
   was €141/m² against €1,229 now).
-- **Robust:** large blocks pay less everywhere; houses pay more in 10 of 13
-  territories; the poorest fifth fares better than the richest in 10 of the 11
-  with income groups. Villeurbanne remains the exception, narrower: the
-  poorest fifth +0.2 % (band −1.0 to +1.0 %) against −4.6 % for the richest.
+- **Robust (expanded to 23 territories / 221 unique communes in December
+  2026):** large blocks pay less in all 22 territories that have them
+  (Équennes-Éramecourt has none); houses pay more in 16 of 23 territories under
+  the central case (18 under the local variant); the poorest fifth fares better
+  than the richest in 16 of the 18 with income groups (exceptions: Villeurbanne
+  +0.2 % vs −4.6 %, and Bourg-en-Bresse +14.1 % vs +2.3 %). For Ain communes
+  whose 2025 REI is not yet published on OFGL (Bourg-en-Bresse, Marboz), the
+  baseline and unbuilt-tax loaders fall back to 2024.
 - **Moved most:** Grenoble's richest fifth (−9.0 → −0.4 %) and La Rochelle's
   (−3.5 → −0.6 %); PR #85 moved houses in the house-scale towns and the Lyon
   ring (Cahors +7.3 → +5.4 %, Figeac −3.5 → −5.6 %, La Rochelle

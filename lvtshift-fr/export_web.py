@@ -1597,7 +1597,7 @@ def build_territory_payload(territory_key: str, out_dir: str = "output") -> dict
                      "constantes sur son propre produit de TFPB (pas de taux "
                      "métropolitain unique). Les coûts indiqués sont ceux du "
                      "territoire ; les communes du panel qui en sont membres "
-                     "(Montreuil, Villeurbanne) gardent les leurs. "
+                     "(Montreuil, Villeurbanne, Lille, Brest) gardent les leurs. "
                      "Agrégats uniquement."),
         },
         "currency": "EUR",

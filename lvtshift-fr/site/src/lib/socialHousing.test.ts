@@ -54,9 +54,9 @@ describe("socialSummary", () => {
 
   // Reads site/public/data, like the build: a re-run that changes the
   // protections page's sentence fails here first.
-  it("matches the November 2026 payloads", () => {
+  it("matches the published payloads", () => {
     const communes = loadIndex().communes.map((c) => loadCommune(c.commune_key));
-    // land-only tax, vacant land at site value (PR #85): La Rochelle −31.8 %, Villeurbanne +6.7 %
-    expect(socialSummary(communes)).toEqual({ published: 10, payLess: 6, min: -31.8, max: 6.7 });
+    // 23 published territories (Dec 2026): 15 publish social-landlord totals, 11 pay less (−55.8 % to +6.7 %)
+    expect(socialSummary(communes)).toEqual({ published: 15, payLess: 11, min: -55.8, max: 6.7 });
   });
 });

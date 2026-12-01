@@ -200,20 +200,20 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
                   Dans l&apos;immeuble collectif, où vivent la plupart des
                   ménages, le sol est partagé entre de nombreux logements : il
                   paie moins dans {impact.blocksPayLess} territoires sur{" "}
-                  {impact.territories} dans le cas central, {alt.blocksPayLess}{" "}
+                  {impact.blocksAnalysable} dans le cas central, {alt.blocksPayLess}{" "}
                   dans la variante locale. Le petit immeuble de 2 à 4 logements,
                   souvent moins dense que ses voisins, paie moins dans{" "}
-                  {impact.smallBuildingsPayLess} territoires seulement dans le
-                  cas central.
+                  {impact.smallBuildingsPayLess} territoires sur{" "}
+                  {impact.smallBuildingsAnalysable} dans le cas central.
                 </>
               ) : (
                 <>
                   Dans l&apos;immeuble collectif, où vivent la plupart des
                   ménages, le sol est partagé : il paie moins dans{" "}
-                  {impact.blocksPayLess} territoires sur {impact.territories}. Le
+                  {impact.blocksPayLess} territoires sur {impact.blocksAnalysable}. Le
                   petit immeuble de 2 à 4 logements, souvent moins dense que ses
                   voisins, paie moins dans {impact.smallBuildingsPayLess}{" "}
-                  territoires seulement.
+                  territoires sur {impact.smallBuildingsAnalysable}.
                 </>
               )}
             </p>
@@ -245,19 +245,20 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
                   label="Immeuble collectif (5 logements ou plus)"
                   central={impact.blocksPayLess}
                   alt={alt?.blocksPayLess}
-                  of={impact.territories}
+                  of={impact.blocksAnalysable}
                 />
                 <CountRow
                   label="Petit immeuble (2 à 4 logements)"
                   central={impact.smallBuildingsPayLess}
                   alt={alt?.smallBuildingsPayLess}
-                  of={impact.territories}
+                  of={impact.smallBuildingsAnalysable}
                 />
               </ul>
               <p className="text-xs text-gris mt-4">
                 Les 20 % de ménages les plus modestes : {impact.poorestAnalysable}{" "}
-                territoires où le découpage par revenu est possible. Les deux
-                autres lignes : les {impact.territories} territoires.
+                territoires où le découpage par revenu est possible. Immeubles :{" "}
+                {impact.blocksAnalysable} territoires qui en comptent (sur{" "}
+                {impact.territories} au total).
               </p>
             </div>
 
