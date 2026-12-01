@@ -1430,17 +1430,31 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
 | Lyon | 28,3 | +74,3 | +22,7 | −16,0 | +11,8 | −17,1 / +9,1 |
 | Paris extra-muros (petite couronne) | 35,1 | +40,2 | +12,8 | −35,5 | +28,4 | −7,9 / +2,1 |
 | Lyon extra-muros (Métropole hors Lyon) | 38,3 | +39,9 | 0,0 | −39,8 | −27,8 | −5,5 / −1,1 |
+| Lille | 37,2 | −7,6 | −20,8 | −20,7 | −75,8 | −2,7 / +6,7 |
+| Lille et première couronne (19 communes) | 38,0 | +11,7 | −12,9 | −27,5 | −63,0 | +2,6 / +8,9 |
+| Brest | 36,9 | +23,2 | −1,2 | −31,9 | −16,6 | −11,5 / +16,4 |
+| Brest et Brest métropole (8 communes) | 38,7 | −2,3 | −14,5 | −36,4 | −38,9 | −11,5 / +16,4 |
+| Bourg-en-Bresse *(REI 2024)* | 37,9 | +71,3 | +8,3 | −34,4 | +12,3 | +14,1 / +2,3 |
+| Angoulême | 38,9 | +7,2 | −21,2 | −53,2 | +2,9 | −12,1 / +11,6 |
+| Épernay | 39,2 | +43,4 | +0,5 | −44,2 | −20,7 | +12,1 / +25,9 |
+| Marboz *(REI 2024)* | 36,9 | +29,4 | −3,8 | −16,9 | −75,3 | — / — |
+| Gimont | 53,7 | −35,8 | −59,3 | −56,7 | −69,8 | — / — |
+| Équennes-Éramecourt *(8 ventes DVF)* | 38,0 | −17,0 | — | — | — | — / — |
 
 - **La correction joue dans les deux sens.** La part du terrain nu dans le
   produit baisse là où les ventes de terrains à bâtir le plaçaient au-dessus du
   terrain bâti (Grenoble 11,8 → 3,5 %, La Rochelle 13,1 → 10,5 %) et monte là où
   elles le plaçaient en dessous (Annemasse 7,0 → 13,2 %, Paris 1,1 → 1,7 % ; le
   prix des terrains de Villeurbanne était de 141 €/m², contre 1 229 € désormais).
-- **Robuste :** les grands immeubles paient moins partout ; les maisons paient
-  davantage dans 10 territoires sur 13 ; le cinquième le plus modeste s'en sort
-  mieux que le plus aisé dans 10 des 11 territoires découpés par revenu.
-  Villeurbanne reste l'exception, plus étroite : le cinquième le plus modeste
-  +0,2 % (fourchette −1,0 à +1,0 %) contre −4,6 % pour le plus aisé.
+- **Robuste (panel élargi à 23 territoires / 221 communes uniques en décembre
+  2026) :** les grands immeubles paient moins dans les 22 territoires qui en
+  comptent (Équennes-Éramecourt n'en a pas) ; les maisons paient davantage dans
+  16 territoires sur 23 en cas central (18 en variante locale) ; le cinquième
+  le plus modeste s'en sort mieux que le plus aisé dans 16 des 18 territoires
+  découpés par revenu (exceptions : Villeurbanne +0,2 % contre −4,6 %, et
+  Bourg-en-Bresse +14,1 % contre +2,3 %). Pour les communes de l'Ain sans
+  exercice REI 2025 publié sur OFGL (Bourg-en-Bresse, Marboz), le modèle se
+  replie automatiquement sur l'exercice 2024.
 - **Ce qui bouge le plus :** le cinquième le plus aisé de Grenoble (−9,0 →
   −0,4 %) et de La Rochelle (−3,5 → −0,6 %) ; la PR #85 fait bouger les
   maisons des villes pavillonnaires et de la couronne lyonnaise (Cahors

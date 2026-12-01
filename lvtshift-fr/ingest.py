@@ -774,19 +774,24 @@ def _num(v):
 
 def _rei_baseline_split(cfg) -> dict:
     from config import BASELINE_MODEL as M
-    year = str(M["rei_year"])
+    target_year = int(M["rei_year"])
     wanted = ("E11", "WC75", "T29", "T29_1", "X503")
     vars_sql = ",".join(f'"{v}"' for v in wanted)
-    rei = {}
-    for r in _ofgl_records(SRC["ofgl_rei"], f'idcom="{cfg.insee_code}" and annee="{year}" '
-                                            f'and var in ({vars_sql})', "var,valeur"):
-        var = r.get("var")
-        if var in rei:
-            raise IngestUnavailable("REI", f"duplicate REI line {var} for {cfg.insee_code}")
-        rei[var] = _num(r.get("valeur"))
+    rei, year = {}, str(target_year)
+    for yr in (target_year, target_year - 1):
+        cand = {}
+        for r in _ofgl_records(SRC["ofgl_rei"], f'idcom="{cfg.insee_code}" and annee="{yr}" '
+                                                f'and var in ({vars_sql})', "var,valeur"):
+            var = r.get("var")
+            if var in cand:
+                raise IngestUnavailable("REI", f"duplicate REI line {var} for {cfg.insee_code}")
+            cand[var] = _num(r.get("valeur"))
+        if cand.get("E11") and cand["E11"] > 0:
+            rei, year = cand, str(yr)
+            break
     e11 = rei.get("E11")
     if not e11 or e11 <= 0:
-        raise IngestUnavailable("REI", f"no TFPB base (E11) {year} for {cfg.insee_code}")
+        raise IngestUnavailable("REI", f"no TFPB base (E11) {target_year} for {cfg.insee_code}")
     rates = {r.get("destinataire"): _num(r.get("taux_net")) for r in _ofgl_records(
         SRC["ofgl_base_fiscale"],
         f'idcom="{cfg.insee_code}" and exer="{M["rates_year"]}" and dispositif_fiscal="TFPB"',
@@ -864,39 +869,44 @@ def fetch_rei_unbuilt_replaced(cfg, layers=("Commune", "GFP"),
     Raises IngestUnavailable when the commune has no TFPNB line for the year
     (the caller then replaces nothing and says so).
     """
-    year = int(year or cfg.reference_year)
+    target_year = int(year or cfg.reference_year)
     wanted = sorted({v for spec in _TFPNB_LINES.values()
                      for v in (spec["base"], spec["amount"], *spec["tafnb_amount"])}
                     | set(_TAFNB_BASES))
     vars_sql = ",".join(f'"{v}"' for v in wanted)
-    rei = {}
-    try:
-        rows = _ofgl_records(SRC["ofgl_rei"], f'idcom="{cfg.insee_code}" and annee="{year}" '
-                                              f'and var in ({vars_sql})', "var,valeur")
-    except IngestUnavailable:
-        raise
-    except Exception as exc:     # any malformed answer: replace nothing, never crash
-        raise IngestUnavailable("REI", f"TFPNB for {cfg.insee_code}: "
-                                       f"{type(exc).__name__}: {exc}") from exc
-    if not isinstance(rows, list):
-        raise IngestUnavailable("REI", f"TFPNB for {cfg.insee_code}: malformed answer")
-    for r in rows:
-        var = r.get("var") if isinstance(r, dict) else None
-        if not isinstance(var, str) or var not in wanted:
-            raise IngestUnavailable("REI", f"unexpected REI row for {cfg.insee_code}")
-        if var in rei:
-            raise IngestUnavailable("REI", f"duplicate REI line {var} for {cfg.insee_code}")
-        raw = r.get("valeur")
-        val = _num(raw)
-        # a missing value is an absent line; text, NaN or infinity is a bad
-        # answer, never silently read as zero
-        if raw is not None and val is None:
-            raise IngestUnavailable("REI", f"non-numeric REI line {var} for {cfg.insee_code}")
-        if val is not None and val < 0:
-            raise IngestUnavailable("REI", f"negative REI line {var} for {cfg.insee_code}")
-        rei[var] = val or 0.0
+    rei, year = {}, target_year
+    for yr in (target_year, target_year - 1):
+        try:
+            rows = _ofgl_records(SRC["ofgl_rei"], f'idcom="{cfg.insee_code}" and annee="{yr}" '
+                                                  f'and var in ({vars_sql})', "var,valeur")
+        except IngestUnavailable:
+            raise
+        except Exception as exc:     # any malformed answer: replace nothing, never crash
+            raise IngestUnavailable("REI", f"TFPNB for {cfg.insee_code}: "
+                                           f"{type(exc).__name__}: {exc}") from exc
+        if not isinstance(rows, list):
+            raise IngestUnavailable("REI", f"TFPNB for {cfg.insee_code}: malformed answer")
+        cand = {}
+        for r in rows:
+            var = r.get("var") if isinstance(r, dict) else None
+            if not isinstance(var, str) or var not in wanted:
+                raise IngestUnavailable("REI", f"unexpected REI row for {cfg.insee_code}")
+            if var in cand:
+                raise IngestUnavailable("REI", f"duplicate REI line {var} for {cfg.insee_code}")
+            raw = r.get("valeur")
+            val = _num(raw)
+            # a missing value is an absent line; text, NaN or infinity is a bad
+            # answer, never silently read as zero
+            if raw is not None and val is None:
+                raise IngestUnavailable("REI", f"non-numeric REI line {var} for {cfg.insee_code}")
+            if val is not None and val < 0:
+                raise IngestUnavailable("REI", f"negative REI line {var} for {cfg.insee_code}")
+            cand[var] = val or 0.0
+        if any(cand.get(_TFPNB_LINES[k]["base"]) for k in _TFPNB_LINES):
+            rei, year = cand, yr
+            break
     if not any(rei.get(_TFPNB_LINES[k]["base"]) for k in _TFPNB_LINES):
-        raise IngestUnavailable("REI", f"no TFPNB base {year} for {cfg.insee_code}")
+        raise IngestUnavailable("REI", f"no TFPNB base {target_year} for {cfg.insee_code}")
     tafnb_base = sum(rei.get(v, 0.0) for v in _TAFNB_BASES)
     # The art. 1396 surcharge on building land raises the commune's base but
     # neither the EPCI's nor the TAFNB's, so it would be counted as farmland.

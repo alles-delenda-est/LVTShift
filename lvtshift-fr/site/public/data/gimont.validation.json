@@ -1,0 +1,31 @@
+{
+  "commune_key": "gimont",
+  "insee": "32147",
+  "name": "Gimont",
+  "departement": "32",
+  "checks": [
+    {
+      "benchmark": "Part du foncier dans la valeur (ancrage national)",
+      "independence": "independent",
+      "model_land_share_pct": 62.7,
+      "band": [
+        40.0,
+        65.0
+      ],
+      "within_band": true,
+      "status": "ok",
+      "note": "Ancrage INSEE (patrimoine économique national, fin 2023) : terrains bâtis ≈ 51 % de la valeur terrains + logements, 44 % pour les seuls ménages ; bande élargie (cœurs denses plus haut). Pas de cible par commune."
+    },
+    {
+      "benchmark": "Carte du bâti (cadastre DGFiP vs BD TOPO)",
+      "independence": "data-quality",
+      "cadastre_built_share_pct": 60.8,
+      "model_built_share_pct": 57.9,
+      "n_parcels_cadastre": 3885,
+      "n_buildings_cadastre": 4501,
+      "gap_pt": 2.9,
+      "status": "ok",
+      "note": "Accord entre deux cartes du bâti d'agences différentes ; contrôle qualité de l'entrée 'bâti', pas de la valorisation."
+    }
+  ]
+}

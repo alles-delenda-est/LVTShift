@@ -340,6 +340,24 @@ LYON = CommuneConfig(
     activity_land_ratio=ACTIVITY_LAND_RATIO_LYON,
     sub_codes=tuple(f"6938{n}" for n in range(1, 10)), key="lyon")
 
+# Additional communes & territories from the comparison video (2026-12-01)
+LILLE = CommuneConfig(
+    "59350", "Lille", "59", construction_cost_eur_m2=1850.0, key="lille")
+BREST = CommuneConfig(
+    "29019", "Brest", "29", construction_cost_eur_m2=1800.0, key="brest")
+BOURG_EN_BRESSE = CommuneConfig(
+    "01053", "Bourg-en-Bresse", "01", construction_cost_eur_m2=1750.0, key="bourg-en-bresse")
+ANGOULEME = CommuneConfig(
+    "16015", "Angoulême", "16", construction_cost_eur_m2=1700.0, key="angouleme")
+EPERNAY = CommuneConfig(
+    "51230", "Épernay", "51", construction_cost_eur_m2=1750.0, key="epernay")
+MARBOZ = CommuneConfig(
+    "01232", "Marboz", "01", construction_cost_eur_m2=1650.0, key="marboz")
+GIMONT = CommuneConfig(
+    "32147", "Gimont", "32", construction_cost_eur_m2=1600.0, key="gimont")
+EQUENNES_ERAMECOURT = CommuneConfig(
+    "80276", "Équennes-Éramecourt", "80", construction_cost_eur_m2=1600.0, key="equennes-eramecourt")
+
 # Registry for the CLI / run_commune driver (--commune <key>)
 COMMUNES = {
     "grenoble": GRENOBLE, "annemasse": ANNEMASSE,
@@ -347,6 +365,9 @@ COMMUNES = {
     "montreuil": MONTREUIL, "figeac": FIGEAC,
     "sete": SETE, "larochelle": LA_ROCHELLE, "mulhouse": MULHOUSE,
     "paris": PARIS, "lyon": LYON,
+    "lille": LILLE, "brest": BREST,
+    "bourg-en-bresse": BOURG_EN_BRESSE, "angouleme": ANGOULEME, "epernay": EPERNAY,
+    "marboz": MARBOZ, "gimont": GIMONT, "equennes-eramecourt": EQUENNES_ERAMECOURT,
 }
 
 
@@ -357,7 +378,12 @@ COMMUNES = {
 # own (communes set their own TFPB rate — the legally realistic case); the
 # territory figures are then aggregates of those per-commune runs, never a
 # pooled metropolitan rate. Membership is frozen in territories.py.
-from territories import LYON_EXTRA_MUROS, PARIS_EXTRA_MUROS  # noqa: E402
+from territories import (  # noqa: E402
+    BREST_METROPOLE,
+    LILLE_PREMIERE_COURONNE,
+    LYON_EXTRA_MUROS,
+    PARIS_EXTRA_MUROS,
+)
 
 # Communes published individually on the site (the panel + Paris + Lyon).
 # Territory members are published only inside their territory aggregate —
@@ -366,12 +392,26 @@ SITE_COMMUNES = tuple(COMMUNES)
 
 # Construction cost by territory (calibration note above; the Paris ring
 # shares Montreuil's value).
-TERRITORY_COST_EUR_M2 = {"paris-extra-muros": 2400.0, "lyon-extra-muros": 1850.0}
+TERRITORY_COST_EUR_M2 = {
+    "paris-extra-muros": 2400.0,
+    "lyon-extra-muros": 1850.0,
+    "lille-premiere-couronne": 1750.0,
+    "brest-metropole": 1750.0,
+}
 # House cost by territory (docs/research/house-costs-2025.md): EPTB 2024 per m²
 # SDP, indexed, finishing/fees/plot uplifts, ÷ 0.90 habitable/SDP, × 0.82.
-TERRITORY_HOUSE_COST_EUR_M2 = {"paris-extra-muros": 2100.0, "lyon-extra-muros": 2250.0}
-TERRITORY_ACTIVITY_LAND_RATIO = {"paris-extra-muros": ACTIVITY_LAND_RATIO_DEFAULT,
-                                 "lyon-extra-muros": ACTIVITY_LAND_RATIO_LYON}
+TERRITORY_HOUSE_COST_EUR_M2 = {
+    "paris-extra-muros": 2100.0,
+    "lyon-extra-muros": 2250.0,
+    "lille-premiere-couronne": None,
+    "brest-metropole": None,
+}
+TERRITORY_ACTIVITY_LAND_RATIO = {
+    "paris-extra-muros": ACTIVITY_LAND_RATIO_DEFAULT,
+    "lyon-extra-muros": ACTIVITY_LAND_RATIO_LYON,
+    "lille-premiere-couronne": ACTIVITY_LAND_RATIO_DEFAULT,
+    "brest-metropole": ACTIVITY_LAND_RATIO_DEFAULT,
+}
 
 
 def commune_key(name: str) -> str:
@@ -417,6 +457,16 @@ TERRITORIES = {
         "name": "Lyon extra-muros (Métropole hors Lyon)",
         "departement": "69",
         "members": _territory_members(LYON_EXTRA_MUROS, "lyon-extra-muros"),
+    },
+    "lille-premiere-couronne": {
+        "name": "Lille et première couronne",
+        "departement": "59",
+        "members": _territory_members(LILLE_PREMIERE_COURONNE, "lille-premiere-couronne"),
+    },
+    "brest-metropole": {
+        "name": "Brest et Brest métropole",
+        "departement": "29",
+        "members": _territory_members(BREST_METROPOLE, "brest-metropole"),
     },
 }
 
@@ -518,8 +568,8 @@ def price_index_geography(cfg) -> str:
     return "province"
 
 
-# Communes of the Lille agglomeration among those modelled (Roubaix).
-LILLE_AGGLO_INSEE = {"59350", "59512", "59599"}   # Lille, Roubaix, Tourcoing
+# Communes of the Lille agglomeration among those modelled (Lille ring + Roubaix/Tourcoing).
+LILLE_AGGLO_INSEE = {"59350", "59512", "59599"} | {c for c, _, _ in LILLE_PREMIERE_COURONNE}
 
 
 # Land-model parameters.

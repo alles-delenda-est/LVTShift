@@ -133,6 +133,102 @@
       "gross_pct_of_levy": 56.6
     },
     {
+      "n_communes_unique": 1,
+      "parcels_unique": 56568,
+      "commune_key": "lille",
+      "name": "Lille",
+      "kind": "commune",
+      "insee": "59350",
+      "departement": "59",
+      "parcels_modeled": 56568,
+      "land_share_pct": 63.5,
+      "gross_pct_of_levy": 74.5
+    },
+    {
+      "n_communes_unique": 1,
+      "parcels_unique": 37600,
+      "commune_key": "brest",
+      "name": "Brest",
+      "kind": "commune",
+      "insee": "29019",
+      "departement": "29",
+      "parcels_modeled": 37600,
+      "land_share_pct": 52.1,
+      "gross_pct_of_levy": 73.9
+    },
+    {
+      "n_communes_unique": 1,
+      "parcels_unique": 9226,
+      "commune_key": "bourg-en-bresse",
+      "name": "Bourg-en-Bresse",
+      "kind": "commune",
+      "insee": "01053",
+      "departement": "01",
+      "parcels_modeled": 9226,
+      "land_share_pct": 46.4,
+      "gross_pct_of_levy": 75.9
+    },
+    {
+      "n_communes_unique": 1,
+      "parcels_unique": 22671,
+      "commune_key": "angouleme",
+      "name": "Angoulême",
+      "kind": "commune",
+      "insee": "16015",
+      "departement": "16",
+      "parcels_modeled": 22671,
+      "land_share_pct": 44.9,
+      "gross_pct_of_levy": 77.9
+    },
+    {
+      "n_communes_unique": 1,
+      "parcels_unique": 9180,
+      "commune_key": "epernay",
+      "name": "Épernay",
+      "kind": "commune",
+      "insee": "51230",
+      "departement": "51",
+      "parcels_modeled": 9180,
+      "land_share_pct": 48.2,
+      "gross_pct_of_levy": 78.5
+    },
+    {
+      "n_communes_unique": 1,
+      "parcels_unique": 1752,
+      "commune_key": "marboz",
+      "name": "Marboz",
+      "kind": "commune",
+      "insee": "01232",
+      "departement": "01",
+      "parcels_modeled": 1752,
+      "land_share_pct": 51.9,
+      "gross_pct_of_levy": 73.7
+    },
+    {
+      "n_communes_unique": 1,
+      "parcels_unique": 2757,
+      "commune_key": "gimont",
+      "name": "Gimont",
+      "kind": "commune",
+      "insee": "32147",
+      "departement": "32",
+      "parcels_modeled": 2757,
+      "land_share_pct": 62.7,
+      "gross_pct_of_levy": 107.5
+    },
+    {
+      "n_communes_unique": 1,
+      "parcels_unique": 292,
+      "commune_key": "equennes-eramecourt",
+      "name": "Équennes-Éramecourt",
+      "kind": "commune",
+      "insee": "80276",
+      "departement": "80",
+      "parcels_modeled": 292,
+      "land_share_pct": 63.6,
+      "gross_pct_of_levy": 76.0
+    },
+    {
       "n_communes_unique": 121,
       "parcels_unique": 546379,
       "commune_key": "paris-extra-muros",
@@ -155,6 +251,30 @@
       "parcels_modeled": 191984,
       "land_share_pct": 54.5,
       "gross_pct_of_levy": 76.5
+    },
+    {
+      "n_communes_unique": 18,
+      "parcels_unique": 106591,
+      "commune_key": "lille-premiere-couronne",
+      "name": "Lille et première couronne",
+      "kind": "territory",
+      "insee": null,
+      "departement": "59",
+      "parcels_modeled": 163159,
+      "land_share_pct": 61.7,
+      "gross_pct_of_levy": 76.0
+    },
+    {
+      "n_communes_unique": 7,
+      "parcels_unique": 43383,
+      "commune_key": "brest-metropole",
+      "name": "Brest et Brest métropole",
+      "kind": "territory",
+      "insee": null,
+      "departement": "29",
+      "parcels_modeled": 80983,
+      "land_share_pct": 54.8,
+      "gross_pct_of_levy": 77.4
     }
   ],
   "currency": "EUR"

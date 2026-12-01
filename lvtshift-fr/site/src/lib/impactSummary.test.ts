@@ -10,60 +10,66 @@ describe("impactSummary on the published data", () => {
   const s = impactSummary(communes);
 
   it("counts every published territory", () => {
-    expect(s.territories).toBe(13);
+    expect(s.territories).toBe(23);
   });
 
-  // November 2026 payloads: the land-only tax at permitted use (the reform
-  // also replaces the tax on non-agricultural unbuilt land; social
-  // landlords' parcels are outside the household figures; building-less
-  // urban land at site value, open space as natural land, 2026-11-24; large
-  // plots as subdivision sites beyond 5 000 m², PR #85)
-  it("matches the central-case figures in the November 2026 payloads", () => {
-    expect(s.housesPayMore).toBe(10); // all but Roubaix, Figeac and La Rochelle
-    expect(s.smallBuildingsPayLess).toBe(4); // Lyon ring's 2–4 now 0.0 % (central)
-    expect(s.blocksPayLess).toBe(13);
-    expect(s.poorestAnalysable).toBe(11); // Cahors and Figeac: no quintiles
-    expect(s.poorestPayLess).toBe(10); // Villeurbanne: +0.2 %
-    expect(s.poorestBelowRichest).toBe(10); // Villeurbanne: +0.2 % vs −4.6 %
-    expect(s.houseMedianMin).toBe(-23); // Roubaix
+  // December 2026 payloads: 13 original territories + Lille & 1st ring, Brest &
+  // Brest Métropole, 3 medium towns (Bourg-en-Bresse, Angoulême, Épernay) and
+  // 3 villages (Marboz, Gimont, Équennes-Éramecourt).
+  it("matches the central-case figures in the published payloads", () => {
+    expect(s.housesPayMore).toBe(16);
+    expect(s.smallBuildingsAnalysable).toBe(22); // Équennes-Éramecourt has no 2–4 blocks
+    expect(s.smallBuildingsPayLess).toBe(11);
+    expect(s.blocksAnalysable).toBe(22); // Équennes-Éramecourt has no 5+ blocks
+    expect(s.blocksPayLess).toBe(22);
+    expect(s.poorestAnalysable).toBe(18); // 5 small communes/villages: no quintiles
+    expect(s.poorestPayLess).toBe(14);
+    expect(s.poorestBelowRichest).toBe(16); // Villeurbanne & Bourg-en-Bresse
+    expect(s.houseMedianMin).toBe(-35.8); // Gimont
     expect(s.houseMedianMax).toBe(117); // Paris
     expect(s.shiftMin).toBe(23.2); // Paris
-    expect(s.shiftMax).toBe(40.2); // Grenoble
+    expect(s.shiftMax).toBe(53.7); // Gimont
   });
 
-  it("matches the local-variant figures in the November 2026 payloads", () => {
+  it("matches the local-variant figures in the published payloads", () => {
     expect(s.alt).toEqual({
-      housesPayMore: 11, // La Rochelle's houses +3.2 % in the local variant
-      smallBuildingsPayLess: 5, // Lyon ring's 2–4 −1.1 % in the local variant
-      blocksPayLess: 13,
-      poorestAnalysable: 11,
-      poorestPayLess: 8,
-      poorestBelowRichest: 10, // Villeurbanne: +13.0 % vs +6.4 %
+      housesPayMore: 18,
+      smallBuildingsAnalysable: 22,
+      smallBuildingsPayLess: 12,
+      blocksAnalysable: 22,
+      blocksPayLess: 22,
+      poorestAnalysable: 18,
+      poorestPayLess: 11,
+      poorestBelowRichest: 16,
     });
-    expect(s.poorestBelowRichestBoth).toBe(10);
+    expect(s.poorestBelowRichestBoth).toBe(16);
   });
 });
 
-describe("the exception to the « sur 11 » headline", () => {
+describe("the exceptions to the « sur 18 » headline", () => {
   const communes = loadIndex().communes.map((c) => loadCommune(c.commune_key));
   const s = impactSummary(communes);
 
-  it("is Villeurbanne alone, in both hypotheses, which explains 10 sur 11", () => {
+  it("lists Villeurbanne and Bourg-en-Bresse, explaining 16 sur 18", () => {
     expect(s.poorestExceptions).toEqual([
       {
         name: "Villeurbanne",
         central: { poorest: 0.2, richest: -4.6 },
         local: { poorest: 13, richest: 6.4 },
       },
+      {
+        name: "Bourg-en-Bresse",
+        central: { poorest: 14.1, richest: 2.3 },
+        local: { poorest: 19.8, richest: 7.5 },
+      },
     ]);
     expect(s.poorestAnalysable - s.poorestExceptions.length).toBe(s.poorestBelowRichestBoth);
   });
 
-  it("is written in two lines from the figures", () => {
-    const nb = (t: string) => t.replace(/ /g, " ");
-    expect(exceptionNote(s.poorestExceptions)!.map(nb)).toEqual([
-      nb("Exception : Villeurbanne, dans le cas central : les plus modestes +0,2 %, les plus aisés −4,6 %."),
-      nb("Dans la variante locale : les plus modestes +13,0 %, les plus aisés +6,4 %."),
+  it("is written in two lines naming the exceptions", () => {
+    expect(exceptionNote(s.poorestExceptions)).toEqual([
+      "Exceptions : Villeurbanne, Bourg-en-Bresse.",
+      "Dans ces territoires, les plus modestes ne s’en sortent pas mieux que les plus aisés dans au moins une hypothèse.",
     ]);
   });
 
@@ -98,7 +104,7 @@ describe("quintileGaps on the published data", () => {
   it("orders the widest advantage for the poorest first", () => {
     expect(gaps[0].commune_key).toBe("roubaix"); // −32,7 % vs +49,1 %
     expect(gaps[0]).toMatchObject({ poorest: -32.7, richest: 49.1 });
-    expect(gaps.at(-1)!.commune_key).toBe("villeurbanne"); // +0,2 % vs −4,6 %: the poorest fifth does worse
+    expect(gaps.at(-1)!.commune_key).toBe("bourg-en-bresse"); // +14,1 % vs +2,3 %
     const diffs = gaps.map((g) => g.poorest - g.richest);
     expect(diffs).toEqual([...diffs].sort((a, b) => a - b));
   });
@@ -107,6 +113,9 @@ describe("quintileGaps on the published data", () => {
     const keys = gaps.map((g) => g.commune_key);
     expect(keys).not.toContain("cahors");
     expect(keys).not.toContain("figeac");
+    expect(keys).not.toContain("marboz");
+    expect(keys).not.toContain("gimont");
+    expect(keys).not.toContain("equennes-eramecourt");
   });
 });
 

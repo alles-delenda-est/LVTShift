@@ -1,0 +1,955 @@
+{
+  "commune_key": "lille",
+  "kind": "commune",
+  "insee": "59350",
+  "name": "Lille",
+  "departement": "59",
+  "reference_year": 2025,
+  "model_type": "land_only",
+  "headline": {
+    "parcels_modeled": 56568,
+    "tax_base_eur": 45126996553.91643,
+    "land_base_eur": 28673112030.576027,
+    "improvement_base_eur": 16453884523.340405,
+    "land_share_pct": 63.5,
+    "built_at_cap_pct": 0.0,
+    "neutral_levy_eur": 153050416.20642126,
+    "gross_shifted_eur": 113993728.76414596,
+    "net_shifted_eur": 56996864.382072985,
+    "gross_pct_of_levy": 74.5,
+    "net_pct_of_levy": 37.2,
+    "gross_bps_of_base": 25.3,
+    "currency": "EUR"
+  },
+  "headline_sensitivity": {
+    "kind": "building_cost",
+    "delta_pct": 20,
+    "base": {
+      "land_share_pct": 63.5,
+      "gross_pct_of_levy": 74.5,
+      "net_pct_of_levy": 37.2,
+      "median_change_pct_residential": -13.2,
+      "share_paying_more_pct": 47.1,
+      "by_category": [
+        {
+          "category": "Single Family Residential",
+          "median_change_pct": -7.6,
+          "median_change_eur": -51.0,
+          "share_paying_more_pct": 44.6,
+          "household_median_change_pct": -8.2,
+          "median_change_eur_per_dwelling": -61.0,
+          "share_dwellings_paying_more_pct": 43.9
+        },
+        {
+          "category": "Condominium",
+          "median_change_pct": -20.8,
+          "median_change_eur": -273.0,
+          "share_paying_more_pct": 31.5,
+          "household_median_change_pct": -21.1,
+          "median_change_eur_per_dwelling": -126.0,
+          "share_dwellings_paying_more_pct": 30.7
+        },
+        {
+          "category": "Vacant Land",
+          "median_change_pct": 2247.5,
+          "median_change_eur": 325.0,
+          "share_paying_more_pct": 99.1,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Large Multi-Family (5+ units)",
+          "median_change_pct": -20.7,
+          "median_change_eur": -677.0,
+          "share_paying_more_pct": 31.3,
+          "household_median_change_pct": -24.2,
+          "median_change_eur_per_dwelling": -124.0,
+          "share_dwellings_paying_more_pct": 30.7
+        },
+        {
+          "category": "Other",
+          "median_change_pct": -10.4,
+          "median_change_eur": -12.0,
+          "share_paying_more_pct": 42.8,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Social Housing",
+          "median_change_pct": 0.5,
+          "median_change_eur": 3.0,
+          "share_paying_more_pct": 50.3,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Commercial",
+          "median_change_pct": -75.8,
+          "median_change_eur": -1254.0,
+          "share_paying_more_pct": 16.7,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Industrial",
+          "median_change_pct": -73.6,
+          "median_change_eur": -2612.0,
+          "share_paying_more_pct": 11.2,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        }
+      ],
+      "by_income_quintile": [
+        {
+          "quintile": 1,
+          "median_change_pct": 3.5,
+          "median_change_pct_residential": -16.3,
+          "total_change_pct": -2.7,
+          "household_median_change_pct": -27.9,
+          "share_dwellings_paying_more_pct": 27.7
+        },
+        {
+          "quintile": 2,
+          "median_change_pct": -11.1,
+          "median_change_pct_residential": -19.6,
+          "total_change_pct": -12.5,
+          "household_median_change_pct": -31.7,
+          "share_dwellings_paying_more_pct": 27.1
+        },
+        {
+          "quintile": 3,
+          "median_change_pct": -15.5,
+          "median_change_pct_residential": -22.4,
+          "total_change_pct": -15.9,
+          "household_median_change_pct": -29.9,
+          "share_dwellings_paying_more_pct": 24.6
+        },
+        {
+          "quintile": 4,
+          "median_change_pct": -8.0,
+          "median_change_pct_residential": -14.6,
+          "total_change_pct": -8.1,
+          "household_median_change_pct": -22.9,
+          "share_dwellings_paying_more_pct": 31.5
+        },
+        {
+          "quintile": 5,
+          "median_change_pct": 5.3,
+          "median_change_pct_residential": 4.1,
+          "total_change_pct": 6.7,
+          "household_median_change_pct": -7.9,
+          "share_dwellings_paying_more_pct": 43.2
+        }
+      ]
+    },
+    "low": {
+      "land_share_pct": 55.6,
+      "gross_pct_of_levy": 74.0,
+      "net_pct_of_levy": 37.0,
+      "median_change_pct_residential": -14.0,
+      "share_paying_more_pct": 47.2,
+      "by_category": [
+        {
+          "category": "Single Family Residential",
+          "median_change_pct": -8.6,
+          "median_change_eur": -58.0,
+          "share_paying_more_pct": 43.9,
+          "household_median_change_pct": -9.3,
+          "median_change_eur_per_dwelling": -69.0,
+          "share_dwellings_paying_more_pct": 43.2
+        },
+        {
+          "category": "Condominium",
+          "median_change_pct": -21.2,
+          "median_change_eur": -282.0,
+          "share_paying_more_pct": 30.9,
+          "household_median_change_pct": -21.4,
+          "median_change_eur_per_dwelling": -131.0,
+          "share_dwellings_paying_more_pct": 30.3
+        },
+        {
+          "category": "Vacant Land",
+          "median_change_pct": 2132.1,
+          "median_change_eur": 315.0,
+          "share_paying_more_pct": 99.1,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Large Multi-Family (5+ units)",
+          "median_change_pct": -21.2,
+          "median_change_eur": -695.0,
+          "share_paying_more_pct": 30.7,
+          "household_median_change_pct": -24.7,
+          "median_change_eur_per_dwelling": -129.0,
+          "share_dwellings_paying_more_pct": 29.9
+        },
+        {
+          "category": "Other",
+          "median_change_pct": 0.7,
+          "median_change_eur": 1.0,
+          "share_paying_more_pct": 50.6,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Social Housing",
+          "median_change_pct": 0.5,
+          "median_change_eur": 5.0,
+          "share_paying_more_pct": 50.3,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Commercial",
+          "median_change_pct": -72.4,
+          "median_change_eur": -1185.0,
+          "share_paying_more_pct": 17.1,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Industrial",
+          "median_change_pct": -69.9,
+          "median_change_eur": -2481.0,
+          "share_paying_more_pct": 12.7,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        }
+      ],
+      "by_income_quintile": [
+        {
+          "quintile": 1,
+          "median_change_pct": 3.6,
+          "median_change_pct_residential": -17.4,
+          "total_change_pct": -4.1,
+          "household_median_change_pct": -29.1,
+          "share_dwellings_paying_more_pct": 27.0
+        },
+        {
+          "quintile": 2,
+          "median_change_pct": -11.9,
+          "median_change_pct_residential": -20.4,
+          "total_change_pct": -13.2,
+          "household_median_change_pct": -32.4,
+          "share_dwellings_paying_more_pct": 26.2
+        },
+        {
+          "quintile": 3,
+          "median_change_pct": -15.3,
+          "median_change_pct_residential": -22.9,
+          "total_change_pct": -16.6,
+          "household_median_change_pct": -31.1,
+          "share_dwellings_paying_more_pct": 24.3
+        },
+        {
+          "quintile": 4,
+          "median_change_pct": -8.1,
+          "median_change_pct_residential": -15.9,
+          "total_change_pct": -9.4,
+          "household_median_change_pct": -23.5,
+          "share_dwellings_paying_more_pct": 30.8
+        },
+        {
+          "quintile": 5,
+          "median_change_pct": 5.3,
+          "median_change_pct_residential": 3.5,
+          "total_change_pct": 6.2,
+          "household_median_change_pct": -8.2,
+          "share_dwellings_paying_more_pct": 42.7
+        }
+      ]
+    },
+    "high": {
+      "land_share_pct": 71.5,
+      "gross_pct_of_levy": 74.9,
+      "net_pct_of_levy": 37.4,
+      "median_change_pct_residential": -12.7,
+      "share_paying_more_pct": 47.0,
+      "by_category": [
+        {
+          "category": "Single Family Residential",
+          "median_change_pct": -6.7,
+          "median_change_eur": -46.0,
+          "share_paying_more_pct": 45.2,
+          "household_median_change_pct": -7.4,
+          "median_change_eur_per_dwelling": -55.0,
+          "share_dwellings_paying_more_pct": 44.5
+        },
+        {
+          "category": "Condominium",
+          "median_change_pct": -20.4,
+          "median_change_eur": -267.0,
+          "share_paying_more_pct": 32.0,
+          "household_median_change_pct": -20.7,
+          "median_change_eur_per_dwelling": -123.0,
+          "share_dwellings_paying_more_pct": 31.0
+        },
+        {
+          "category": "Vacant Land",
+          "median_change_pct": 2250.5,
+          "median_change_eur": 332.0,
+          "share_paying_more_pct": 99.1,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Large Multi-Family (5+ units)",
+          "median_change_pct": -20.5,
+          "median_change_eur": -666.0,
+          "share_paying_more_pct": 31.6,
+          "household_median_change_pct": -23.8,
+          "median_change_eur_per_dwelling": -122.0,
+          "share_dwellings_paying_more_pct": 30.8
+        },
+        {
+          "category": "Other",
+          "median_change_pct": -18.3,
+          "median_change_eur": -23.0,
+          "share_paying_more_pct": 35.2,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Social Housing",
+          "median_change_pct": 0.9,
+          "median_change_eur": 9.0,
+          "share_paying_more_pct": 50.8,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Commercial",
+          "median_change_pct": -78.4,
+          "median_change_eur": -1312.0,
+          "share_paying_more_pct": 16.5,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Industrial",
+          "median_change_pct": -76.6,
+          "median_change_eur": -2706.0,
+          "share_paying_more_pct": 9.7,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        }
+      ],
+      "by_income_quintile": [
+        {
+          "quintile": 1,
+          "median_change_pct": 3.7,
+          "median_change_pct_residential": -15.4,
+          "total_change_pct": -1.6,
+          "household_median_change_pct": -26.5,
+          "share_dwellings_paying_more_pct": 28.0
+        },
+        {
+          "quintile": 2,
+          "median_change_pct": -10.5,
+          "median_change_pct_residential": -19.0,
+          "total_change_pct": -11.9,
+          "household_median_change_pct": -31.3,
+          "share_dwellings_paying_more_pct": 27.5
+        },
+        {
+          "quintile": 3,
+          "median_change_pct": -15.9,
+          "median_change_pct_residential": -22.1,
+          "total_change_pct": -15.3,
+          "household_median_change_pct": -29.7,
+          "share_dwellings_paying_more_pct": 25.0
+        },
+        {
+          "quintile": 4,
+          "median_change_pct": -8.4,
+          "median_change_pct_residential": -14.0,
+          "total_change_pct": -7.1,
+          "household_median_change_pct": -22.0,
+          "share_dwellings_paying_more_pct": 31.9
+        },
+        {
+          "quintile": 5,
+          "median_change_pct": 5.1,
+          "median_change_pct_residential": 4.5,
+          "total_change_pct": 7.2,
+          "household_median_change_pct": -7.6,
+          "share_dwellings_paying_more_pct": 43.1
+        }
+      ]
+    }
+  },
+  "by_category": [
+    {
+      "category": "Single Family Residential",
+      "label_fr": "Maison individuelle",
+      "parcels": 24352,
+      "share_of_parcels_pct": 43.0,
+      "median_change_pct": -7.6,
+      "median_change_eur": -51.0,
+      "count_paying_more": 10865,
+      "share_paying_more_pct": 44.6,
+      "total_change_pct": 27.3,
+      "total_change_eur": null,
+      "step_revaluation_pct": -11.9,
+      "step_land_pct": 39.3,
+      "median_change_eur_per_dwelling": -61.0,
+      "household_median_change_pct": -8.2,
+      "share_dwellings_paying_more_pct": 43.9,
+      "dwellings": 22000
+    },
+    {
+      "category": "Condominium",
+      "label_fr": "Petit immeuble (2–4 logements)",
+      "parcels": 10525,
+      "share_of_parcels_pct": 18.6,
+      "median_change_pct": -20.8,
+      "median_change_eur": -273.0,
+      "count_paying_more": 3313,
+      "share_paying_more_pct": 31.5,
+      "total_change_pct": -4.6,
+      "total_change_eur": null,
+      "step_revaluation_pct": 0.7,
+      "step_land_pct": -5.3,
+      "median_change_eur_per_dwelling": -126.0,
+      "household_median_change_pct": -21.1,
+      "share_dwellings_paying_more_pct": 30.7,
+      "dwellings": 22916
+    },
+    {
+      "category": "Vacant Land",
+      "label_fr": "Terrain nu / non bâti",
+      "parcels": 7549,
+      "share_of_parcels_pct": 13.3,
+      "median_change_pct": 2247.5,
+      "median_change_eur": 325.0,
+      "count_paying_more": 7482,
+      "share_paying_more_pct": 99.1,
+      "total_change_pct": 3667.7,
+      "total_change_eur": null,
+      "step_revaluation_pct": 0.0,
+      "step_land_pct": 3667.7,
+      "median_change_eur_per_dwelling": null,
+      "household_median_change_pct": null,
+      "share_dwellings_paying_more_pct": null,
+      "dwellings": null
+    },
+    {
+      "category": "Large Multi-Family (5+ units)",
+      "label_fr": "Immeuble collectif (5+ logements)",
+      "parcels": 4951,
+      "share_of_parcels_pct": 8.8,
+      "median_change_pct": -20.7,
+      "median_change_eur": -677.0,
+      "count_paying_more": 1550,
+      "share_paying_more_pct": 31.3,
+      "total_change_pct": -18.6,
+      "total_change_eur": null,
+      "step_revaluation_pct": 6.7,
+      "step_land_pct": -25.3,
+      "median_change_eur_per_dwelling": -124.0,
+      "household_median_change_pct": -24.2,
+      "share_dwellings_paying_more_pct": 30.7,
+      "dwellings": 62747
+    },
+    {
+      "category": "Other",
+      "label_fr": "Autre bâtiment",
+      "parcels": 3501,
+      "share_of_parcels_pct": 6.2,
+      "median_change_pct": -10.4,
+      "median_change_eur": -12.0,
+      "count_paying_more": 1498,
+      "share_paying_more_pct": 42.8,
+      "total_change_pct": 38.5,
+      "total_change_eur": null,
+      "step_revaluation_pct": 3.3,
+      "step_land_pct": 35.2,
+      "median_change_eur_per_dwelling": null,
+      "household_median_change_pct": null,
+      "share_dwellings_paying_more_pct": null,
+      "dwellings": null
+    },
+    {
+      "category": "Social Housing",
+      "label_fr": "Logement social (bailleurs)",
+      "parcels": 2975,
+      "share_of_parcels_pct": 5.3,
+      "median_change_pct": 0.5,
+      "median_change_eur": 3.0,
+      "count_paying_more": 1496,
+      "share_paying_more_pct": 50.3,
+      "total_change_pct": -6.2,
+      "total_change_eur": null,
+      "step_revaluation_pct": -4.2,
+      "step_land_pct": -2.0,
+      "median_change_eur_per_dwelling": null,
+      "household_median_change_pct": null,
+      "share_dwellings_paying_more_pct": null,
+      "dwellings": null
+    },
+    {
+      "category": "Commercial",
+      "label_fr": "Commerce",
+      "parcels": 2385,
+      "share_of_parcels_pct": 4.2,
+      "median_change_pct": -75.8,
+      "median_change_eur": -1254.0,
+      "count_paying_more": 398,
+      "share_paying_more_pct": 16.7,
+      "total_change_pct": -46.1,
+      "total_change_eur": null,
+      "step_revaluation_pct": -0.1,
+      "step_land_pct": -46.0,
+      "median_change_eur_per_dwelling": null,
+      "household_median_change_pct": null,
+      "share_dwellings_paying_more_pct": null,
+      "dwellings": null
+    },
+    {
+      "category": "Industrial",
+      "label_fr": "Industriel",
+      "parcels": 330,
+      "share_of_parcels_pct": 0.6,
+      "median_change_pct": -73.6,
+      "median_change_eur": -2612.0,
+      "count_paying_more": 37,
+      "share_paying_more_pct": 11.2,
+      "total_change_pct": -61.1,
+      "total_change_eur": null,
+      "step_revaluation_pct": 0.1,
+      "step_land_pct": -61.1,
+      "median_change_eur_per_dwelling": null,
+      "household_median_change_pct": null,
+      "share_dwellings_paying_more_pct": null,
+      "dwellings": null
+    }
+  ],
+  "by_income_quintile": [
+    {
+      "quintile": 1,
+      "median_income_eur": 15690.0,
+      "median_change_pct": 3.5,
+      "median_change_pct_residential": -16.3,
+      "total_change_pct": -2.7,
+      "step_revaluation_pct": -9.6,
+      "step_land_pct": 6.9,
+      "household_median_change_pct": -27.9,
+      "share_dwellings_paying_more_pct": 27.7,
+      "parcels": 11228,
+      "dwellings": 17665
+    },
+    {
+      "quintile": 2,
+      "median_income_eur": 19110.0,
+      "median_change_pct": -11.1,
+      "median_change_pct_residential": -19.6,
+      "total_change_pct": -12.5,
+      "step_revaluation_pct": -8.8,
+      "step_land_pct": -3.7,
+      "household_median_change_pct": -31.7,
+      "share_dwellings_paying_more_pct": 27.1,
+      "parcels": 11172,
+      "dwellings": 18724
+    },
+    {
+      "quintile": 3,
+      "median_income_eur": 21380.0,
+      "median_change_pct": -15.5,
+      "median_change_pct_residential": -22.4,
+      "total_change_pct": -15.9,
+      "step_revaluation_pct": -8.8,
+      "step_land_pct": -7.1,
+      "household_median_change_pct": -29.9,
+      "share_dwellings_paying_more_pct": 24.6,
+      "parcels": 10677,
+      "dwellings": 13119
+    },
+    {
+      "quintile": 4,
+      "median_income_eur": 23850.0,
+      "median_change_pct": -8.0,
+      "median_change_pct_residential": -14.6,
+      "total_change_pct": -8.1,
+      "step_revaluation_pct": 0.0,
+      "step_land_pct": -8.2,
+      "household_median_change_pct": -22.9,
+      "share_dwellings_paying_more_pct": 31.5,
+      "parcels": 10621,
+      "dwellings": 19381
+    },
+    {
+      "quintile": 5,
+      "median_income_eur": 27220.0,
+      "median_change_pct": 5.3,
+      "median_change_pct_residential": 4.1,
+      "total_change_pct": 6.7,
+      "step_revaluation_pct": 11.5,
+      "step_land_pct": -4.8,
+      "household_median_change_pct": -7.9,
+      "share_dwellings_paying_more_pct": 43.2,
+      "parcels": 10826,
+      "dwellings": 35875
+    }
+  ],
+  "by_improvement_ratio": [
+    {
+      "bucket": "vacant",
+      "label": "Terrain nu (0 %)",
+      "parcels": 7554,
+      "value_eur": 3785121000.0,
+      "value_pct_of_base": 8.4,
+      "share_of_gross_change_pct": 17.3
+    },
+    {
+      "bucket": "lt10",
+      "label": "Très sous-bâti (<10 %)",
+      "parcels": 1729,
+      "value_eur": 2949191000.0,
+      "value_pct_of_base": 6.5,
+      "share_of_gross_change_pct": 11.9
+    },
+    {
+      "bucket": "r10_25",
+      "label": "Sous-bâti (10–25 %)",
+      "parcels": 8985,
+      "value_eur": 5735466000.0,
+      "value_pct_of_base": 12.7,
+      "share_of_gross_change_pct": 12.3
+    },
+    {
+      "bucket": "r25_50",
+      "label": "Sous-bâti (25–50 %)",
+      "parcels": 29885,
+      "value_eur": 21141963000.0,
+      "value_pct_of_base": 46.8,
+      "share_of_gross_change_pct": 23.6
+    },
+    {
+      "bucket": "ge50",
+      "label": "Bâti (≥50 %)",
+      "parcels": 8415,
+      "value_eur": 11515257000.0,
+      "value_pct_of_base": 25.5,
+      "share_of_gross_change_pct": 34.9
+    }
+  ],
+  "baseline_sensitivity": {
+    "pro_scale_central": 2.5,
+    "pro_scale_low": 1.0,
+    "low_source": "th2017",
+    "central": {
+      "land_share_pct": 63.5,
+      "gross_pct_of_levy": 74.5,
+      "net_pct_of_levy": 37.2,
+      "median_change_pct_residential": -13.2,
+      "share_paying_more_pct": 47.1,
+      "by_category": [
+        {
+          "category": "Single Family Residential",
+          "median_change_pct": -7.6,
+          "median_change_eur": -51.0,
+          "share_paying_more_pct": 44.6,
+          "household_median_change_pct": -8.2,
+          "median_change_eur_per_dwelling": -61.0,
+          "share_dwellings_paying_more_pct": 43.9
+        },
+        {
+          "category": "Condominium",
+          "median_change_pct": -20.8,
+          "median_change_eur": -273.0,
+          "share_paying_more_pct": 31.5,
+          "household_median_change_pct": -21.1,
+          "median_change_eur_per_dwelling": -126.0,
+          "share_dwellings_paying_more_pct": 30.7
+        },
+        {
+          "category": "Vacant Land",
+          "median_change_pct": 2247.5,
+          "median_change_eur": 325.0,
+          "share_paying_more_pct": 99.1,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Large Multi-Family (5+ units)",
+          "median_change_pct": -20.7,
+          "median_change_eur": -677.0,
+          "share_paying_more_pct": 31.3,
+          "household_median_change_pct": -24.2,
+          "median_change_eur_per_dwelling": -124.0,
+          "share_dwellings_paying_more_pct": 30.7
+        },
+        {
+          "category": "Other",
+          "median_change_pct": -10.4,
+          "median_change_eur": -12.0,
+          "share_paying_more_pct": 42.8,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Social Housing",
+          "median_change_pct": 0.5,
+          "median_change_eur": 3.0,
+          "share_paying_more_pct": 50.3,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Commercial",
+          "median_change_pct": -75.8,
+          "median_change_eur": -1254.0,
+          "share_paying_more_pct": 16.7,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Industrial",
+          "median_change_pct": -73.6,
+          "median_change_eur": -2612.0,
+          "share_paying_more_pct": 11.2,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        }
+      ],
+      "by_income_quintile": [
+        {
+          "quintile": 1,
+          "median_change_pct": 3.5,
+          "median_change_pct_residential": -16.3,
+          "total_change_pct": -2.7,
+          "household_median_change_pct": -27.9,
+          "share_dwellings_paying_more_pct": 27.7
+        },
+        {
+          "quintile": 2,
+          "median_change_pct": -11.1,
+          "median_change_pct_residential": -19.6,
+          "total_change_pct": -12.5,
+          "household_median_change_pct": -31.7,
+          "share_dwellings_paying_more_pct": 27.1
+        },
+        {
+          "quintile": 3,
+          "median_change_pct": -15.5,
+          "median_change_pct_residential": -22.4,
+          "total_change_pct": -15.9,
+          "household_median_change_pct": -29.9,
+          "share_dwellings_paying_more_pct": 24.6
+        },
+        {
+          "quintile": 4,
+          "median_change_pct": -8.0,
+          "median_change_pct_residential": -14.6,
+          "total_change_pct": -8.1,
+          "household_median_change_pct": -22.9,
+          "share_dwellings_paying_more_pct": 31.5
+        },
+        {
+          "quintile": 5,
+          "median_change_pct": 5.3,
+          "median_change_pct_residential": 4.1,
+          "total_change_pct": 6.7,
+          "household_median_change_pct": -7.9,
+          "share_dwellings_paying_more_pct": 43.2
+        }
+      ]
+    },
+    "low": {
+      "land_share_pct": 63.5,
+      "gross_pct_of_levy": 80.7,
+      "net_pct_of_levy": 40.3,
+      "median_change_pct_residential": 3.4,
+      "share_paying_more_pct": 57.6,
+      "by_category": [
+        {
+          "category": "Single Family Residential",
+          "median_change_pct": 12.2,
+          "median_change_eur": 72.0,
+          "share_paying_more_pct": 58.6,
+          "household_median_change_pct": 11.3,
+          "median_change_eur_per_dwelling": 73.0,
+          "share_dwellings_paying_more_pct": 58.2
+        },
+        {
+          "category": "Condominium",
+          "median_change_pct": -7.7,
+          "median_change_eur": -85.0,
+          "share_paying_more_pct": 43.4,
+          "household_median_change_pct": -9.3,
+          "median_change_eur_per_dwelling": -47.0,
+          "share_dwellings_paying_more_pct": 42.1
+        },
+        {
+          "category": "Vacant Land",
+          "median_change_pct": 2247.5,
+          "median_change_eur": 325.0,
+          "share_paying_more_pct": 99.1,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Large Multi-Family (5+ units)",
+          "median_change_pct": -9.6,
+          "median_change_eur": -272.0,
+          "share_paying_more_pct": 42.2,
+          "household_median_change_pct": -13.1,
+          "median_change_eur_per_dwelling": -56.0,
+          "share_dwellings_paying_more_pct": 39.9
+        },
+        {
+          "category": "Other",
+          "median_change_pct": 8.0,
+          "median_change_eur": 8.0,
+          "share_paying_more_pct": 55.0,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Social Housing",
+          "median_change_pct": 21.9,
+          "median_change_eur": 133.0,
+          "share_paying_more_pct": 63.8,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Commercial",
+          "median_change_pct": -82.7,
+          "median_change_eur": -2151.0,
+          "share_paying_more_pct": 13.2,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        },
+        {
+          "category": "Industrial",
+          "median_change_pct": -78.6,
+          "median_change_eur": -3402.0,
+          "share_paying_more_pct": 9.4,
+          "household_median_change_pct": null,
+          "median_change_eur_per_dwelling": null,
+          "share_dwellings_paying_more_pct": null
+        }
+      ],
+      "by_income_quintile": [
+        {
+          "quintile": 1,
+          "median_change_pct": 24.4,
+          "median_change_pct_residential": 1.0,
+          "total_change_pct": 13.1,
+          "household_median_change_pct": -14.9,
+          "share_dwellings_paying_more_pct": 37.2
+        },
+        {
+          "quintile": 2,
+          "median_change_pct": 7.2,
+          "median_change_pct_residential": -2.9,
+          "total_change_pct": 2.3,
+          "household_median_change_pct": -19.0,
+          "share_dwellings_paying_more_pct": 36.4
+        },
+        {
+          "quintile": 3,
+          "median_change_pct": 2.0,
+          "median_change_pct_residential": -6.3,
+          "total_change_pct": -1.9,
+          "household_median_change_pct": -16.4,
+          "share_dwellings_paying_more_pct": 37.5
+        },
+        {
+          "quintile": 4,
+          "median_change_pct": 10.5,
+          "median_change_pct_residential": 2.7,
+          "total_change_pct": 7.4,
+          "household_median_change_pct": -10.1,
+          "share_dwellings_paying_more_pct": 42.7
+        },
+        {
+          "quintile": 5,
+          "median_change_pct": 21.3,
+          "median_change_pct_residential": 20.0,
+          "total_change_pct": 21.6,
+          "household_median_change_pct": 6.1,
+          "share_dwellings_paying_more_pct": 54.6
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "construction_cost_eur_m2": 1850.0,
+    "house_cost_eur_m2": null,
+    "activity_land_ratio": 0.45,
+    "current_tax_baseline": {
+      "method": "calibrated",
+      "target_industrial_share": 0.0399,
+      "achieved_industrial_share": 0.0399,
+      "target_professional_share": 0.2698,
+      "achieved_professional_share": 0.2698,
+      "low_source": "th2017",
+      "target_professional_low_share": 0.3959,
+      "industrial_merged_into_professional": false,
+      "rent_price_elasticity": 0.8
+    },
+    "unbuilt_tax": {
+      "replaced": true,
+      "amount_eur": 747561.0,
+      "non_agricultural_share": 0.988,
+      "garden_share": 0.283
+    },
+    "land_value": {
+      "concept": "site",
+      "density_rule": "zone",
+      "density_elasticity": 0.5,
+      "development_net_share": 0.75,
+      "min_zone_parcels": 20.0,
+      "plot_cap_quantile": 0.99,
+      "ref_density_quantile": 0.75,
+      "subdivision_threshold_m2": 5000.0,
+      "surplus_max_ref_far": 1.0,
+      "surplus_plot_multiple": 2.0,
+      "surplus_plot_weight": 0.25,
+      "vacant_sliver_fraction": 0.25
+    },
+    "social_housing": {
+      "modelled": true,
+      "tax_year": 2025,
+      "category": "shown",
+      "rpls_dwellings": 32730,
+      "exempt_dwellings_pct": 18.5,
+      "qpv_abated_dwellings_pct": 45.6
+    },
+    "land_share_bounds": [
+      0.15,
+      0.85
+    ],
+    "exempt_public_parcels": 4160,
+    "farmland_excluded_parcels": 132,
+    "note": "Agrégats uniquement — imputations honnêtes au niveau catégorie/quintile, jamais à la parcelle."
+  },
+  "currency": "EUR"
+}

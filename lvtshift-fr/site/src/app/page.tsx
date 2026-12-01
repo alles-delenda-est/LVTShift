@@ -132,7 +132,7 @@ export default function Home() {
                   note: exceptionNote(impact.poorestExceptions),
                 },
                 {
-                  value: countRange(impact.blocksPayLess, impact.alt?.blocksPayLess, impact.territories),
+                  value: countRange(impact.blocksPayLess, impact.alt?.blocksPayLess, impact.blocksAnalysable),
                   label: "territoires où l’immeuble collectif type (5 logements ou plus) paie moins",
                   note: null,
                 },

@@ -38,15 +38,24 @@ def test_territory_membership():
     t = config.TERRITORIES
     paris = t["paris-extra-muros"]["members"]
     lyon = t["lyon-extra-muros"]["members"]
+    lille_ring = t["lille-premiere-couronne"]["members"]
+    brest_met = t["brest-metropole"]["members"]
     assert len(paris) == 122 and len(lyon) == 57
     assert len(set(paris)) == 122 and len(set(lyon)) == 57
+    assert len(lille_ring) == 19 and len(set(lille_ring)) == 19
+    assert len(brest_met) == 8 and len(set(brest_met)) == 8
     # existing panel configs are reused, not duplicated
     assert "montreuil" in paris and "villeurbanne" in lyon
+    assert "lille" in lille_ring and "brest" in brest_met
     assert "lyon" not in lyon and "paris" not in paris
     for key in paris:
         assert config.COMMUNES[key].departement in ("92", "93", "94")
     for key in lyon:
         assert config.COMMUNES[key].departement == "69"
+    for key in lille_ring:
+        assert config.COMMUNES[key].departement == "59"
+    for key in brest_met:
+        assert config.COMMUNES[key].departement == "29"
     # site keys must satisfy the site's loader guard /^[a-z0-9_-]+$/
     for key in list(config.COMMUNES) + list(t):
         assert re.fullmatch(r"[a-z0-9_-]+", key), key

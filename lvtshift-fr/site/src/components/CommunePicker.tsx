@@ -152,7 +152,7 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
                 ))}
             </optgroup>
             {communes.some((c) => c.kind === "territory") && (
-              <optgroup label="Couronnes (agrégats de communes)">
+              <optgroup label="Territoires et couronnes (agrégats de communes)">
                 {communes
                   .filter((c) => c.kind === "territory")
                   .map((c) => (

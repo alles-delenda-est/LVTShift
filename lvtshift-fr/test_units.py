@@ -534,8 +534,12 @@ def test_commune_slate_is_complete():
         "figeac": ("46102", "46"), "sete": ("34301", "34"),
         "larochelle": ("17300", "17"), "mulhouse": ("68224", "68"),
         "paris": ("75056", "75"), "lyon": ("69123", "69"),
+        "lille": ("59350", "59"), "brest": ("29019", "29"),
+        "bourg-en-bresse": ("01053", "01"), "angouleme": ("16015", "16"),
+        "epernay": ("51230", "51"), "marboz": ("01232", "01"),
+        "gimont": ("32147", "32"), "equennes-eramecourt": ("80276", "80"),
     }
-    assert set(SITE_COMMUNES) == set(expected),         "site slate must be the 10 pilot communes + Paris + Lyon"
+    assert set(SITE_COMMUNES) == set(expected), "site slate mismatch"
     for key, (insee, dep) in expected.items():
         assert COMMUNES[key].insee_code == insee
         assert COMMUNES[key].departement == dep
@@ -839,6 +843,13 @@ def test_rei_baseline_split(monkeypatch=None):
         lyon = dataclasses.replace(CFG, departement="69")   # Rhône 2014 rate, not 10 %
         assert abs(ingest.fetch_rei_baseline_split(lyon)["industrial"]
                    - 30_000 / 0.3103 / 1e6) < 1e-12
+        # when target year has no REI rows (e.g. dep 01 Ain in 2025), falls back to prior year
+        ingest._ofgl_records = lambda url, where, select: (
+            [] if ("rei" in url and 'annee="2025"' in where) else (rei if "rei" in url else rates)
+        )
+        s_fb = ingest.fetch_rei_baseline_split(CFG)
+        assert s_fb["year"] == 2024 and abs(s_fb["industrial"] - 0.1) < 1e-12
+        ingest._ofgl_records = lambda url, where, select: rei if "rei" in url else rates
         rei[0]["valeur"] = None
         _assert_raises(ingest.IngestUnavailable, ingest.fetch_rei_baseline_split, CFG)
     finally:

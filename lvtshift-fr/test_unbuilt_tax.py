@@ -74,6 +74,18 @@ def test_replaced_amount_fails_loudly_on_missing_or_bad_lines(monkeypatch):
     assert ingest.fetch_rei_unbuilt_replaced(Cfg)["amount"] == 0.0
 
 
+def test_replaced_amount_falls_back_to_prior_year_when_latest_missing(monkeypatch):
+    def fake_ofgl(url, where, select, max_pages=5):
+        if 'annee="2025"' in where:
+            return []
+        return [{"var": "B11", "valeur": 1000.0}, {"var": "B13", "valeur": 500.0},
+                {"var": "B11TAFNB", "valeur": 400.0}, {"var": "B13TAFNB", "valeur": 80.0}]
+    monkeypatch.setattr(ingest, "_ofgl_records", fake_ofgl)
+    r = ingest.fetch_rei_unbuilt_replaced(Cfg)
+    assert r["year"] == 2024
+    assert r["tfpnb"] == pytest.approx(200.0) and r["tafnb"] == pytest.approx(80.0)
+
+
 def _parcels():
     return pd.DataFrame({
         "parcel_area_m2": [1000.0, 3000.0, 2000.0, 400.0, 1300.0, 5000.0, 900.0],
