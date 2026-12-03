@@ -7,10 +7,10 @@ import { usePathname } from "next/navigation";
 // INSERT-only key on the shared `feedback` table (RLS enforces this). The
 // daily email is sent by the `feedback-digest` Edge Function in Supabase,
 // which groups rows by the "lvtshift | …" prefix written below.
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://sqsqkspbwlvplbrypgpe.supabase.co";
-const SUPABASE_ANON_KEY =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_5YWOmdPqypr5KtxeNZffgQ_chgjlFVT";
+// The URL is also hard-coded in the CSP (connect-src, repo-root vercel.json):
+// change both together.
+const SUPABASE_URL = "https://sqsqkspbwlvplbrypgpe.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_5YWOmdPqypr5KtxeNZffgQ_chgjlFVT";
 
 const APP_NAME = "lvtshift";
 
@@ -27,6 +27,10 @@ export default function FeedbackWidget() {
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+  // Set when a press starts on the backdrop itself, so selecting text in the
+  // dialog and releasing outside it does not close (and wipe) the form.
+  const pressedBackdrop = useRef(false);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -49,6 +53,10 @@ export default function FeedbackWidget() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, close]);
+
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   const submit = useCallback(
     async (e: FormEvent) => {
@@ -107,14 +115,19 @@ export default function FeedbackWidget() {
       {open && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-encre/40 p-4 sm:items-center print:hidden"
-          onClick={close}
+          onMouseDown={(e) => {
+            pressedBackdrop.current = e.target === e.currentTarget;
+          }}
+          onClick={(e) => {
+            if (pressedBackdrop.current && e.target === e.currentTarget) close();
+            pressedBackdrop.current = false;
+          }}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="fbw-title"
             className="relative w-full max-w-md rounded-lg bg-creme p-6 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
@@ -126,7 +139,7 @@ export default function FeedbackWidget() {
             </button>
 
             {status === "success" ? (
-              <div className="text-center">
+              <div ref={successRef} tabIndex={-1} role="status" className="text-center outline-none">
                 <p className="text-3xl text-marine" aria-hidden="true">✓</p>
                 <h3 id="fbw-title" className="mt-2 font-[family-name:var(--font-display)] text-2xl">
                   Merci !
@@ -192,7 +205,6 @@ export default function FeedbackWidget() {
                 {/* Honeypot: hidden from people and screen readers. */}
                 <input
                   type="text"
-                  name="website"
                   value={honeypot}
                   onChange={(e) => setHoneypot(e.target.value)}
                   tabIndex={-1}
