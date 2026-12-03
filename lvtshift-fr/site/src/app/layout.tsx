@@ -4,6 +4,7 @@ import { EB_Garamond, Source_Serif_4 } from "next/font/google";
 import Identity from "@/components/Identity";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import FeedbackWidget from "@/components/FeedbackWidget";
 
 const garamond = EB_Garamond({
   subsets: ["latin", "latin-ext"],
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </header>
         <main className="flex-1">{children}</main>
         <Footer />
+        <FeedbackWidget />
       </body>
     </html>
   );
