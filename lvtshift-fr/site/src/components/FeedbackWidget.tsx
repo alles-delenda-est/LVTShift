@@ -27,6 +27,10 @@ export default function FeedbackWidget() {
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  // Timer handles are stored here so they can be cancelled on reopen/unmount.
+  // `undefined` (not null) because clearTimeout() in TypeScript does not accept null.
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const focusTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const successRef = useRef<HTMLDivElement>(null);
   // Set when a press starts on the backdrop itself, so selecting text in the
   // dialog and releasing outside it does not close (and wipe) the form.
@@ -34,7 +38,8 @@ export default function FeedbackWidget() {
 
   const close = useCallback(() => {
     setOpen(false);
-    setTimeout(() => {
+    clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
       setMessage("");
       setName("");
       setEmail("");
@@ -44,14 +49,26 @@ export default function FeedbackWidget() {
     }, 150);
   }, []);
 
+  useEffect(
+    () => () => {
+      clearTimeout(closeTimerRef.current);
+      clearTimeout(focusTimerRef.current);
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!open) return undefined;
-    setTimeout(() => textareaRef.current?.focus(), 0);
+    clearTimeout(closeTimerRef.current);
+    focusTimerRef.current = setTimeout(() => textareaRef.current?.focus(), 0);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      clearTimeout(focusTimerRef.current);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [open, close]);
 
   useEffect(() => {
@@ -69,9 +86,12 @@ export default function FeedbackWidget() {
       }
       setStatus("loading");
       const page = `${APP_NAME} | ${pathname || "/"}`.slice(0, 240);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10_000);
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/feedback`, {
           method: "POST",
+          signal: controller.signal,
           headers: {
             "Content-Type": "application/json",
             apikey: SUPABASE_ANON_KEY,
@@ -89,6 +109,8 @@ export default function FeedbackWidget() {
         setStatus("success");
       } catch {
         setStatus("error");
+      } finally {
+        clearTimeout(timeoutId);
       }
     },
     [message, name, email, honeypot, pathname],
@@ -195,7 +217,7 @@ export default function FeedbackWidget() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    maxLength={200}
+                    maxLength={254}
                     placeholder="votre@email.fr"
                     disabled={status === "loading"}
                     className={field}
