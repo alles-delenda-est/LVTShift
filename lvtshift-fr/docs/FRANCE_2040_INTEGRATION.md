@@ -84,21 +84,24 @@ The share of a **private-sector tenant** household's net-income gain absorbed by
 
   `absorption(t, zone) = s_H · η_Y · π_sub(t, zone)`
 
-- `s_H`: tenants' housing budget share (≈ 0.25–0.30 in tight zones, ≈ 0.20 elsewhere; to be calibrated on ENL / Filosofi tables).
-- `η_Y`: income elasticity of housing demand (≈ 0.6–0.8; to verify).
-- `π_sub`: pass-through to rents of a demand-side gain, taken from this repo's APL-type schedule (`apl-rent-incidence.md` §5): 0.6 in the short run (range 0.4–0.9), 0.45 at 3–8 years (range 0.2–0.8), 0.3 in the long run (range 0.1–0.5).
-  - *Transfer caveat:* those values were estimated for housing allowances, which act on the small-unit, low-rent segment. Applying them to a general income gain is an assumption to validate.
+- `s_H`: private tenants' **rent-only** budget share of **disposable** income: **0.27** in tight zones (range 0.22–0.34), **0.22** elsewhere (0.18–0.25).
+  - Source: converted from Insee Première n°2128 (Sept 2026, ENL 2023-24), where private tenants' net *taux d'effort* is 25.4%. That figure includes charges and energy and uses pre-tax income, so it must not be plugged in directly; nor should the 29.6% SRCV median.
+  - The tight-zone value is low-medium confidence: no published aggregate by zone.
+- `η_Y`: income elasticity of rent expenditure. **0.6** once households have adjusted (range 0.4–0.9; Albouy, Ehrlich & Liu 2016: "near 2/3" for US renters; no French renter estimate found). **0.25** in years 1–3 (range 0.1–0.4; judgement), because households adjust housing slowly.
+- `π_sub`: pass-through to rents of a demand-side gain, from this repo's APL-type schedule (`apl-rent-incidence.md` §5): 0.6 in the short run, 0.45 at 3–8 years, 0.3 in the long run.
+  - *Transfer caveat:* those values were estimated for housing allowances, which act on the small-unit, low-rent segment. Applying them to a general income gain is an assumption.
 
-**Indicative values [I]**, computed from the components above at the midpoints s_H = 0.275 (tight) / 0.20 (other) and η_Y = 0.7:
+**Indicative values [I]** (central components; brackets vary s_H and η_Y over their ranges at the central π):
 
-| Horizon (π_sub) | Tight zones (A bis/A) | Other zones |
+| Horizon (η_Y, π_sub) | Tight zones (A bis/A) | Other zones |
 |---|---|---|
-| Short run (0.6) | ≈ 12% (9–14%) | ≈ 8% (7–10%) |
-| 3–8 years (0.45) | ≈ 9% (7–11%) | ≈ 6% (5–7%) |
-| Long run (0.3) | ≈ 6% (5–7%) | ≈ 4% (4–5%) |
-| High case (s_H 0.30, η_Y 0.8, π 0.9) | ≈ 22% | — |
+| Years 1–3 (0.25, 0.6) | ≈ 4% (1–8%) | ≈ 3% (1–6%) |
+| 3–8 years (0.6, 0.45) | ≈ 7% (4–14%) | ≈ 6% (3–10%) |
+| Long run (0.6, 0.3) | ≈ 5% (3–9%) | ≈ 4% (2–7%) |
 
-Ranges in brackets span s_H and η_Y at the central π. These are inferences from the components, not direct estimates; **validate them before publication.**
+- **Shape:** absorption rises then falls. Demand adjusts slowly at first, and supply catches up later.
+- **Cross-check:** US minimum-wage studies find landlords capture ≈ 10 cents per dollar of wage gain (Borg et al., arXiv 2208.01791), consistent with the 3–8 year values. Fack's 78% for APL is a rent-linked subsidy and an upper bound, not a comparator.
+- Validate before publication; the full sources are in `weekend-review/france-2040/research/05_housing_share_elasticity.md`.
 
 - **The average effect is lower than the table.** Sitting tenants are protected by the IRL cap and the re-letting rule (`apl-rent-incidence.md` §4.2 point 5), so absorption builds up mainly through new lets. **Social-housing tenants** (regulated rents) get **no** absorption.
 - **Targeted housing aid (APL):** use π_sub directly, not this formula.
