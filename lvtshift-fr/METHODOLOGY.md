@@ -1317,8 +1317,7 @@ Same columns as above, payloads published since:
   ring (Cahors +7.3 → +5.4 %, Figeac −3.5 → −5.6 %, La Rochelle
   −0.7 → −2.2 %, Lyon ring +44.0 → +39.9 %) as large vacant sites take more of
   the levy; small 2–4-dwelling buildings in the Lyon ring return to break-even
-  (0.0 % central, −1.1 % local variant), so they pay strictly less in 4
-  territories under the central case (5 under the local variant).
+  (0.0 % central, −1.1 % local variant).
 
 **Policy finding.** In the Lyon chemical and industrial corridor, the LVT
 shifts tax from industry to households under the central baseline (industrial
@@ -1511,9 +1510,9 @@ Ranked by how much they move published (category/quintile) results.
      of the professional base nationally (8.6 % against the Cour des comptes'
      22 %). The published alternative is local: the business share implied by
      the 2017 taxe d'habitation (§3.5). It is higher than the central case in
-     the cities, so households pay more: Paris's poorest fifth goes from −21.4
-     to −10.6 %, Lyon's from −16.6 to −5.8 %, and Paris commercial bills from
-     +58.0 % to +7.2 % (median change; §3.7). The reform's new bills are the
+     the cities, so households pay more: Paris's poorest fifth goes from −25.3
+     to −15.2 %, Lyon's from −17.1 to −6.5 %, and Paris commercial bills from
+     +67.1 % to +13.0 % (median change; §3.7). The reform's new bills are the
      same in both cases; only the starting point moves. The undercount is
      not uniform: it is larger where many premises are vacant or occupied by
      public bodies and associations, as in Paris.
@@ -1604,7 +1603,7 @@ Ranked by how much they move published (category/quintile) results.
    an assumption, not a result, and the parcel-level variation in building value is
    erased. Before the maintained-stock rule this was Paris (95.5 % at the bound),
    Lyon and 53 other communes. No commune now has more than half its built parcels
-   at a bound; Neuilly-sur-Seine has the most at the cap (25.3 %), Paris 5.6 %
+   at a bound; Neuilly-sur-Seine has the most at the cap (19.0 %), Paris 3.6 %
    (§3.7). The preflight `land_share_clip` check flags it. The effective-age cap
    (30 years) and ramp (q 1.2–2.5) are judgement calls; publishing a sensitivity
    on them is open (THEORY.md).
