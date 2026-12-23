@@ -393,7 +393,9 @@ export default function SourcesPage() {
                 DGFiP, recensement des éléments d&apos;imposition à la
                 fiscalité directe locale (REI) 2025
               </strong>
-              , diffusé par l&apos;OFGL : base nette de TFPB (E11),
+              , diffusé par l&apos;OFGL (exercice 2024 pour Bourg-en-Bresse et
+              Marboz, dont l&apos;exercice 2025 n&apos;est pas encore publié) :
+              base nette de TFPB (E11),
               allocation compensatrice de l&apos;abattement de 50&nbsp;% des
               valeurs locatives des établissements industriels (WC75), bases
               brutes de CFE totales et des locaux professionnels (T29,

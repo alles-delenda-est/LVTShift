@@ -199,14 +199,12 @@ export CSV seul : `run(..., make_report=False)`.
   entreprises vers les ménages. Dans le couloir chimique et industriel
   lyonnais, la LVT déplace l'impôt de l'industrie vers les ménages dans le cas
   central.
-- **Outillage industriel hors champ, par choix.** La réforme modélisée taxe le
-  sol, et le bâti au taux réduit, mais pas l'outillage industriel fixe :
-  décision du responsable du projet, conforme à la théorie de la taxe
-  foncière sur le sol, qui évite de pénaliser l'investissement. Le modèle ne
-  compte déjà que le hangar dans la valeur bâtie. Taxer l'outillage ne
-  déplacerait les cotisations industrielles que de 1 à 3 points à l'échelle
-  de chaque couronne, davantage dans une commune industrielle isolée
-  (Saint-Fons 8, Tremblay-en-France 12, Marcy-l'Étoile 14 au coût brut).
+- **Outillage industriel hors champ, par choix.** La réforme modélisée ne
+  taxe que le sol : ni le bâti, ni l'outillage industriel fixe, décision du
+  responsable du projet, conforme à la théorie de la taxe foncière sur le
+  sol, qui évite de pénaliser l'investissement. L'estimation faite sous
+  l'ancien split-rate 4:1 (1 à 3 points à l'échelle d'une couronne) est
+  conservée dans METHODOLOGIE.md, § 3.7, à titre historique.
 - **Taxe actuelle (maillon porteur).** La TFPB est un impôt sur le
   **bâti** : les parcelles non bâties n'en portent aucune part. Elles paient
   aujourd'hui la TFPNB et sa taxe additionnelle, que la réforme remplace sur le

@@ -181,7 +181,7 @@ describe("poorestSentence", () => {
     expect(t).toContain("dans 16 des 18 territoires");
     expect(t).toMatch(/exceptions : (Villeurbanne et Bourg-en-Bresse|Bourg-en-Bresse et Villeurbanne)/);
     expect(t).toContain("baisse dans 14 de ces 18 territoires dans le cas central et dans 11 dans la variante locale");
-    expect(t).toContain("Dans les 4 territoires où il ne baisse pas dans le cas central, leur ménage type paie tout de même moins");
+    expect(t).toContain("Dans les 4 territoires où il ne baisse pas dans le cas central, le ménage type du cinquième le plus modeste paie tout de même moins");
   });
 
   it("claims nothing about the typical household unless it pays less in every rise", () => {

@@ -205,8 +205,8 @@ export function poorestSentence(s: ImpactSummary): string {
   if (rises > 0 && s.poorestRiseHouseholdFalls === rises) {
     out.push(
       `${rises > 1 ? `Dans les ${rises} territoires où il ne baisse pas` : "Là où il ne baisse pas"} ` +
-        `dans le cas central, leur ménage type paie tout de même moins : la hausse se concentre ` +
-        `sur une minorité de logements.`,
+        `dans le cas central, le ménage type du cinquième le plus modeste paie tout de même moins : ` +
+        `l'impôt augmente pour moins de la moitié de ces logements.`,
     );
   }
   return out.join(" ");

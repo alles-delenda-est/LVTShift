@@ -745,7 +745,10 @@ export default function MethodologiePage() {
           une limitation qui ne bloque pas la modélisation mais doit être
           signalée.
             {notInRegister.length > 0 && (
-              <> Il reste à compléter pour {listFr(notInRegister)}.</>
+              <>
+                {" "}Il reste à compléter pour {listFr(notInRegister)}, ainsi que pour
+                les autres communes des territoires de Lille et de Brest.
+              </>
             )}
           </p>
 
@@ -975,7 +978,7 @@ export default function MethodologiePage() {
               2017). À Lyon et à Paris, elle donne environ 39&nbsp;% (sur la base
               de 2025), contre 29 et 26&nbsp;% dans le cas central et 11 à
               13&nbsp;% avec l&apos;ancienne borne basse (CFE brute) ; elle dépasse aussi le cas central dans
-              les autres communes publiées
+              les autres communes présentées individuellement
               {variantBelow.length > 0 && <>, sauf celles-ci : {listFr(variantBelow)}</>}. Ces chiffres datent de
               2017 et restent approximatifs (environ 5&nbsp;points par commune),
               mais l&apos;ancienne borne basse, le cas où les logements de Lyon
@@ -983,15 +986,12 @@ export default function MethodologiePage() {
               Depuis le 31 octobre 2026, cette estimation locale la remplace.
             </p>
             <p className="font-body text-sm text-encre leading-relaxed">
-              <strong>Les machines.</strong> Par choix, la réforme modélisée
-              taxe le sol et les bâtiments, pas les machines et installations
-              fixes des usines, pour ne pas pénaliser l&apos;investissement.
-              Ce choix pèse peu : les taxer ne déplacerait l&apos;impôt
-              industriel que de 1 à 3 points à l&apos;échelle d&apos;une
-              couronne (dans la couronne lyonnaise, la baisse passerait de
-              63&nbsp;% à 60–62&nbsp;%), jusqu&apos;à 14 points dans une
-              commune très industrielle. Elle tient
-              surtout à un foncier industriel bon marché.
+              <strong>Les machines.</strong> Par choix, la réforme modélisée ne
+              taxe que le sol : ni les bâtiments, ni les machines et
+              installations fixes des usines, pour ne pas pénaliser
+              l&apos;investissement. La taxe foncière d&apos;aujourd&apos;hui
+              porte sur les deux. C&apos;est pourquoi l&apos;impôt de
+              l&apos;industrie, dont le foncier est bon marché, baisse autant.
             </p>
           </div>
 
@@ -1132,10 +1132,10 @@ export default function MethodologiePage() {
               3&nbsp;m pour le logement. Le maillon le moins sûr est le rapport entre surface
               habitable et surface brute sous-jacent aux coûts : un écart de
               0,05 déplace la valeur bâti d&apos;environ 7&nbsp;%, qui se
-              reporte sur le résiduel foncier. Le registre signale en WARN les
-              communes dont la part foncière imputée sort de la fourchette
-              40–65&nbsp;% ({band.above} au-dessus et {band.below} en dessous sur {band.of}, dont Paris,
-              La Rochelle et Cahors dans le panel). Cette fourchette est un
+              reporte sur le résiduel foncier. La part foncière imputée sort de la
+              fourchette 40–65&nbsp;% dans {band.above + band.below} des {band.of} communes modélisées
+              ({band.above} au-dessus, dont Paris et La Rochelle, et {band.below} en dessous, dont
+              Cahors) ; le registre le signale en WARN. Cette fourchette est un
               repère à l&apos;échelle d&apos;une métropole, pas un test que
               chaque commune devrait passer : les communes limitrophes de Paris
               (75&nbsp;%) se situent naturellement entre 65 et 75&nbsp;%, comme

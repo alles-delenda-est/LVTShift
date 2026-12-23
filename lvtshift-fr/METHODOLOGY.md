@@ -929,7 +929,7 @@ process per commune); `export_web.build_territory_payload` then pools the
 per-parcel results into aggregates. The sensitivity band is re-solved commune by
 commune, each on its own levy, before pooling; income quintiles
 are ranked across the whole ring. A member that fails is listed in the payload's
-`coverage`, never imputed. Montreuil and Villeurbanne appear both alone and in
+`coverage`, never imputed. Montreuil, Villeurbanne, Lille and Brest appear both alone and in
 their ring; the site's panel totals count them once.
 
 **Sensitivity band.** Because land value is imputed, every published figure carries
@@ -1521,7 +1521,7 @@ Ranked by how much they move published (category/quintile) results.
      Nationally it gives 32.7 % for business premises and industry, against
      about 32.4 % implied by the Cour des comptes. Locally it puts that share
      far above the raw proxy in every modelled city, and above the 2.5 case
-     except in Figeac: Lyon ≈ 39 % (2025 basis) against 12.5 % (raw) and 28.8 %
+     in 12 of the 19 communes shown individually (Paris, Lyon and Lille among them): Lyon ≈ 39 % (2025 basis) against 12.5 % (raw) and 28.8 %
      (central), Paris ≈ 39 % against 11.3 % and 26.3 %. Read ± 5 points per
      commune (vacancy, outbuildings, exempt social housing; 2017 data). The raw
      proxy, the case where homes in Lyon and Paris pay less, therefore looks
@@ -1535,14 +1535,9 @@ Ranked by how much they move published (category/quintile) results.
      BD TOPO usage decides the group; a shop not recorded as a secondary usage
      is taxed as housing.
    - **Plant is out of scope by design, not a limitation.** The modelled
-     reform taxes land and buildings, not fixed industrial plant (the project
-     lead's decision, in line with land-value-tax theory; §3.7). Art. 1499
-     values include plant and the model's improvement value counts only the
-     shed, so the model matches the decision. Taxing plant would move
-     industrial bills by only 1–3 points (Lyon ring −63 % → −62 % depreciated
-     or −60 % gross; up to 14 points in single industrial communes): the cut
-     comes overwhelmingly
-     from cheap industrial land.
+     reform taxes land alone, so neither buildings nor fixed industrial plant
+     (the project lead's decision, in line with land-value-tax theory; §3.7,
+     which keeps the estimate made under the former split rate).
 2. **Built land: a site value that cannot be checked directly, on a residual
    total.**
    - **No direct check.** Site value (§3.4) cannot be checked against sales of

@@ -83,7 +83,7 @@ both, giving ranges where they differ.
   territories with an income split (not in Villeurbanne and Bourg-en-Bresse).
   Absolute claims are weaker: its total falls in 14 of 18 (11 in the variant).
   The 18 are not independent: the two Brest entries rest on the same IRIS, and
-  Lille is inside its ring.
+  Lille, Montreuil and Villeurbanne are inside their rings.
 - Hand-written counts go stale when the panel grows (Dec 2026). Adding ten
   territories left « sauf un, Villeurbanne » on the protections page while the home
   page, computed at build, was right. Counts and place lists in prose are now

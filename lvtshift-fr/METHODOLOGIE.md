@@ -1045,7 +1045,7 @@ agrège ensuite les résultats par parcelle. La bande de sensibilité est
 recalculée commune par commune, chacune sur son propre produit, avant
 agrégation ; les quintiles de revenu sont classés sur toute la
 couronne. Une commune en échec figure dans le champ `coverage`, jamais imputée.
-Montreuil et Villeurbanne apparaissent seules et dans leur couronne ; les totaux du
+Montreuil, Villeurbanne, Lille et Brest apparaissent seules et dans leur couronne ; les totaux du
 panel sur le site ne les comptent qu'une fois.
 
 **Bande de sensibilité.** La valeur du sol étant imputée, chaque chiffre publié porte
@@ -1696,7 +1696,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      (REI 2017, `J11` et `E11`). À l'échelle nationale, elle donne 32,7 % pour les
      locaux professionnels et l'industrie, contre environ 32,4 % d'après la Cour
      des comptes. Localement, elle situe cette part bien au-dessus du proxy brut
-     dans toutes les villes modélisées, et au-dessus du cas à 2,5 sauf à Figeac :
+     dans toutes les villes modélisées, et au-dessus du cas à 2,5
+     dans 12 des 19 communes présentées individuellement (dont Paris, Lyon et Lille) :
      Lyon ≈ 39 % (base 2025) contre 12,5 % (brut) et 28,8 % (central), Paris
      ≈ 39 % contre 11,3 % et 26,3 %. À lire à ± 5 points par commune (vacance,
      dépendances, logements sociaux exonérés ; données 2017). Le proxy brut, cas
@@ -1712,15 +1713,10 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      groupe ; un commerce non enregistré en usage secondaire est imposé comme
      du logement.
    - **L'outillage est hors champ par choix, ce n'est pas une limite.** La
-     réforme modélisée taxe le sol et le bâti, pas l'outillage industriel fixe
-     (décision du responsable du projet, conforme à la théorie de la taxe
-     foncière sur le sol ; §3.7). Les valeurs de l'art. 1499 incluent
-     l'outillage et la valeur bâtie du modèle ne compte que le hangar : le
-     modèle suit donc ce choix. Taxer l'outillage ne déplacerait les
-     cotisations industrielles que de 1 à 3 points (couronne lyonnaise −63 % →
-     −62 % déprécié ou −60 % brut ; jusqu'à 14 points dans une commune
-     industrielle isolée) : la baisse
-     vient avant tout du foncier industriel bon marché.
+     réforme modélisée ne taxe que le sol, donc ni le bâti ni l'outillage
+     industriel fixe (décision du responsable du projet, conforme à la théorie
+     de la taxe foncière sur le sol ; §3.7, qui conserve l'estimation faite
+     sous l'ancien split-rate).
 2. **Terrain bâti : une valeur du site invérifiable directement, sur un total
    résiduel.**
    - **Pas de vérification directe.** La valeur du site (§3.4) ne peut pas être
