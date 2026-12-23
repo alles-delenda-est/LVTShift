@@ -1,6 +1,6 @@
 import type { BandCategoryRow, BandQuintileRow, Commune, SensitivityLeg } from "@/lib/types";
 import { shiftedPct } from "@/lib/shift";
-import { signedPct } from "@/lib/format";
+import { listFr, signedPct } from "@/lib/format";
 
 /**
  * Counts behind the home page's "who pays" card, computed from the published
@@ -28,6 +28,9 @@ export interface LegCounts {
   poorestPayLess: number;
   /** Territories where the poorest fifth's total change is below the richest fifth's. */
   poorestBelowRichest: number;
+  /** Territories where the poorest fifth's total rises but its typical
+   *  household (each dwelling counted once) pays less. */
+  poorestRiseHouseholdFalls: number;
 }
 
 /** Poorest and richest fifths' total change under one hypothesis, %. */
@@ -70,6 +73,8 @@ interface Inputs {
   block: number | null;
   q1: number | null;
   q5: number | null;
+  /** The poorest fifth's typical household. */
+  q1Household: number | null;
 }
 
 function median(rows: BandCategoryRow[] | null | undefined, category: string): number | null {
@@ -80,6 +85,10 @@ function total(rows: BandQuintileRow[] | null | undefined, quintile: number): nu
   return rows?.find((r) => r.quintile === quintile)?.total_change_pct ?? null;
 }
 
+function household(rows: BandQuintileRow[] | null | undefined, quintile: number): number | null {
+  return rows?.find((r) => r.quintile === quintile)?.household_median_change_pct ?? null;
+}
+
 function centralInputs(c: Commune): Inputs {
   const rows = c.kind === "territory" ? c.by_income_quintile_within : c.by_income_quintile;
   return {
@@ -88,6 +97,7 @@ function centralInputs(c: Commune): Inputs {
     block: median(c.by_category, "Large Multi-Family (5+ units)"),
     q1: total(rows, 1),
     q5: total(rows, 5),
+    q1Household: household(rows, 1),
   };
 }
 
@@ -99,6 +109,7 @@ function legInputs(c: Commune, leg: SensitivityLeg): Inputs {
     block: median(leg.by_category, "Large Multi-Family (5+ units)"),
     q1: total(rows, 1),
     q5: total(rows, 5),
+    q1Household: household(rows, 1),
   };
 }
 
@@ -115,6 +126,9 @@ function count(inputs: Inputs[]): LegCounts {
     poorestAnalysable: analysable.length,
     poorestPayLess: analysable.filter((i) => i.q1! < 0).length,
     poorestBelowRichest: analysable.filter((i) => i.q1! < i.q5!).length,
+    poorestRiseHouseholdFalls: analysable.filter(
+      (i) => i.q1! > 0 && i.q1Household != null && i.q1Household < 0,
+    ).length,
   };
 }
 
@@ -168,6 +182,35 @@ export function impactSummary(communes: Commune[]): ImpactSummary {
 const fifths = (p: FifthsPair) =>
   `les plus modestes ${signedPct(p.poorest)}, les plus aisés ${signedPct(p.richest)}`;
 const doesWorse = (p: FifthsPair) => !(p.poorest < p.richest);
+
+/** The protections page's sentences on the poorest fifth, or "" when no
+ *  territory has an income split. They were once written by hand and went stale
+ *  when ten territories were added: keep every count computed. */
+export function poorestSentence(s: ImpactSummary): string {
+  const n = s.poorestAnalysable;
+  if (n === 0) return "";
+  const both = s.alt != null;
+  const names = s.poorestExceptions.map((e) => e.name);
+  const out = [
+    `Pris dans leur ensemble, les ménages les plus modestes s'en sortent mieux que les plus ` +
+      `aisés dans ${s.poorestBelowRichestBoth} des ${n} territoires où le modèle peut le mesurer` +
+      (both ? ", dans le cas central comme dans la variante locale sur la taxe actuelle" : "") +
+      (names.length ? ` (${names.length > 1 ? "exceptions" : "exception"} : ${listFr(names)})` : "") +
+      ".",
+    `Leur impôt total baisse dans ${s.poorestPayLess} de ces ${n} territoires dans le cas central` +
+      (s.alt ? ` et dans ${s.alt.poorestPayLess} dans la variante locale` : "") +
+      (s.poorestPayLess < n ? " ; ailleurs, il augmente ou reste stable." : "."),
+  ];
+  const rises = n - s.poorestPayLess;
+  if (rises > 0 && s.poorestRiseHouseholdFalls === rises) {
+    out.push(
+      `${rises > 1 ? `Dans les ${rises} territoires où il ne baisse pas` : "Là où il ne baisse pas"} ` +
+        `dans le cas central, leur ménage type paie tout de même moins : la hausse se concentre ` +
+        `sur une minorité de logements.`,
+    );
+  }
+  return out.join(" ");
+}
 
 /**
  * Plain-French note for the exception(s) to the « X sur Y » headline, two

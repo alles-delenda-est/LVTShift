@@ -132,6 +132,8 @@ export interface Commune {
       method: string; members_calibrated?: number;
       target_industrial_share?: number | null; achieved_industrial_share?: number | null;
       target_professional_share?: number | null; achieved_professional_share?: number | null;
+      /** professional share under the local variant (2017 taxe d'habitation) */
+      target_professional_low_share?: number | null;
       /** industrial and professional treated as one group (warehouses taxed as professional premises) */
       industrial_merged_into_professional?: boolean;
     };

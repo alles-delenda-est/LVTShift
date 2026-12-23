@@ -4,8 +4,8 @@ import type { Commune, IndexCommune } from "@/lib/types";
  * Land share of every modelled commune in the panel, de-duplicated by key.
  *
  * The home page used to take its min–max over the selector entries only
- * (11 communes + 2 territory aggregates), which hid the member communes'
- * spread: the true maximum is a member (Neuilly-sur-Seine, 78,1 %), not
+ * (communes and territory aggregates), which hid the member communes'
+ * spread: the true maximum is a member (Neuilly-sur-Seine), not
  * Paris. Territory members come from each territory's own payload.
  */
 export function panelLandShares(

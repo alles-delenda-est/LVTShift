@@ -1,6 +1,13 @@
 import Link from "next/link";
-import { loadIndex, loadValidation, loadRegister } from "@/lib/data";
-import { pct } from "@/lib/format";
+import { loadCommune, loadIndex, loadValidation, loadRegister } from "@/lib/data";
+import { listFr, pct, signedPct } from "@/lib/format";
+import {
+  outsideLandShareBand,
+  poorestTotals,
+  variantNotAboveCentral,
+  withoutQuintiles,
+} from "@/lib/methodologyFacts";
+import { panelLandShares } from "@/lib/panel";
 import type { ValidationCheck, RegisterCommune, RegisterCheck } from "@/lib/types";
 
 export const metadata = {
@@ -105,6 +112,18 @@ type RegisterDisplayRow =
 export default function MethodologiePage() {
   const { communes } = loadIndex();
   const { communes: registerCommunes } = loadRegister();
+
+  // Figures quoted in the prose below, computed so they follow the payloads
+  const payloads = communes.map((c) => loadCommune(c.commune_key));
+  const band = outsideLandShareBand(panelLandShares(communes, loadCommune).values());
+  const variantBelow = variantNotAboveCentral(payloads);
+  const noQuintiles = withoutQuintiles(payloads);
+  const inRegister = new Set(registerCommunes.map((rc) => rc.commune_key));
+  const notInRegister = communes
+    .filter((c) => c.kind !== "territory" && !inRegister.has(c.commune_key))
+    .map((c) => c.name);
+  const parisPoorest = poorestTotals(loadCommune("paris"));
+  const lyonPoorest = poorestTotals(loadCommune("lyon"));
 
   // Validation rows: flatten all checks across all modellable communes
   const validationRows: ValidationRow[] = communes.flatMap((c) => {
@@ -725,7 +744,10 @@ export default function MethodologiePage() {
           <span className="font-semibold text-amber-700">WARN</span> signifie
           une limitation qui ne bloque pas la modélisation mais doit être
           signalée.
-        </p>
+            {notInRegister.length > 0 && (
+              <> Il reste à compléter pour {listFr(notInRegister)}.</>
+            )}
+          </p>
 
         <div className="mb-6 border-l-4 border-rouge pl-5 max-w-2xl">
           <p className="text-sm text-encre leading-relaxed">
@@ -927,11 +949,13 @@ export default function MethodologiePage() {
               commune. Le site publie donc, à côté du cas central, une variante
               locale : la part des entreprises qu&apos;implique, commune par
               commune, la taxe d&apos;habitation de 2017, qui portait encore sur
-              tous les logements occupés. En ville, elle est plus élevée que
-              dans le cas central, et les ménages paient donc davantage : à
-              Paris, le cinquième le plus modeste voit son impôt baisser de
-              25&nbsp;% dans le cas central et de 15&nbsp;% dans la variante
-              locale ; à Lyon, de 16&nbsp;% et de 5&nbsp;%. Dans les deux cas,
+              tous les logements occupés. Dans les grandes villes, elle est le
+              plus souvent plus élevée que dans le cas central, et les ménages
+              paient donc davantage. Pour le cinquième le plus modeste, l&apos;effet
+              de la réforme est de {signedPct(parisPoorest.central)} à Paris dans
+              le cas central et de {signedPct(parisPoorest.local)} dans la
+              variante locale ; à Lyon, de {signedPct(lyonPoorest.central)} et de{" "}
+              {signedPct(lyonPoorest.local)}. Dans les deux cas,
               le cinquième le plus aisé paie le plus. Les nouvelles cotisations
               sont les mêmes : seul le point de départ change. Seuls les
               Fichiers fonciers, qui donnent la valeur réelle de chaque local,
@@ -951,7 +975,8 @@ export default function MethodologiePage() {
               2017). À Lyon et à Paris, elle donne environ 39&nbsp;% (sur la base
               de 2025), contre 29 et 26&nbsp;% dans le cas central et 11 à
               13&nbsp;% avec l&apos;ancienne borne basse (CFE brute) ; elle dépasse aussi le cas central dans
-              les autres villes modélisées, sauf à Figeac. Ces chiffres datent de
+              les autres communes publiées
+              {variantBelow.length > 0 && <>, sauf celles-ci : {listFr(variantBelow)}</>}. Ces chiffres datent de
               2017 et restent approximatifs (environ 5&nbsp;points par commune),
               mais l&apos;ancienne borne basse, le cas où les logements de Lyon
               et de Paris payaient moins, paraissait invraisemblable en ville.
@@ -988,13 +1013,15 @@ export default function MethodologiePage() {
               Les couronnes — « Paris extra-muros » (les 122 communes des
               Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne) et
               « Lyon extra-muros » (les 57 autres communes de la Métropole de
-              Lyon) — ne sont pas modélisées comme un impôt métropolitain unique.
+              Lyon), « Lille et première couronne » (19 communes, Lille
+              comprise) et « Brest et Brest métropole » (8 communes, Brest
+              comprise) — ne sont pas modélisées comme un impôt métropolitain unique.
               Chaque commune est résolue séparément, à recettes constantes sur son
               propre produit, puis les résultats sont agrégés ; la bande de
               sensibilité est elle aussi recalculée commune par commune. Les
               quintiles de revenu y sont classés à l&apos;échelle de toute la
-              couronne. Montreuil et Villeurbanne figurent à la fois seules et
-              dans leur couronne ; les totaux du panel ne les comptent qu&apos;une
+              couronne. Montreuil, Villeurbanne, Lille et Brest figurent à la
+              fois seules et dans leur couronne ; les totaux du panel ne les comptent qu&apos;une
               fois.
             </p>
             <p className="font-body text-sm text-encre leading-relaxed mt-3">
@@ -1107,7 +1134,7 @@ export default function MethodologiePage() {
               0,05 déplace la valeur bâti d&apos;environ 7&nbsp;%, qui se
               reporte sur le résiduel foncier. Le registre signale en WARN les
               communes dont la part foncière imputée sort de la fourchette
-              40–65&nbsp;% (37 au-dessus et 2 en dessous sur 188, dont Paris,
+              40–65&nbsp;% ({band.above} au-dessus et {band.below} en dessous sur {band.of}, dont Paris,
               La Rochelle et Cahors dans le panel). Cette fourchette est un
               repère à l&apos;échelle d&apos;une métropole, pas un test que
               chaque commune devrait passer : les communes limitrophes de Paris
@@ -1130,15 +1157,14 @@ export default function MethodologiePage() {
             <p className="font-body text-sm text-encre leading-relaxed">
               L&apos;analyse distributive par quintile de revenu repose sur les
               données Filosofi (INSEE) à l&apos;échelle des IRIS. Dans les
-              communes disposant de peu d&apos;IRIS distincts — en particulier
-              Cahors et Figeac — le nombre de revenus IRIS distincts est
+              communes disposant de peu d&apos;IRIS distincts —{" "}
+              {listFr(noQuintiles)} — le nombre de revenus IRIS distincts est
               insuffisant pour former cinq quintiles stables : il en faut au
               moins dix, soit deux par quintile. Pour ces
               communes, l&apos;exportateur émet{" "}
               <code className="text-xs font-mono bg-lisere px-1">null</code>{" "}
               pour la décomposition par quintile, et aucun graphique de revenu
-              n&apos;est publié. Cela est documenté dans le registre
-              d&apos;ingestion pour chaque commune concernée.
+              n&apos;est publié.
             </p>
           </div>
 

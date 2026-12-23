@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bothPayLessNote, countRange, exceptionNote, impactSummary, quintileGaps } from "./impactSummary";
+import { bothPayLessNote, countRange, exceptionNote, impactSummary, poorestSentence, quintileGaps } from "./impactSummary";
 import { loadCommune, loadIndex } from "./data";
 import type { Commune } from "./types";
 
@@ -41,6 +41,7 @@ describe("impactSummary on the published data", () => {
       poorestAnalysable: 18,
       poorestPayLess: 11,
       poorestBelowRichest: 16,
+      poorestRiseHouseholdFalls: 7,
     });
     expect(s.poorestBelowRichestBoth).toBe(16);
   });
@@ -169,5 +170,30 @@ describe("bothPayLessNote", () => {
   });
   it("says nothing when a group pays more everywhere", () => {
     expect(bothPayLessNote(communes, gaps.filter((g) => g.richest > 0))).toBeNull();
+  });
+});
+
+describe("poorestSentence", () => {
+  const all = loadIndex().communes.map((c) => loadCommune(c.commune_key));
+
+  it("states the published counts and names every exception", () => {
+    const t = poorestSentence(impactSummary(all));
+    expect(t).toContain("dans 16 des 18 territoires");
+    expect(t).toMatch(/exceptions : (Villeurbanne et Bourg-en-Bresse|Bourg-en-Bresse et Villeurbanne)/);
+    expect(t).toContain("baisse dans 14 de ces 18 territoires dans le cas central et dans 11 dans la variante locale");
+    expect(t).toContain("Dans les 4 territoires où il ne baisse pas dans le cas central, leur ménage type paie tout de même moins");
+  });
+
+  it("claims nothing about the typical household unless it pays less in every rise", () => {
+    const v = loadCommune("villeurbanne");
+    const rows = v.by_income_quintile!.map((r) =>
+      r.quintile === 1 ? { ...r, household_median_change_pct: 3 } : r);
+    const t = poorestSentence(impactSummary([{ ...v, by_income_quintile: rows }]));
+    expect(t).toContain("exception : Villeurbanne");
+    expect(t).not.toContain("ménage type");
+  });
+
+  it("is empty without any income split", () => {
+    expect(poorestSentence(impactSummary([loadCommune("cahors")]))).toBe("");
   });
 });

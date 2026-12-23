@@ -378,7 +378,8 @@ export default function Home() {
             </h3>
             <p className="text-sm text-gris">
               {singles} communes et {rings} couronnes détaillées par catégorie
-              de bien et par quintile de revenu &middot; {totalCommunes}{" "}
+              de bien, dont {impact.poorestAnalysable} aussi par quintile de
+              revenu &middot; {totalCommunes}{" "}
               communes et {totalParcels.toLocaleString("fr-FR")} parcelles
               modélisées au total.
             </p>

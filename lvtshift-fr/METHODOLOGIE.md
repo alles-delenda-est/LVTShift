@@ -921,8 +921,9 @@ Montreuil, la part de l'impôt actuel des parcelles sociales baisse de 23 % (65
 d'entre elles ne paient rien aujourd'hui), les autres parcelles payant la
 différence, et la catégorie paie −4,2 % au total après la réforme : les
 résidences denses gagnent à un impôt foncier, même une fois leurs exonérations
-supprimées. La catégorie Logement social figure dans 11 des 13 territoires
-publiés ; à Cahors et Figeac, elle rejoint « Autre » par les règles de diffusion.
+supprimées. La catégorie Logement social figure dans 17 des 23 territoires
+publiés ; à Cahors, Figeac, Brest, Marboz et Gimont, elle rejoint « Autre » par
+les règles de diffusion, et le modèle n'en trouve pas à Équennes-Éramecourt.
 Retirer les résidences sociales des chiffres par ménage rend le total du
 cinquième le plus modeste moins favorable là où elles logent beaucoup des plus
 modestes (calcul du 4 novembre au taux 4:1 : Villeurbanne −6,1 % → −1,5 %,

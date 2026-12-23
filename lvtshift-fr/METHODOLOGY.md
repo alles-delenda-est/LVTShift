@@ -817,8 +817,9 @@ today's tax falls by 23 % (65 of them pay nothing today), the other parcels
 making up the difference, and the category pays −4.2 % in total under the
 reform: dense
 estates gain from a land tax even once their exemptions end. The Social Housing
-category is shown in 11 of the 13 published territories; in Cahors and Figeac it
-joins "Other" under the disclosure rules. Taking social estates out of the
+category is shown in 17 of the 23 published territories; in Cahors, Figeac,
+Brest, Marboz and Gimont it joins "Other" under the disclosure rules, and the
+model finds none in Équennes-Éramecourt. Taking social estates out of the
 household figures makes the poorest fifth's total less favourable where they
 house many of the poorest (4:1 run of 4 November: Villeurbanne −6.1 % → −1.5 %,
 Montreuil −18.8 % → −8.4 %): the estates' gain goes to their landlords. A category median now
