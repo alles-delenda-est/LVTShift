@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bothPayLessNote, countRange, exceptionNote, impactSummary, poorestSentence, quintileGaps } from "./impactSummary";
+import { bothPayLessNote, countRange, exceptionNote, impactSummary, poorestSentence, quintileGaps, repeatedIncomeSplits } from "./impactSummary";
 import { loadCommune, loadIndex } from "./data";
 import type { Commune } from "./types";
 
@@ -22,9 +22,9 @@ describe("impactSummary on the published data", () => {
     expect(s.smallBuildingsPayLess).toBe(11);
     expect(s.blocksAnalysable).toBe(22); // Équennes-Éramecourt has no 5+ blocks
     expect(s.blocksPayLess).toBe(22);
-    expect(s.poorestAnalysable).toBe(18); // 5 small communes/villages: no quintiles
-    expect(s.poorestPayLess).toBe(14);
-    expect(s.poorestBelowRichest).toBe(16); // Villeurbanne & Bourg-en-Bresse
+    expect(s.poorestAnalysable).toBe(17); // 5 small communes: no quintiles; Brest counted once
+    expect(s.poorestPayLess).toBe(13);
+    expect(s.poorestBelowRichest).toBe(15); // Villeurbanne & Bourg-en-Bresse
     expect(s.houseMedianMin).toBe(-35.8); // Gimont
     expect(s.houseMedianMax).toBe(117); // Paris
     expect(s.shiftMin).toBe(23.2); // Paris
@@ -38,20 +38,29 @@ describe("impactSummary on the published data", () => {
       smallBuildingsPayLess: 12,
       blocksAnalysable: 22,
       blocksPayLess: 22,
-      poorestAnalysable: 18,
-      poorestPayLess: 11,
-      poorestBelowRichest: 16,
+      poorestAnalysable: 17,
+      poorestPayLess: 10,
+      poorestBelowRichest: 15,
       poorestRiseHouseholdFalls: 7,
     });
-    expect(s.poorestBelowRichestBoth).toBe(16);
+    expect(s.poorestBelowRichestBoth).toBe(15);
+  });
+
+  it("counts Brest once: the métropole's income split is the commune's own", () => {
+    expect([...repeatedIncomeSplits(communes)]).toEqual(["brest-metropole"]);
+    expect(s.repeatedIncomeSplits).toEqual(["Brest et Brest métropole"]);
+    // without the commune on the site, the métropole's split counts
+    const alone = communes.filter((c) => c.commune_key !== "brest");
+    expect(repeatedIncomeSplits(alone).size).toBe(0);
+    expect(impactSummary(alone).poorestAnalysable).toBe(17);
   });
 });
 
-describe("the exceptions to the « sur 18 » headline", () => {
+describe("the exceptions to the « sur 17 » headline", () => {
   const communes = loadIndex().communes.map((c) => loadCommune(c.commune_key));
   const s = impactSummary(communes);
 
-  it("lists Villeurbanne and Bourg-en-Bresse, explaining 16 sur 18", () => {
+  it("lists Villeurbanne and Bourg-en-Bresse, explaining 15 sur 17", () => {
     expect(s.poorestExceptions).toEqual([
       {
         name: "Villeurbanne",
@@ -178,9 +187,9 @@ describe("poorestSentence", () => {
 
   it("states the published counts and names every exception", () => {
     const t = poorestSentence(impactSummary(all));
-    expect(t).toContain("dans 16 des 18 territoires");
+    expect(t).toContain("dans 15 des 17 territoires");
     expect(t).toMatch(/exceptions : (Villeurbanne et Bourg-en-Bresse|Bourg-en-Bresse et Villeurbanne)/);
-    expect(t).toContain("baisse dans 14 de ces 18 territoires dans le cas central et dans 11 dans la variante locale");
+    expect(t).toContain("baisse dans 13 de ces 17 territoires dans le cas central et dans 10 dans la variante locale");
     expect(t).toContain("Dans les 4 territoires où il ne baisse pas dans le cas central, le ménage type du cinquième le plus modeste paie tout de même moins");
   });
 

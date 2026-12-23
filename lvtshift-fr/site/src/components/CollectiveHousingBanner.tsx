@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { signedPct, signedPctAxis } from "@/lib/format";
+import { listFr, signedPct, signedPctAxis } from "@/lib/format";
 import type { ImpactSummary, QuintileGap } from "@/lib/impactSummary";
 import VariantTerm from "@/components/VariantTerm";
 
@@ -256,7 +256,10 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
               </ul>
               <p className="text-xs text-gris mt-4">
                 Les 20 % de ménages les plus modestes : {impact.poorestAnalysable}{" "}
-                territoires où le découpage par revenu est possible. Immeubles :{" "}
+                territoires où le découpage par revenu est possible
+                {impact.repeatedIncomeSplits.length > 0 &&
+                  ` (sans recompter ${listFr(impact.repeatedIncomeSplits)}, dont le découpage est celui d’une commune déjà comptée)`}
+                . Immeubles :{" "}
                 {impact.blocksAnalysable} territoires qui en comptent (sur{" "}
                 {impact.territories} au total).
               </p>
