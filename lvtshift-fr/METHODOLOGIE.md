@@ -1416,8 +1416,8 @@ nues, évaluées comme terrains à diviser (PR #85, 25 novembre : tous les
 territoires recalculés). Les onze communes d'origine présentées individuellement
 (de Grenoble à Lyon dans le tableau) ont été recalculées le 23 décembre 2026 avec
 le même modèle, la copie des données sources utilisée en novembre n'ayant pas été
-conservée : écarts d'au plus 1,7 point pour un groupe de revenu et 3,8 points pour
-une catégorie hors terrain nu, sans changement de signe.
+conservée : écarts d'au plus 1,7 point pour un groupe de revenu (total et ménage type) et
+3,8 points pour une catégorie hors terrain nu, sans changement de signe.
 Mêmes colonnes que ci-dessus, données publiées depuis :
 
 | | Part déplacée, % du produit | Maisons | 2–4 | 5+ | Commerce | Totaux Q1 / Q5 |
@@ -1656,7 +1656,7 @@ ces règles à l'export et sur chaque fichier publié (test CI).
 - **Part foncière descendante** — terrain total ÷ valeur immobilière bâtie totale
   doit avoisiner le patrimoine national de l'INSEE (44–51 % de terrain fin 2023). Cahors
   atteignait ~53 % après la correction d'année de construction par DPE (contre
-  85 % dégénéré auparavant — voir §6) et se situe à 38,0 % avec la valorisation
+  85 % dégénéré auparavant — voir §6) et se situe à 38,1 % avec la valorisation
   du non-résidentiel par type. La fourchette 40–65 % est un repère
   métropolitain, non un test par commune (§3.7).
 - **Cohérence de signe** — le foncier agricole/naturel, hors de la réforme, ne

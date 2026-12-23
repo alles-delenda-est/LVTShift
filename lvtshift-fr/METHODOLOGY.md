@@ -1267,8 +1267,9 @@ net of roads (PR #84); house-scale plots beyond 5,000 m², built or vacant,
 valued as subdivision sites (PR #85, 25 November: every territory re-run). The eleven original communes shown individually
 (Grenoble to Lyon in the table) were run again on 23 December 2026 with the same
 model, because the copy of the source data used in November was not kept:
-differences of at most 1.7 points for an income group and 3.8 points for a
-category other than vacant land, with no change of sign.
+differences of at most 1.7 points for an income group (group total and typical
+household) and 3.8 points for a category other than vacant land, with no change
+of sign.
 Same columns as above, payloads published since:
 
 | | Shift, % of levy | Houses | 2–4 | 5+ | Commercial | Q1 / Q5 totals |
@@ -1484,7 +1485,7 @@ published file (CI test).
 - **Top-down land share** — total land ÷ total built real-estate value should sit
   near INSEE's national balance sheet (44–51 % land at end-2023). Cahors came to ~53 % after
   the DPE construction-year fix (it was a degenerate 85 % before — see §6) and
-  is at 38.0 % with the per-type non-residential valuation. The 40–65 % range
+  is at 38.1 % with the per-type non-residential valuation. The 40–65 % range
   is a metro-wide reference, not a per-commune test (§3.7).
 - **Sign checks** — agricultural/natural land, outside the reform, bears none of
   the levy (1.1 % in Cahors before it was excluded); under-used constructible land pays *more* (the LVT
