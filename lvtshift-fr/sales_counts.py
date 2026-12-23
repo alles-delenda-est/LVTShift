@@ -1,4 +1,4 @@
-"""Usable DVF sales per commune, read from the run logs, for the site's
+"""Usable DVF sales of houses and flats per commune, read from the run logs, for the site's
 "few sales" warning (site/src/lib/fewSales.ts).
 
 run_commune.py prints the count of usable sales but does not export it. This
@@ -46,6 +46,8 @@ def collect(log_dirs: list[str], keys: list[str]) -> dict[str, int]:
                 n = count_in_log(log.read_text(encoding="utf-8", errors="replace"))
                 if n is not None:
                     counts[key] = n
+                else:
+                    print(f"warning: no count in {log}, keeping {counts.get(key)}")
     missing = [k for k in keys if k not in counts]
     if missing:
         raise SystemExit(f"no usable-sales count for: {', '.join(missing)}")

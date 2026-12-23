@@ -1,6 +1,6 @@
 /**
  * Communes whose prices rest on few sales. The counts are the usable DVF sales
- * of the published runs, collected by sales_counts.py; a test checks that every
+ * of houses and flats in the published runs (building plots are not counted), collected by sales_counts.py; a test checks that every
  * published commune has one.
  */
 import counts from "./salesCounts.json";

@@ -80,8 +80,8 @@ export default function TerritoryMembers({ members, coverage }: TerritoryMembers
       </p>
       {few.length > 0 && (
         <p className="text-xs text-encre mt-2 font-body">
-          * À lire avec prudence : les prix reposent sur peu de ventes en cinq
-          ans ({few.map((f) => `${f.name} : ${f.n}`).join(" ; ")}).
+          * À lire avec prudence : les prix reposent sur peu de ventes de
+          logements en cinq ans ({few.map((f) => `${f.name} : ${f.n}`).join(" ; ")}).
         </p>
       )}
     </div>
