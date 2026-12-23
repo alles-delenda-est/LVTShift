@@ -130,6 +130,7 @@ both, giving ranges where they differ.
 - Bundle size at scale: at what commune count does the static prerender become too slow
   or the client bundle too large? Likely fine to 50 communes; beyond that, consider
   dynamic loading per commune key.
-- What an expert reviewer should attack first: the construction costs of the ten
-  territories added in December 2026 (pilot values, not yet sourced), villages
+- What an expert reviewer should attack first: the construction costs (sourced for
+  the ten territories added in December 2026, but Brest looks high; still pilot
+  values in seven communes), villages
   resting on a handful of sales, and the business share of today's tax.

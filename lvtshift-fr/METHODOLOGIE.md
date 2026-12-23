@@ -1777,7 +1777,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    dépréciation). Nette amélioration sur la base dégénérée antérieure, mais
    généralisation à documenter.
 4. **Coûts de construction et base de surface.** Les coûts de Paris, de la petite
-   couronne et des territoires lyonnais sont calés, avec des fourchettes
+   couronne, des territoires lyonnais et des dix territoires ajoutés en décembre
+   2026 sont calés, avec des fourchettes
    plausibles publiées (§4) ; le logement social est un indicateur du parc privé
    et sous-estimera le bâti de prestige ou protégé. Les maisons y ont leur propre
    coût fondé sur l'EPTB, dont l'étape la moins sourcée est la majoration de
@@ -1786,7 +1787,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    restante est `cost_net_to_gross` (habitable ÷ vraie surface brute), le maillon
    le moins sourcé : ±0,05 déplace la valeur bâti d'environ ±7 %, qui se reporte
    sur le résiduel foncier. Le `net_to_gross` mesuré ne fixe que les niveaux en
-   euros. Les autres communes du panel gardent des coûts pilotes non calés. Les
+   euros. Grenoble, Annemasse, Roubaix, Cahors, Figeac, Sète et La Rochelle gardent
+   des coûts pilotes non calés. Les
    coûts du non-résidentiel sont des ratios au coût du logement tirés d'un seul
    guide commercial (point 7). Les
    erreurs de nombre de niveaux BD TOPO sont la principale source de dispersion de

@@ -46,7 +46,21 @@ Run of 23 December 2026: same model and same source data as before, only the cos
 - **Brest moves most.** Land falls from 52 to 45 % of value, and the gap between the poorest and richest fifths widens.
 - **Four figures change sign, all within one point of zero.** Central case: small buildings in Épernay (+0.5 → −0.3 %), the typical social-housing parcel in Lille (+0.5 → −0.7 %), and the total of the fourth income fifth in Lille and its ring (+0.3 → −0.1 %). Local variant: "other" buildings in Bourg-en-Bresse (+0.3 → −0.6 %).
 - **Largest moves, vacant land aside:** 9.2 points for a category (typical house in Bourg-en-Bresse, local variant) and 7.7 points for an income group (typical household of Brest's richest fifth, local variant). Simple parcel medians of an income group move by up to 9.2 points.
-- **Land falls to a low share in the Brest suburbs**: 25 % in Guilers, 26 % in Bohars, 30 % in Plouzané, 31 % in Plougastel-Daoulas and 35 % in Gouesnou (Capinghem, near Lille, is also at 35 %). The number of communes below the 40 % reference mark goes from 3 to 8 out of 221. In Guilers and Bohars, 20 % and 25 % of buildings now reach the 15 % lower limit the model sets on land (1 % and 2 % before), so their land share is partly set by that limit; it is under 6 % in the three others. This suggests the Finistère house cost may be on the high side for these suburbs. The low end of the range (1 850 for flats, 2 000 for houses) is the natural sensitivity test.
+- **Land falls to a low share in the Brest suburbs**: 25 % in Guilers, 26 % in Bohars, 30 % in Plouzané, 31 % in Plougastel-Daoulas and 35 % in Gouesnou (Capinghem, near Lille, is also at 35 %). The number of communes below the 40 % reference mark goes from 3 to 8 out of 221. In Guilers and Bohars, 20 % and 25 % of built parcels now reach the 15 % lower limit the model sets on land (1 % and 2 % before), so their land share is partly set by that limit; it is under 6 % in the three others. This suggests the costs may be on the high side for these suburbs, first of all the Finistère house cost (flat costs also rose, by 14 %). Tested below.
+
+### Brest at the low end of the range
+
+Flats 1 900 and houses 2 050 in Brest, 1 850 and 2 000 in the suburbs; run of 23 December 2026, not published. Central case.
+
+| | Before | Adopted | Low end |
+|---|---|---|---|
+| Land share, Brest / métropole, % | 52.1 / 54.8 | 44.9 / 45.8 | 49.7 / 51.2 |
+| Poorest / richest fifth, Brest, % | −11.5 / +16.4 | −15.8 / +21.4 | −12.7 / +17.3 |
+| Typical house, Brest / métropole, % | +23.2 / −2.3 | +21.6 / −4.9 | +22.4 / −3.5 |
+| Land share, Guilers / Bohars, % | 39.5 / 40.8 | 25.2 / 25.9 | 32.4 / 33.2 |
+| Built parcels at the 15 % limit, Guilers / Bohars, % | 0.7 / 1.8 | 19.6 / 24.9 | 2.7 / 9.0 |
+
+No income group (total or typical household) changes sign between the adopted and the low values, in the central case or the local variant. The size of the gap between fifths does depend on the cost. Four of the five suburbs stay below 40 % (Gouesnou rises to 40.9 %).
 
 ## Sources
 
@@ -84,7 +98,7 @@ Links:
 
 1. **City premium for flats: +10 %** in Lille and Brest, +5 % in their rings, none in towns and villages. Lyon has +20 %, argued from a bias in the Auvergne-Rhône-Alpes sample; no such evidence was found for Lille or Brest, hence the smaller premium.
 2. **Tight-plot premium for houses: +10 %** in Lille and Brest, +5 % in their rings, none elsewhere. Lyon and its ring have the same.
-3. **The bounds on both premiums** (5 to 20 % either way), which drive much of the ranges.
+3. **The bounds on both premiums** (0 to 10 points either side of the central premium), which drive much of the ranges.
 4. **Steps taken over from the earlier notes**: −7 % for basement parking, gross-area ratios of 0.74 (flats) and 0.82 (houses), finishing works at +6 %, house fees at +5 % in cities and +3 % elsewhere, and social housing as a stand-in for private flats.
 
 ## Limits

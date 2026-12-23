@@ -1593,8 +1593,8 @@ Ranked by how much they move published (category/quintile) results.
    (mitigated for pre-1948 stock, which hits the depreciation floor regardless).
    A clear improvement over the prior degenerate baseline, but a documented
    generalisation.
-4. **Construction costs and the area basis.** Costs for Paris, the inner ring and
-   the Lyon areas are calibrated, with published plausible ranges (§4); social
+4. **Construction costs and the area basis.** Costs for Paris, the inner ring,
+   the Lyon areas and the ten territories added in December 2026 are calibrated, with published plausible ranges (§4); social
    housing is a proxy for the private stock and will understate prime or
    listed buildings. Houses there have their own EPTB-based cost, whose
    least-sourced step is the finishing uplift (each ±4 points moves it ±4 %) and
@@ -1602,8 +1602,8 @@ Ranked by how much they move published (category/quintile) results.
    stock. The main remaining uncertainty is `cost_net_to_gross`
    (habitable ÷ true gross area), the least-sourced link: ±0.05 moves building
    value by about ±7 %, and that flows into the land residual. The measured
-   `net_to_gross` sets euro levels only. The other panel communes keep
-   uncalibrated pilot costs. Non-residential costs are ratios to the housing
+   `net_to_gross` sets euro levels only. Grenoble, Annemasse, Roubaix, Cahors,
+   Figeac, Sète and La Rochelle keep uncalibrated pilot costs. Non-residential costs are ratios to the housing
    cost from one commercial guide (item 7). BD TOPO storey miscounts are the main source of
    parcel-level scatter in floor area; where the count is missing it is imputed
    by building type (§3.1), a judgement tested on six communes, and the 3.5 m
