@@ -167,7 +167,7 @@ describe("bothPayLessNote", () => {
   it("names the territories where both groups pay less and who pays more in total", () => {
     const note = bothPayLessNote(communes, gaps)!;
     // November 2026 (PR #85): Grenoble, La Rochelle, Annemasse and the Lyon ring
-    expect(note).toMatch(/^À Grenoble, à La Rochelle, à Annemasse et dans la couronne lyonnaise, les logements des quartiers modestes/);
+    expect(note).toMatch(/^À Grenoble, à La Rochelle, à Annemasse et dans la couronne lyonnaise \(pour les communes assez grandes pour être découpées par revenu\), les logements des quartiers les plus modestes/);
     expect(note).toContain("×5 à Grenoble");
     expect(note).toContain("×20 à La Rochelle");
     expect(note).toContain("dans la couronne lyonnaise");
@@ -190,7 +190,7 @@ describe("poorestSentence", () => {
     expect(t).toContain("dans 15 des 17 territoires");
     expect(t).toMatch(/exceptions : (Villeurbanne et Bourg-en-Bresse|Bourg-en-Bresse et Villeurbanne)/);
     expect(t).toContain("baisse dans 13 de ces 17 territoires dans le cas central et dans 10 dans la variante locale");
-    expect(t).toContain("Dans les 4 territoires où il ne baisse pas dans le cas central, le ménage type de ces quartiers paie tout de même moins");
+    expect(t).toContain("Dans les 4 territoires où il ne baisse pas dans le cas central, le ménage type des quartiers les plus modestes paie tout de même moins");
   });
 
   it("claims nothing about the typical household unless it pays less in every rise", () => {
@@ -209,7 +209,7 @@ describe("poorestSentence", () => {
     const s = impactSummary([{ ...v, by_income_quintile: rows }]);
     expect(s.poorestPayLess).toBe(0);
     expect(s.poorestRiseHouseholdFalls).toBe(1);
-    expect(poorestSentence(s)).toContain("Là où il ne baisse pas dans le cas central, le ménage type de ces quartiers paie tout de même moins");
+    expect(poorestSentence(s)).toContain("Là où il ne baisse pas dans le cas central, le ménage type des quartiers les plus modestes paie tout de même moins");
   });
 
   it("is empty without any income split", () => {

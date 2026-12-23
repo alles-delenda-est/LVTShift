@@ -25,8 +25,8 @@ export default function PoorestNote({
       <p className="text-sm text-encre font-body leading-relaxed">
         <strong className="font-medium">
           {marginal
-            ? <>Pourquoi le cinquième le plus modeste ne paie-t-il pas moins à {commune.name}&nbsp;?</>
-            : <>Pourquoi le cinquième le plus modeste paie-t-il davantage à {commune.name}&nbsp;?</>}
+            ? <>Pourquoi les quartiers les plus modestes ne paient-ils pas moins à {commune.name}&nbsp;?</>
+            : <>Pourquoi les quartiers les plus modestes paient-ils davantage à {commune.name}&nbsp;?</>}
         </strong>{" "}
         Ici, les quartiers aisés ne détiennent pas plus de sol que les autres au
         regard de l&apos;impôt qu&apos;ils paient aujourd&apos;hui : l&apos;écart de
@@ -39,7 +39,7 @@ export default function PoorestNote({
         {n.housesTotal != null && (
           <>, et l&apos;ensemble des maisons de la commune paie {moreLess(n.housesTotal)}</>
         )}
-        . Sur ses logements, le cinquième le plus modeste paie ainsi{" "}
+        . Les logements des quartiers les plus modestes paient ainsi{" "}
         {moreLess(n.q1Total)}
         {n.q1Band && (
           <>
@@ -47,10 +47,10 @@ export default function PoorestNote({
             du bâti)
           </>
         )}
-        , le plus aisé {moreLess(n.q5Total)}
+        , ceux des plus aisés {moreLess(n.q5Total)}
         {n.q1Household != null && n.q1Household < 0 && (
           <>
-            {" "}; mais le ménage type du cinquième le plus modeste, qui vit le plus
+            {" "}; mais le ménage type des quartiers les plus modestes, qui vit le plus
             souvent en immeuble, paie{" "}
             {moreLess(n.q1Household)}
           </>

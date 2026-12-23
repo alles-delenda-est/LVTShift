@@ -366,7 +366,7 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
                       (art. 1388&nbsp;bis) : la réforme maintient celles en cours jusqu&apos;à
                       leur terme et n&apos;en accorde aucune nouvelle. Cette taxe
                       n&apos;étant pas récupérable sur les loyers sociaux plafonnés, elle pèse
-                      sur le bailleur et n&apos;entre dans aucun graphique par revenu des ménages
+                      sur le bailleur et n&apos;entre dans aucun graphique par revenu du quartier
                       (voir{" "}
                       <Link href="/exonerations-protections" className="underline underline-offset-2">
                         Exonérations et protections

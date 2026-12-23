@@ -247,7 +247,7 @@ export function poorestSentence(s: ImpactSummary): string {
   if (rises > 0 && s.poorestRiseHouseholdFalls === rises) {
     out.push(
       `${rises > 1 ? `Dans les ${rises} territoires où il ne baisse pas` : "Là où il ne baisse pas"} ` +
-        `dans le cas central, le ménage type de ces quartiers paie tout de même moins : ` +
+        `dans le cas central, le ménage type des quartiers les plus modestes paie tout de même moins : ` +
         `l'impôt augmente pour moins de la moitié de ces logements.`,
     );
   }
@@ -360,9 +360,14 @@ export function bothPayLessNote(communes: Commune[], gaps: QuintileGap[]): strin
   const housesRise = both.some((g) => (total(byKey.get(g.commune_key), "Single Family Residential") ?? 0) > 0);
   const list = (xs: string[], conj: string) =>
     xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${conj} ${xs[xs.length - 1]}`;
-  const where = list(both.map((g) => place(g.name)), "et");
+  // a ring's groups cover only the communes large enough to be split by income
+  const scope = (g: QuintileGap) =>
+    byKey.get(g.commune_key)?.kind === "territory"
+      ? " (pour les communes assez grandes pour être découpées par revenu)"
+      : "";
+  const where = list(both.map((g) => place(g.name) + scope(g)), "et");
   return (
-    `${where.charAt(0).toUpperCase()}${where.slice(1)}, les logements des quartiers modestes comme aisés ` +
+    `${where.charAt(0).toUpperCase()}${where.slice(1)}, les logements des quartiers les plus modestes comme des plus aisés ` +
     `paient moins au total. À recettes égales, ` +
     `la hausse porte hors des ménages sur le terrain constructible laissé vide` +
     (multiples.length ? ` (impôt ${multiples.join(", ")})` : "") +

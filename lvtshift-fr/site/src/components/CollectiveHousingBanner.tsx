@@ -177,20 +177,20 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
               revenu est possible, les logements des quartiers les plus
               modestes, pris dans leur ensemble, s&apos;en sortent{" "}
               <strong>mieux</strong> que ceux des quartiers les plus aisés dans {impact.poorestBelowRichest}{" "}
-              d&apos;entre eux
+              de ces territoires
               {alt ? (
                 <>
                   {" "}dans le{" "}
                   <VariantTerm kind="central">cas central</VariantTerm>,{" "}
                   {alt.poorestBelowRichest} dans la{" "}
-                  <VariantTerm kind="local">variante locale</VariantTerm>. Ils paient moins qu&apos;aujourd&apos;hui dans{" "}
-                  {impact.poorestPayLess} d&apos;entre eux dans le cas central,{" "}
+                  <VariantTerm kind="local">variante locale</VariantTerm>. Ces logements paient moins qu&apos;aujourd&apos;hui dans{" "}
+                  {impact.poorestPayLess} territoires dans le cas central,{" "}
                   {alt.poorestPayLess} dans la variante locale.
                 </>
               ) : (
                 <>
                   , et paient moins qu&apos;aujourd&apos;hui dans{" "}
-                  {impact.poorestPayLess} d&apos;entre eux.
+                  {impact.poorestPayLess} territoires.
                 </>
               )}
             </p>
@@ -220,8 +220,9 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
             <p className="text-sm text-gris">
               Les quartiers sont classés selon leur revenu médian, au sein de
               chaque commune, en cinq groupes : nous connaissons le revenu du
-              quartier, pas celui de chaque ménage. Les logements sociaux ne sont
-              pas comptés ici : leur
+              quartier, pas celui de chaque ménage. Dans les couronnes, les
+              communes trop petites pour former cinq groupes ne sont pas
+              comptées. Les logements sociaux ne le sont pas non plus : leur
               taxe foncière n&apos;étant pas récupérable sur les locataires, sa
               variation pèse sur les bailleurs.
             </p>

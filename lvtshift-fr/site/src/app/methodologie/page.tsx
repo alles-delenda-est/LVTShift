@@ -969,12 +969,12 @@ export default function MethodologiePage() {
               commune, la taxe d&apos;habitation de 2017, qui portait encore sur
               tous les logements occupés. Dans les grandes villes, elle est le
               plus souvent plus élevée que dans le cas central, et les ménages
-              paient donc davantage. Pour le cinquième le plus modeste, l&apos;effet
+              paient donc davantage. Pour les quartiers les plus modestes, l&apos;effet
               de la réforme est de {signedPct(parisPoorest.central)} à Paris dans
               le cas central et de {signedPct(parisPoorest.local)} dans la
               variante locale ; à Lyon, de {signedPct(lyonPoorest.central)} et de{" "}
               {signedPct(lyonPoorest.local)}. Dans les deux cas,
-              le cinquième le plus aisé paie le plus. Les nouvelles cotisations
+              les quartiers les plus aisés paient le plus. Les nouvelles cotisations
               sont les mêmes : seul le point de départ change. Seuls les
               Fichiers fonciers, qui donnent la valeur réelle de chaque local,
               trancheraient. La page de résultats présente les deux colonnes
@@ -1078,10 +1078,10 @@ export default function MethodologiePage() {
               le losange celle du ménage type : chaque parcelle y compte autant
               de fois qu&apos;elle a de logements. Une simple médiane par
               parcelle compterait un immeuble de 200 logements une seule fois,
-              comme une maison. À Villeurbanne, elle montrerait le quintile le
-              plus pauvre en forte hausse (+17,7&nbsp;%), alors que son ménage
+              comme une maison. À Villeurbanne, elle montrerait les quartiers
+              les plus modestes en forte hausse (+17,7&nbsp;%), alors que leur ménage
               type paie 23,9&nbsp;% de moins : les grands immeubles, où vivent la
-              plupart de ses ménages, sont les plus gagnants. Le groupe paie
+              plupart de leurs ménages, sont les plus gagnants. Le groupe paie
               pourtant 0,1&nbsp;% de plus au total, la hausse se concentrant sur
               ses maisons et petits immeubles. Le nombre de logements vient
               de la BD TOPO de l&apos;IGN ; il est estimé pour 5 à 11&nbsp;% des
