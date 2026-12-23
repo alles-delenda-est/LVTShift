@@ -92,7 +92,7 @@ both, giving ranges where they differ.
   at its zone's density moves tax within each neighbourhood from dense blocks to
   low-rise plots: the median block of 5+ pays less in all 22 territories that have
   any, though 8–37 % of such parcels pay more; houses more in 16 of 23 (18 in the
-  variant), small 2–4 buildings less in 11 of 22. The
+  variant), small 2–4 buildings less in 12 of 22. The
   home page's old « appartement type » was the 2–4 category, so it now names the
   collective block. The richest fifth's total falls in Grenoble and Annemasse, so
   "the richest fifth pays more" is no longer a panel-wide claim. Income-fifth

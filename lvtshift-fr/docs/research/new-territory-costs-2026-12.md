@@ -1,12 +1,12 @@
-# Construction costs for the ten December territories: sourced proposal (2025 €)
+# Construction costs for the ten December territories (2025 €)
 
-> Research note, 23 December 2026. It applies the method of `construction-costs-2025.md` (flats) and `house-costs-2025.md` (houses) to the ten territories added on 1 December 2026, whose costs had no source. The arithmetic is in `new_territory_costs_calc.py`; run it to reproduce every figure. **Proposal only: `config.py` is unchanged.**
+> Research note, 23 December 2026. Its central values follow the method of `construction-costs-2025.md` (flats) and `house-costs-2025.md` (houses) for the ten territories added on 1 December 2026, whose costs had no source. The arithmetic is in `new_territory_costs_calc.py`; run it to reproduce every figure. **Adopted by the project owner on 23 December 2026.**
 
-## Proposal
+## Values
 
 € per m² of true gross floor area, building only, fees and 20 % VAT included, rounded to 50.
 
-| Territory | In use (all buildings) | Flats: proposed (range) | Houses: proposed (range) |
+| Territory | Before (all buildings) | Flats (range) | Houses (range) |
 |---|---|---|---|
 | Lille | 1 850 | **1 950** (1 700–2 200) | **2 100** (1 800–2 350) |
 | Lille ring | 1 750 | **1 850** (1 700–2 100) | **1 950** (1 750–2 200) |
@@ -19,13 +19,14 @@
 | Gimont | 1 600 | **1 600** (1 450–1 850) | **1 850** (1 700–2 050) |
 | Équennes-Éramecourt | 1 600 | **1 750** (1 600–2 000) | **1 800** (1 650–2 000) |
 
-- **Flats** were close: within 10 % of the values in use, except Brest (+17 %) and its ring (+14 %).
+- **Flats** were close: within 10 % of the earlier values, except Brest (+17 %) and its ring (+14 %).
 - **Houses** were too cheap everywhere, by 3 % (Angoulême) to 33 % (Brest). A house costs more to rebuild per m² than a flat in all ten.
-- Paris and Lyon already have a separate house cost. These ten do not.
+- Until now these ten used one cost for every home; Paris and Lyon already had a separate house cost.
+- The ranges are slightly narrower than the earlier notes would give: they leave out the spread of the house survey, the uncertainty of the price index for flats, and basements.
 
 ## Effect on the results
 
-Trial run of 23 December 2026: same model and same source data as the published figures, only the costs changed. Central case; published → trial.
+Run of 23 December 2026: same model and same source data as before, only the costs changed. Central case; before → after. In the two rings, fifths are ranked within each commune.
 
 | Territory | Land share of value, % | Typical house, % | Poorest fifth, % | Richest fifth, % |
 |---|---|---|---|---|
@@ -40,16 +41,18 @@ Trial run of 23 December 2026: same model and same source data as the published 
 | Gimont | 62.7 → 60.5 | −35.8 → −35.9 | — | — |
 | Équennes-Éramecourt | 63.6 → 59.7 | −17.0 → −17.5 | — | — |
 
-- **No headline conclusion changes**, in the central case or the local variant: the poorest fifth still does better than the richest in the same territories, and its tax still rises or falls in the same ones.
+- **The conclusions on income do not change**, in the central case or the local variant: the poorest fifth still does better than the richest in the same territories, and its tax still rises or falls in the same ones.
+- **One count on the home page changes**: small buildings of 2 to 4 homes now pay less in 12 territories out of 22, not 11 (Épernay).
 - **Brest moves most.** Land falls from 52 to 45 % of value, and the gap between the poorest and richest fifths widens.
 - **Four figures change sign, all within one point of zero.** Central case: small buildings in Épernay (+0.5 → −0.3 %), the typical social-housing parcel in Lille (+0.5 → −0.7 %), and the total of the fourth income fifth in Lille and its ring (+0.3 → −0.1 %). Local variant: "other" buildings in Bourg-en-Bresse (+0.3 → −0.6 %).
-- **Largest moves, vacant land aside:** 9.2 points for a category (typical house in Bourg-en-Bresse, local variant) and 7.7 points for an income group (typical household of Brest's richest fifth, local variant).
+- **Largest moves, vacant land aside:** 9.2 points for a category (typical house in Bourg-en-Bresse, local variant) and 7.7 points for an income group (typical household of Brest's richest fifth, local variant). Simple parcel medians of an income group move by up to 9.2 points.
+- **Land falls to a low share in the Brest suburbs**: 25 % in Guilers, 26 % in Bohars, 30 % in Plouzané, 31 % in Plougastel-Daoulas and 35 % in Gouesnou (Capinghem, near Lille, is also at 35 %). The number of communes below the 40 % reference mark goes from 3 to 8 out of 221. In Guilers and Bohars, 20 % and 25 % of buildings now reach the 15 % lower limit the model sets on land (1 % and 2 % before), so their land share is partly set by that limit; it is under 6 % in the three others. This suggests the Finistère house cost may be on the high side for these suburbs. The low end of the range (1 850 for flats, 2 000 for houses) is the natural sensitivity test.
 
 ## Sources
 
 Fetched and read on 23 December 2026.
 
-**Flats: building cost of new social housing**, € excl. VAT per m² of *surface utile*, outside VEFA. DHUP, *Bilan des logements aidés* 2021 (table 8.1, p. 64) and 2022 (table 6.12).
+**Flats: building cost of new social housing**, € excl. VAT per m² of *surface utile*, outside VEFA. DHUP, *Bilan des logements aidés* 2021 (table 8.1, printed p. 64, PDF p. 67) and 2022 (table 6.12).
 
 | Region | 2021 | 2022 |
 |---|---|---|
@@ -79,9 +82,10 @@ Links:
 
 ## What is judgement, not source
 
-1. **City premium for flats: +10 %** in Lille and Brest, +5 % in their rings, none in towns and villages. Lyon has +20 %. The regional average already mixes city and rural sites.
+1. **City premium for flats: +10 %** in Lille and Brest, +5 % in their rings, none in towns and villages. Lyon has +20 %, argued from a bias in the Auvergne-Rhône-Alpes sample; no such evidence was found for Lille or Brest, hence the smaller premium.
 2. **Tight-plot premium for houses: +10 %** in Lille and Brest, +5 % in their rings, none elsewhere. Lyon and its ring have the same.
-3. **Everything the earlier notes already flag**: the 0.74 gross-area ratio for flats, finishing works at +6 % for houses, and social housing as a stand-in for private flats.
+3. **The bounds on both premiums** (5 to 20 % either way), which drive much of the ranges.
+4. **Steps taken over from the earlier notes**: −7 % for basement parking, gross-area ratios of 0.74 (flats) and 0.82 (houses), finishing works at +6 %, house fees at +5 % in cities and +3 % elsewhere, and social housing as a stand-in for private flats.
 
 ## Limits
 
