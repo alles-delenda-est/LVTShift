@@ -35,6 +35,7 @@ import { altColumn } from "@/lib/baselineRange";
 import { categoryNotes, hasCategoryNotes } from "@/lib/categoryNotes";
 import { socialNote } from "@/lib/socialHousing";
 import { pct } from "@/lib/format";
+import { missingStepsNote } from "@/lib/steps";
 import { ROUGE, GREEN } from "@/components/charts/theme";
 
 /** Caption under charts that carry the building-cost whiskers. */
@@ -110,6 +111,7 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
     ? altColumn(commune.baseline_sensitivity)
     : null;
   const notes = categoryNotes(publishedCategories(commune.by_category));
+  const missingSteps = missingStepsNote(commune);
   const social = socialNote(commune);
 
   return (
@@ -477,6 +479,11 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
               byQuintile={commune.by_income_quintile}
               ringRanking={commune.kind === "territory"}
             />
+            {missingSteps && (
+              <p className="text-sm text-encre font-body mt-3 max-w-3xl leading-relaxed">
+                {missingSteps}
+              </p>
+            )}
             <p className="text-xs text-gris font-body mt-2 max-w-3xl leading-relaxed">
               L&apos;impôt d&apos;aujourd&apos;hui est lui-même une estimation : faute
               d&apos;accès aux valeurs locatives réelles, il est réparti selon la
