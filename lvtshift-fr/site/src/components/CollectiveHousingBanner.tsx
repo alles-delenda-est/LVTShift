@@ -258,7 +258,7 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
                 Les 20 % de ménages les plus modestes : {impact.poorestAnalysable}{" "}
                 territoires où le découpage par revenu est possible
                 {impact.repeatedIncomeSplits.length > 0 &&
-                  ` (sans recompter ${listFr(impact.repeatedIncomeSplits)}, dont le découpage est celui d’une commune déjà comptée)`}
+                  ` (sans recompter ${listFr(impact.repeatedIncomeSplits.map((n) => `« ${n} »`))}, dont le découpage au sein de chaque commune se réduit à celui d’une commune déjà comptée)`}
                 . Immeubles :{" "}
                 {impact.blocksAnalysable} territoires qui en comptent (sur{" "}
                 {impact.territories} au total).
