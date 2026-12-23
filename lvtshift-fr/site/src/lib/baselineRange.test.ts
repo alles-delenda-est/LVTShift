@@ -43,6 +43,13 @@ describe("baselineRangeRows", () => {
     const rows = baselineRangeRows(b, true);
     expect(rows).toHaveLength(3); // headline rows only
   });
+  it("names the ranking on a territory's income rows, not on a commune's", () => {
+    const within = (l: SensitivityLeg) => leg({ by_income_quintile_within: l.by_income_quintile });
+    const ring = baselineRangeRows({ ...b, central: within(b.central), low: within(b.low) }, true);
+    expect(ring).toHaveLength(5);
+    for (const r of ring.slice(3)) expect(r.sublabel).toMatch(/classés dans chaque commune/);
+    for (const r of baselineRangeRows(b).slice(3)) expect(r.sublabel).toBe("variation totale du groupe");
+  });
   it("keeps a null when one leg lacks a figure", () => {
     const partial = { ...b, low: leg({ by_income_quintile: null }) };
     const q1 = baselineRangeRows(partial).find((r) => r.label === "20 % les plus modestes");
