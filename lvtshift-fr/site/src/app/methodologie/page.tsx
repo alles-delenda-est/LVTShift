@@ -4,7 +4,7 @@ import { listFr, pct, signedPct } from "@/lib/format";
 import {
   outsideLandShareBand,
   poorestTotals,
-  variantNotAboveCentral,
+  variantComparison,
   withoutQuintiles,
 } from "@/lib/methodologyFacts";
 import { panelLandShares } from "@/lib/panel";
@@ -111,16 +111,23 @@ type RegisterDisplayRow =
 
 export default function MethodologiePage() {
   const { communes } = loadIndex();
-  const { communes: registerCommunes } = loadRegister();
+  const { communes: registerCommunes, territory_members: registerTerritories } = loadRegister();
 
   // Figures quoted in the prose below, computed so they follow the payloads
   const payloads = communes.map((c) => loadCommune(c.commune_key));
   const band = outsideLandShareBand(panelLandShares(communes, loadCommune).values());
-  const variantBelow = variantNotAboveCentral(payloads);
+  const variant = variantComparison(payloads);
   const noQuintiles = withoutQuintiles(payloads);
   const inRegister = new Set(registerCommunes.map((rc) => rc.commune_key));
   const notInRegister = communes
     .filter((c) => c.kind !== "territory" && !inRegister.has(c.commune_key))
+    .map((c) => c.name);
+  const territoriesNotInRegister = communes
+    .filter(
+      (c) =>
+        c.kind === "territory" &&
+        !(registerTerritories && Object.hasOwn(registerTerritories, c.commune_key)),
+    )
     .map((c) => c.name);
   const parisPoorest = poorestTotals(loadCommune("paris"));
   const lyonPoorest = poorestTotals(loadCommune("lyon"));
@@ -744,10 +751,18 @@ export default function MethodologiePage() {
           <span className="font-semibold text-amber-700">WARN</span> signifie
           une limitation qui ne bloque pas la modélisation mais doit être
           signalée.
-            {notInRegister.length > 0 && (
+            {(notInRegister.length > 0 || territoriesNotInRegister.length > 0) && (
               <>
-                {" "}Il reste à compléter pour {listFr(notInRegister)}, ainsi que pour
-                les autres communes des territoires de Lille et de Brest.
+                {" "}Il reste à compléter pour{" "}
+                {notInRegister.length > 0 && listFr(notInRegister)}
+                {notInRegister.length > 0 && territoriesNotInRegister.length > 0 && ", ainsi que pour "}
+                {territoriesNotInRegister.length > 0 && (
+                  <>
+                    les autres communes {territoriesNotInRegister.length > 1 ? "des territoires" : "du territoire"}{" "}
+                    {listFr(territoriesNotInRegister.map((n) => `«\u00a0${n}\u00a0»`))}
+                  </>
+                )}
+                .
               </>
             )}
           </p>
@@ -977,9 +992,9 @@ export default function MethodologiePage() {
               tiers pour les locaux professionnels et l&apos;industrie en
               2017). À Lyon et à Paris, elle donne environ 39&nbsp;% (sur la base
               de 2025), contre 29 et 26&nbsp;% dans le cas central et 11 à
-              13&nbsp;% avec l&apos;ancienne borne basse (CFE brute) ; elle dépasse aussi le cas central dans
-              les autres communes présentées individuellement
-              {variantBelow.length > 0 && <>, sauf celles-ci : {listFr(variantBelow)}</>}. Ces chiffres datent de
+              13&nbsp;% avec l&apos;ancienne borne basse (CFE brute) ; elle dépasse aussi le cas central dans{" "}
+              {variant.above.length} des {variant.comparable} communes présentées individuellement
+              {variant.notAbove.length > 0 && <> (elle ne le dépasse pas dans : {listFr(variant.notAbove)})</>}. Ces chiffres datent de
               2017 et restent approximatifs (environ 5&nbsp;points par commune),
               mais l&apos;ancienne borne basse, le cas où les logements de Lyon
               et de Paris payaient moins, paraissait invraisemblable en ville.

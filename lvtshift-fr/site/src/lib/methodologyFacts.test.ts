@@ -3,6 +3,7 @@ import { loadCommune, loadIndex } from "./data";
 import {
   outsideLandShareBand,
   poorestTotals,
+  variantComparison,
   variantNotAboveCentral,
   withoutQuintiles,
 } from "./methodologyFacts";
@@ -28,6 +29,31 @@ describe("methodology facts on the published data", () => {
     expect(variantNotAboveCentral(payloads).sort((a, b) => a.localeCompare(b, "fr"))).toEqual([
       "Bourg-en-Bresse", "Épernay", "Équennes-Éramecourt", "Figeac", "Gimont", "La Rochelle", "Marboz",
     ]);
+    const cmp = variantComparison(payloads);
+    expect(cmp.above).toHaveLength(12);
+    expect(cmp.notAbove).toHaveLength(7);
+    expect(cmp.comparable).toBe(19);
+  });
+
+  it("excludes single communes missing a baseline share from comparable counts", () => {
+    const missing = {
+      name: "Sans variante",
+      kind: "commune" as const,
+      provenance: {
+        construction_cost_eur_m2: null,
+        land_share_bounds: [],
+        note: "",
+        current_tax_baseline: {
+          method: "floor_area",
+          target_professional_share: 0.25,
+          target_professional_low_share: null,
+        },
+      },
+    };
+    const cmp = variantComparison([...payloads, missing]);
+    expect(cmp.above).toHaveLength(12);
+    expect(cmp.notAbove).toHaveLength(7);
+    expect(cmp.comparable).toBe(19);
   });
 
   it("names the communes without an income split", () => {

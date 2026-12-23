@@ -28,8 +28,8 @@ export interface LegCounts {
   poorestPayLess: number;
   /** Territories where the poorest fifth's total change is below the richest fifth's. */
   poorestBelowRichest: number;
-  /** Territories where the poorest fifth's total rises but its typical
-   *  household (each dwelling counted once) pays less. */
+  /** Territories where the poorest fifth's total rises or is flat (q1 >= 0)
+   *  but its typical household (each dwelling counted once) pays less. */
   poorestRiseHouseholdFalls: number;
 }
 
@@ -127,7 +127,7 @@ function count(inputs: Inputs[]): LegCounts {
     poorestPayLess: analysable.filter((i) => i.q1! < 0).length,
     poorestBelowRichest: analysable.filter((i) => i.q1! < i.q5!).length,
     poorestRiseHouseholdFalls: analysable.filter(
-      (i) => i.q1! > 0 && i.q1Household != null && i.q1Household < 0,
+      (i) => i.q1! >= 0 && i.q1Household != null && i.q1Household < 0,
     ).length,
   };
 }

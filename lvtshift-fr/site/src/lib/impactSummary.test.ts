@@ -193,6 +193,16 @@ describe("poorestSentence", () => {
     expect(t).not.toContain("ménage type");
   });
 
+  it("counts an exact 0% poorest-fifth total with a falling typical household", () => {
+    const v = loadCommune("villeurbanne");
+    const rows = v.by_income_quintile!.map((r) =>
+      r.quintile === 1 ? { ...r, total_change_pct: 0, household_median_change_pct: -5 } : r);
+    const s = impactSummary([{ ...v, by_income_quintile: rows }]);
+    expect(s.poorestPayLess).toBe(0);
+    expect(s.poorestRiseHouseholdFalls).toBe(1);
+    expect(poorestSentence(s)).toContain("Là où il ne baisse pas dans le cas central, le ménage type du cinquième le plus modeste paie tout de même moins");
+  });
+
   it("is empty without any income split", () => {
     expect(poorestSentence(impactSummary([loadCommune("cahors")]))).toBe("");
   });
