@@ -1,0 +1,91 @@
+# Construction costs for the ten December territories: sourced proposal (2025 €)
+
+> Research note, 23 December 2026. It applies the method of `construction-costs-2025.md` (flats) and `house-costs-2025.md` (houses) to the ten territories added on 1 December 2026, whose costs had no source. The arithmetic is in `new_territory_costs_calc.py`; run it to reproduce every figure. **Proposal only: `config.py` is unchanged.**
+
+## Proposal
+
+€ per m² of true gross floor area, building only, fees and 20 % VAT included, rounded to 50.
+
+| Territory | In use (all buildings) | Flats: proposed (range) | Houses: proposed (range) |
+|---|---|---|---|
+| Lille | 1 850 | **1 950** (1 700–2 200) | **2 100** (1 800–2 350) |
+| Lille ring | 1 750 | **1 850** (1 700–2 100) | **1 950** (1 750–2 200) |
+| Brest | 1 800 | **2 100** (1 900–2 400) | **2 400** (2 050–2 650) |
+| Brest métropole ring | 1 750 | **2 000** (1 850–2 300) | **2 250** (2 000–2 500) |
+| Bourg-en-Bresse | 1 750 | **1 650** (1 500–1 900) | **2 050** (1 850–2 300) |
+| Angoulême | 1 700 | **1 650** (1 500–1 850) | **1 750** (1 600–1 950) |
+| Épernay | 1 750 | **1 650** (1 500–1 900) | **1 900** (1 750–2 100) |
+| Marboz | 1 650 | **1 650** (1 500–1 900) | **2 050** (1 850–2 300) |
+| Gimont | 1 600 | **1 600** (1 450–1 850) | **1 850** (1 700–2 050) |
+| Équennes-Éramecourt | 1 600 | **1 750** (1 600–2 000) | **1 800** (1 650–2 000) |
+
+- **Flats** were close: within 10 % of the values in use, except Brest (+17 %) and its ring (+14 %).
+- **Houses** were too cheap everywhere, by 3 % (Angoulême) to 33 % (Brest). A house costs more to rebuild per m² than a flat in all ten.
+- Paris and Lyon already have a separate house cost. These ten do not.
+
+## Effect on the results
+
+Trial run of 23 December 2026: same model and same source data as the published figures, only the costs changed. Central case; published → trial.
+
+| Territory | Land share of value, % | Typical house, % | Poorest fifth, % | Richest fifth, % |
+|---|---|---|---|---|
+| Lille | 63.5 → 62.4 | −7.6 → −8.6 | −2.7 → −3.2 | +6.7 → +7.6 |
+| Lille and first ring | 61.7 → 60.1 | +11.7 → +10.9 | +2.6 → +2.2 | +8.9 → +9.4 |
+| Brest | 52.1 → 44.9 | +23.2 → +21.6 | −11.5 → −15.8 | +16.4 → +21.4 |
+| Brest métropole | 54.8 → 45.8 | −2.3 → −4.9 | −11.5 → −15.8 | +16.4 → +21.4 |
+| Bourg-en-Bresse | 46.4 → 47.0 | +71.3 → +62.7 | +14.1 → +14.0 | +2.3 → +0.7 |
+| Angoulême | 44.9 → 45.5 | +7.2 → +6.9 | −12.1 → −11.8 | +11.6 → +11.3 |
+| Épernay | 48.2 → 49.6 | +43.4 → +41.5 | +12.1 → +11.6 | +25.9 → +21.9 |
+| Marboz | 51.9 → 46.7 | +29.4 → +29.7 | — | — |
+| Gimont | 62.7 → 60.5 | −35.8 → −35.9 | — | — |
+| Équennes-Éramecourt | 63.6 → 59.7 | −17.0 → −17.5 | — | — |
+
+- **No headline conclusion changes**, in the central case or the local variant: the poorest fifth still does better than the richest in the same territories, and its tax still rises or falls in the same ones.
+- **Brest moves most.** Land falls from 52 to 45 % of value, and the gap between the poorest and richest fifths widens.
+- **Four figures change sign, all within one point of zero.** Central case: small buildings in Épernay (+0.5 → −0.3 %), the typical social-housing parcel in Lille (+0.5 → −0.7 %), and the total of the fourth income fifth in Lille and its ring (+0.3 → −0.1 %). Local variant: "other" buildings in Bourg-en-Bresse (+0.3 → −0.6 %).
+- **Largest moves, vacant land aside:** 9.2 points for a category (typical house in Bourg-en-Bresse, local variant) and 7.7 points for an income group (typical household of Brest's richest fifth, local variant).
+
+## Sources
+
+Fetched and read on 23 December 2026.
+
+**Flats: building cost of new social housing**, € excl. VAT per m² of *surface utile*, outside VEFA. DHUP, *Bilan des logements aidés* 2021 (table 8.1, p. 64) and 2022 (table 6.12).
+
+| Region | 2021 | 2022 |
+|---|---|---|
+| Hauts-de-France | 1 732 | 1 638 |
+| Bretagne | 1 926 | 1 777 |
+| Auvergne-Rhône-Alpes | 1 642 | 1 571 |
+| Nouvelle-Aquitaine | 1 530 | 1 602 |
+| Grand Est | 1 624 | 1 552 |
+| Occitanie | 1 667 | 1 425 |
+
+**Houses: SDES survey EPTB**, mean cost ÷ mean floor area by département. The 2025 edition is now out and is used as a check.
+
+| Département | 2024: cost, m² | €/m² | 2025: cost, m² | €/m² | Houses surveyed, 2024 and 2025 |
+|---|---|---|---|---|---|
+| Nord | 247 788, 134 | 1 849 | 243 324, 132 | 1 843 | 736 and 861 |
+| Finistère | 229 405, 109 | 2 105 | 223 816, 107 | 2 092 | 1 831 and 2 031 |
+| Ain | 254 449, 125 | 2 036 | 239 371, 125 | 1 915 | 693 and 757 |
+| Charente | 182 681, 105 | 1 740 | 186 922, 104 | 1 797 | 219 and 357 |
+| Marne | 248 354, 132 | 1 881 | 232 326, 131 | 1 773 | 248 and 364 |
+| Gers | 209 697, 115 | 1 823 | 202 830, 112 | 1 811 | 200 and 249 |
+| Somme | 215 440, 121 | 1 780 | 205 473, 120 | 1 712 | 227 and 364 |
+
+Links:
+- https://www.financement-logement-social.logement.gouv.fr/IMG/pdf/bilan_2021_des_logements_aides_cle7111c2.pdf
+- https://www.financement-logement-social.logement.gouv.fr/IMG/pdf/bilan_2022_des_logements_aides_cle7819a4.pdf
+- `https://dreal.statistiques.developpement-durable.gouv.fr/eptb/{2024,2025}/{region}/caracteristiques_maisons_contruites.html`
+
+## What is judgement, not source
+
+1. **City premium for flats: +10 %** in Lille and Brest, +5 % in their rings, none in towns and villages. Lyon has +20 %. The regional average already mixes city and rural sites.
+2. **Tight-plot premium for houses: +10 %** in Lille and Brest, +5 % in their rings, none elsewhere. Lyon and its ring have the same.
+3. **Everything the earlier notes already flag**: the 0.74 gross-area ratio for flats, finishing works at +6 % for houses, and social housing as a stand-in for private flats.
+
+## Limits
+
+- The regional figure stands for a town. Gimont is not Toulouse, and Épernay is not Strasbourg.
+- Houses use the 2024 survey indexed to 2025, as for Paris and Lyon, so all territories stay comparable. The 2025 survey alone would lower Bourg-en-Bresse, Marboz and Épernay by about 7 %, and the others by up to 5 % (Angoulême: +2 %). Moving every territory to the 2025 edition should be one separate decision.
+- Grenoble, Annemasse, Sète, La Rochelle, Roubaix, Cahors and Figeac still have pilot values, not sourced in this way.
+- No Gemini cross-check: its credits were exhausted on 23 December 2026.
