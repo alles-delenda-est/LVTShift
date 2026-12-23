@@ -26,39 +26,39 @@
     },
     {
       "n_communes_unique": 1,
-      "parcels_unique": 9642,
+      "parcels_unique": 9640,
       "commune_key": "villeurbanne",
       "name": "Villeurbanne",
       "kind": "commune",
       "insee": "69266",
       "departement": "69",
-      "parcels_modeled": 9642,
+      "parcels_modeled": 9640,
       "land_share_pct": 53.2,
-      "gross_pct_of_levy": 65.2
+      "gross_pct_of_levy": 65.3
     },
     {
       "n_communes_unique": 1,
-      "parcels_unique": 31713,
+      "parcels_unique": 31714,
       "commune_key": "roubaix",
       "name": "Roubaix",
       "kind": "commune",
       "insee": "59512",
       "departement": "59",
-      "parcels_modeled": 31713,
+      "parcels_modeled": 31714,
       "land_share_pct": 40.9,
-      "gross_pct_of_levy": 79.0
+      "gross_pct_of_levy": 79.1
     },
     {
       "n_communes_unique": 1,
-      "parcels_unique": 12219,
+      "parcels_unique": 12209,
       "commune_key": "cahors",
       "name": "Cahors",
       "kind": "commune",
       "insee": "46042",
       "departement": "46",
-      "parcels_modeled": 12219,
-      "land_share_pct": 38.0,
-      "gross_pct_of_levy": 77.1
+      "parcels_modeled": 12209,
+      "land_share_pct": 38.1,
+      "gross_pct_of_levy": 77.2
     },
     {
       "n_communes_unique": 1,
@@ -74,27 +74,27 @@
     },
     {
       "n_communes_unique": 1,
-      "parcels_unique": 7283,
+      "parcels_unique": 7279,
       "commune_key": "figeac",
       "name": "Figeac",
       "kind": "commune",
       "insee": "46102",
       "departement": "46",
-      "parcels_modeled": 7283,
+      "parcels_modeled": 7279,
       "land_share_pct": 44.8,
-      "gross_pct_of_levy": 76.3
+      "gross_pct_of_levy": 76.4
     },
     {
       "n_communes_unique": 1,
-      "parcels_unique": 10261,
+      "parcels_unique": 10262,
       "commune_key": "sete",
       "name": "Sète",
       "kind": "commune",
       "insee": "34301",
       "departement": "34",
-      "parcels_modeled": 10261,
-      "land_share_pct": 56.1,
-      "gross_pct_of_levy": 67.6
+      "parcels_modeled": 10262,
+      "land_share_pct": 56.0,
+      "gross_pct_of_levy": 67.4
     },
     {
       "n_communes_unique": 1,
@@ -130,7 +130,7 @@
       "departement": "69",
       "parcels_modeled": 30913,
       "land_share_pct": 60.4,
-      "gross_pct_of_levy": 56.6
+      "gross_pct_of_levy": 56.7
     },
     {
       "n_communes_unique": 1,

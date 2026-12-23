@@ -978,8 +978,8 @@ dwellings, so a 200-flat block counts 200 times) and, for reference, the plain
 **parcel median**. The site draws the total as the bar and the household as a
 marker. The parcel median misleads where poorer areas mix many small houses
 with a few large blocks: in Villeurbanne the poorest fifth's median parcel pays
-+17.9 % and the group as a whole +0.2 %, while its typical household pays
-−24.0 % (central baseline), because the large blocks, where most of its
++17.7 % and the group as a whole +0.1 %, while its typical household pays
+−23.9 % (central baseline), because the large blocks, where most of its
 households live, gain the most.
 Dwellings come from BD TOPO `nombre_de_logements` (area-shared across parcels);
 residential parcels without a count are imputed (a house = 1; flats = gross floor
@@ -1264,22 +1264,26 @@ valued like built land of its IRIS and zone, open space as natural land,
 business land at the business-land ratio (§3.4, *Building-less urban land*),
 with the BD TOPO cross-check; AU land valued against its IRIS's same-use fabric
 net of roads (PR #84); house-scale plots beyond 5,000 m², built or vacant,
-valued as subdivision sites (PR #85, 25 November: every territory re-run).
+valued as subdivision sites (PR #85, 25 November: every territory re-run). The eleven original communes shown individually
+(Grenoble to Lyon in the table) were run again on 23 December 2026 with the same
+model, because the copy of the source data used in November was not kept:
+differences of at most 1.7 points for an income group and 3.8 points for a
+category other than vacant land, with no change of sign.
 Same columns as above, payloads published since:
 
 | | Shift, % of levy | Houses | 2–4 | 5+ | Commercial | Q1 / Q5 totals |
 |---|---|---|---|---|---|---|
-| Grenoble | 40.2 | +71.4 | +25.7 | −29.9 | +24.5 | −49.2 / −0.4 |
-| Annemasse | 36.3 | +104.1 | +13.5 | −34.5 | +13.2 | −19.6 / −14.3 |
-| Villeurbanne | 32.6 | +62.1 | +27.6 | −26.3 | +58.9 | +0.2 / −4.6 |
-| Roubaix | 39.5 | −23.0 | −28.4 | −41.9 | −22.6 | −32.7 / +49.1 |
-| Cahors | 38.5 | +5.4 | −16.7 | −39.3 | −37.9 | — / — |
+| Grenoble | 40.2 | +71.4 | +25.7 | −29.9 | +24.8 | −49.1 / −0.4 |
+| Annemasse | 36.3 | +103.9 | +13.5 | −34.5 | +13.2 | −19.6 / −14.4 |
+| Villeurbanne | 32.6 | +61.7 | +27.5 | −26.4 | +57.9 | +0.1 / −4.8 |
+| Roubaix | 39.6 | −23.8 | −29.2 | −42.5 | −20.9 | −33.3 / +48.5 |
+| Cahors | 38.6 | +5.4 | −16.6 | −39.5 | −38.1 | — / — |
 | Montreuil | 33.6 | +49.9 | +22.5 | −31.3 | +33.1 | −10.5 / +11.4 |
-| Figeac | 38.2 | −5.6 | −28.7 | −54.6 | −31.2 | — / — |
-| Sète | 33.8 | +37.7 | +0.1 | −37.6 | +34.4 | −22.1 / +4.9 |
-| La Rochelle | 36.4 | −2.2 | −16.6 | −37.2 | −1.3 | −9.3 / −0.6 |
-| Paris | 23.2 | +117.0 | +35.7 | −14.7 | +67.3 | −25.3 / +6.3 |
-| Lyon | 28.3 | +74.3 | +22.7 | −16.0 | +11.8 | −17.1 / +9.1 |
+| Figeac | 38.2 | −5.4 | −28.4 | −54.3 | −31.1 | — / — |
+| Sète | 33.7 | +38.0 | +0.4 | −37.5 | +33.3 | −21.9 / +5.1 |
+| La Rochelle | 36.4 | −2.2 | −16.5 | −37.2 | −1.7 | −9.3 / −0.6 |
+| Paris | 23.3 | +117.9 | +35.8 | −14.8 | +67.1 | −25.3 / +6.3 |
+| Lyon | 28.3 | +74.2 | +22.7 | −16.2 | +11.6 | −17.1 / +9.1 |
 | Paris extra-muros (petite couronne) | 35.1 | +40.2 | +12.8 | −35.5 | +28.4 | −7.9 / +2.1 |
 | Lyon extra-muros (Métropole hors Lyon) | 38.3 | +39.9 | 0.0 | −39.8 | −27.8 | −5.5 / −1.1 |
 | Lille | 37.2 | −7.6 | −20.8 | −20.7 | −75.8 | −2.7 / +6.7 |
@@ -1304,7 +1308,7 @@ Same columns as above, payloads published since:
   the central case (18 under the local variant); the poorest fifth fares better
   than the richest in 15 of the 17 with income groups (Brest
   counted once, its métropole's split being the city's own; exceptions: Villeurbanne
-  +0.2 % vs −4.6 %, and Bourg-en-Bresse +14.1 % vs +2.3 %). For Ain communes
+  +0.1 % vs −4.8 %, and Bourg-en-Bresse +14.1 % vs +2.3 %). For Ain communes
   whose 2025 REI is not yet published on OFGL (Bourg-en-Bresse, Marboz), the
   baseline and unbuilt-tax loaders fall back to 2024.
 - **Moved most:** Grenoble's richest fifth (−9.0 → −0.4 %) and La Rochelle's
