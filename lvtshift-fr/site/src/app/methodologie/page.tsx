@@ -990,8 +990,9 @@ export default function MethodologiePage() {
               taxe que le sol : ni les bâtiments, ni les machines et
               installations fixes des usines, pour ne pas pénaliser
               l&apos;investissement. La taxe foncière d&apos;aujourd&apos;hui
-              porte sur les deux. C&apos;est pourquoi l&apos;impôt de
-              l&apos;industrie, dont le foncier est bon marché, baisse autant.
+              porte sur les deux. L&apos;impôt de l&apos;industrie, dont le
+              foncier est souvent bon marché, baisse donc le plus souvent,
+              parfois fortement.
             </p>
           </div>
 
@@ -1135,7 +1136,7 @@ export default function MethodologiePage() {
               reporte sur le résiduel foncier. La part foncière imputée sort de la
               fourchette 40–65&nbsp;% dans {band.above + band.below} des {band.of} communes modélisées
               ({band.above} au-dessus, dont Paris et La Rochelle, et {band.below} en dessous, dont
-              Cahors) ; le registre le signale en WARN. Cette fourchette est un
+              Cahors). Cette fourchette est un
               repère à l&apos;échelle d&apos;une métropole, pas un test que
               chaque commune devrait passer : les communes limitrophes de Paris
               (75&nbsp;%) se situent naturellement entre 65 et 75&nbsp;%, comme

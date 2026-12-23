@@ -275,11 +275,11 @@ band, so error propagates visibly rather than silently.
   already exempt is a transition question the site raises but the model does
   not price (about €1.1–1.3 bn a year nationally, as large as the RLS).
 - **Whether a reform should tax industrial plant is a policy choice.** Today's
-  industrial base includes fixed installations; the modelled LVT taxes only the
-  shed. Estimated from REI, adding plant moves industrial bills by 1–3 points
+  industrial base includes fixed installations; the model's building value counts
+  only the shed. Estimated from REI under the former 4:1 split, adding plant moves industrial bills by 1–3 points
   across a ring, more in single industrial communes (Saint-Fons 8,
   Tremblay-en-France 12, Marcy-l'Étoile 14 at gross cost). The project lead
-  has decided the reform taxes land and buildings, not plant.
+  has decided the reform taxes land alone, so neither buildings nor plant.
 - **Non-residential costs rest on one commercial guide** scaled to our housing
   level (±25 %), the business-land ratio on 20–80 sales per area, and offices
   still read the residential price surface, which overstates distressed suburban

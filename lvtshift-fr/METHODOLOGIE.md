@@ -1696,7 +1696,7 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      (REI 2017, `J11` et `E11`). À l'échelle nationale, elle donne 32,7 % pour les
      locaux professionnels et l'industrie, contre environ 32,4 % d'après la Cour
      des comptes. Localement, elle situe cette part bien au-dessus du proxy brut
-     dans toutes les villes modélisées, et au-dessus du cas à 2,5
+     dans presque toutes les communes modélisées, et au-dessus du cas à 2,5
      dans 12 des 19 communes présentées individuellement (dont Paris, Lyon et Lille) :
      Lyon ≈ 39 % (base 2025) contre 12,5 % (brut) et 28,8 % (central), Paris
      ≈ 39 % contre 11,3 % et 26,3 %. À lire à ± 5 points par commune (vacance,

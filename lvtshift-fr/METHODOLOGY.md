@@ -1520,7 +1520,7 @@ Ranked by how much they move published (category/quintile) results.
      0.5 × the TH gross rental value ÷ the TFPB base (REI 2017 `J11`, `E11`).
      Nationally it gives 32.7 % for business premises and industry, against
      about 32.4 % implied by the Cour des comptes. Locally it puts that share
-     far above the raw proxy in every modelled city, and above the 2.5 case
+     far above the raw proxy in nearly every modelled commune, and above the 2.5 case
      in 12 of the 19 communes shown individually (Paris, Lyon and Lille among them): Lyon ≈ 39 % (2025 basis) against 12.5 % (raw) and 28.8 %
      (central), Paris ≈ 39 % against 11.3 % and 26.3 %. Read ± 5 points per
      commune (vacancy, outbuildings, exempt social housing; 2017 data). The raw
