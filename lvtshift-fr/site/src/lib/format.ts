@@ -53,3 +53,8 @@ export function signedPctAxis(n: number): string {
   const sign = n > 0 ? "+" : n < 0 ? "−" : "";
   return `${sign}${frNum(Math.abs(n), 0)}${NBSP}%`;
 }
+
+/** "A", "A et B", "A, B et C" */
+export function listFr(xs: string[]): string {
+  return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} et ${xs[xs.length - 1]}`;
+}

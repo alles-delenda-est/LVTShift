@@ -1303,6 +1303,37 @@ def _territory_land_method(present: list, out_dir: str) -> dict:
     return first if all(r == first for r in recs) else {"concept": "mixed"}
 
 
+def load_tax_year(commune_key: str, out_dir: str = "output"):
+    """The REI year of the taxe foncière the run redistributes. OFGL may not
+    yet publish the configured year for a commune (Bourg-en-Bresse, Marboz):
+    the ingest then falls back on the latest one, recorded in the baseline
+    sidecar. Runs without a recorded year report the configured one; a sidecar
+    naming two different years reports None (the site then shows no year)."""
+    from config import COMMUNES
+    cfg = COMMUNES[commune_key]
+    default = getattr(cfg, "reference_year", None)
+    path = Path(out_dir) / f"{_slug(cfg)}.baseline.json"
+    rec = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    years = set()
+    for part in ("targets", "unbuilt"):
+        d = rec.get(part) if isinstance(rec, dict) else None
+        y = d.get("year") if isinstance(d, dict) else None
+        if y is None:
+            continue
+        if isinstance(y, bool) or not isinstance(y, int) or not 2000 <= y <= 2100:
+            raise ValueError(f"{path}: {part}.year must be a year, got {y!r}")
+        years.add(y)
+    if not years:
+        return default
+    return years.pop() if len(years) == 1 else None
+
+
+def _territory_tax_year(present: list, out_dir: str):
+    """The members' common tax year, else None."""
+    years = {load_tax_year(k, out_dir) for k in present}
+    return years.pop() if len(years) == 1 else None
+
+
 UNBUILT_KEYS = {"replaced", "amount_eur", "non_agricultural_share", "garden_share"}
 
 
@@ -1396,7 +1427,7 @@ def build_commune_payload(commune_key: str, out_dir: str = "output") -> dict:
         "insee": cfg.insee_code,
         "name": cfg.name,
         "departement": cfg.departement,
-        "reference_year": getattr(cfg, "reference_year", None),
+        "reference_year": load_tax_year(commune_key, out_dir),
         "model_type": model_label(cfg),
         "headline": build_headline(df),
         "headline_sensitivity": build_headline_sensitivity(df, cfg.split_rate_ratio),
@@ -1562,7 +1593,7 @@ def build_territory_payload(territory_key: str, out_dir: str = "output") -> dict
         "insee": None,
         "name": t["name"],
         "departement": t["departement"],
-        "reference_year": COMMUNES[present[0]].reference_year,
+        "reference_year": _territory_tax_year(present, out_dir),
         "model_type": model_label(COMMUNES[present[0]]),
         "headline": build_headline(df),
         "headline_sensitivity": build_territory_sensitivity(df, ratio),

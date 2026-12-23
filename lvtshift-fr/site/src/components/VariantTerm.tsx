@@ -28,7 +28,7 @@ const NOTES: Record<VariantKind, { title: string; lines: string[] }> = {
     title: "Variante locale",
     lines: [
       "Une seconde estimation de la même part : commune par commune, à partir de la taxe d'habitation de 2017, qui portait encore sur tous les logements occupés.",
-      "En ville, elle attribue davantage aux entreprises : les ménages paient alors moins aujourd'hui, et la réforme leur est moins favorable. Les montants après réforme sont les mêmes ; seul le point de départ change.",
+      "Le plus souvent, elle attribue davantage aux entreprises : les ménages paient alors moins aujourd'hui, et la réforme leur est moins favorable. Les montants après réforme sont les mêmes ; seul le point de départ change.",
     ],
   },
 };

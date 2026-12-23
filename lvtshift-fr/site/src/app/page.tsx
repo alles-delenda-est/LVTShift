@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { loadCommune, loadIndex } from "@/lib/data";
 import { pct, signedPct } from "@/lib/format";
+import { variantComparison } from "@/lib/methodologyFacts";
 import { bothPayLessNote, countRange, exceptionNote, impactSummary, quintileGaps } from "@/lib/impactSummary";
 import { CollectiveHousingBanner } from "@/components/CollectiveHousingBanner";
 import VariantTerm from "@/components/VariantTerm";
@@ -35,6 +36,7 @@ export default function Home() {
   // "Who pays" figures, computed from the payloads (central case).
   const payloads = communes.map((c) => loadCommune(c.commune_key));
   const impact = impactSummary(payloads);
+  const variant = variantComparison(payloads);
   const gaps = quintileGaps(payloads);
   const gapNote = bothPayLessNote(payloads, gaps);
 
@@ -292,9 +294,10 @@ export default function Home() {
             taxe foncière d&apos;une commune ; nous l&apos;estimons. Une{" "}
             <VariantTerm kind="local">variante locale</VariantTerm>, tirée de la
             taxe d&apos;habitation de 2017, la place plus haut que notre{" "}
-            <VariantTerm kind="central">estimation centrale</VariantTerm> dans presque toutes les villes
-            modélisées : les ménages paieraient alors aujourd&apos;hui moins, et
-            la réforme leur serait moins favorable. Le classement, lui, change
+            <VariantTerm kind="central">estimation centrale</VariantTerm> dans{" "}
+            {variant.above.length} des {variant.comparable} communes présentées, dont Paris, Lyon et
+            Lille : les ménages y paieraient alors aujourd&apos;hui moins, et la
+            réforme leur serait moins favorable. Le classement, lui, change
             peu : les plus modestes s&apos;en sortent mieux que les plus aisés
             dans {impact.poorestBelowRichestBoth} des {impact.poorestAnalysable}{" "}
             territoires, dans les deux cas. Les résultats présentent les deux
@@ -378,7 +381,8 @@ export default function Home() {
             </h3>
             <p className="text-sm text-gris">
               {singles} communes et {rings} couronnes détaillées par catégorie
-              de bien et par quintile de revenu &middot; {totalCommunes}{" "}
+              de bien, dont {impact.poorestAnalysable} aussi par quintile de
+              revenu &middot; {totalCommunes}{" "}
               communes et {totalParcels.toLocaleString("fr-FR")} parcelles
               modélisées au total.
             </p>

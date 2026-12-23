@@ -15,7 +15,7 @@ honest costs (some owner-occupiers pay more) without distortion.
 
 ## Operating Theory
 
-The site is built as a Next.js 15 App Router project with static generation at build
+The site is built as a Next.js 16 App Router project with static generation at build
 time. All commune data lives in `public/data/` as JSON files produced by the Python
 pipeline. Server components load this data at build time; client components receive it
 as plain-object props and handle interactivity without network round-trips.
@@ -46,8 +46,8 @@ The `/resultats` page uses a server/client split that is intentional and load-be
 the server page calls `loadIndex()` and `loadCommune()` for every commune at build time,
 passes the full array to the client `CommunePicker` as props, and the client switches
 communes via `useState` with zero latency. This means all commune data is bundled into
-the page JS. Now 14 entries (12 communes + 2 ring aggregates, whose member tables add
-~180 rows); the 177 ring members are deliberately not individual picker entries.
+the page JS. Now 23 entries (19 communes + 4 ring aggregates); the ring members in
+their tables are deliberately not individual picker entries.
 
 Claims are graded by robustness. The biggest uncertainty is not the land share but
 today's tax: no public data splits a commune's taxe foncière between homes and
@@ -74,17 +74,25 @@ both, giving ranges where they differ.
   so territories also show quintiles ranked within each commune.
 - The alternative baseline flipped direction (Nov 2026). The old one (raw CFE) gave
   business a smaller share of today's tax, so it was kinder to households; the 2017
-  taxe d'habitation variant gives business a larger share almost everywhere (Figeac
-  aside), so it is harsher. Prose written for the old alternative ("si elle est plus
+  taxe d'habitation variant gives business a larger share in the large cities, so it
+  is harsher there (it is lower in seven smaller communes, and collapses to zero in
+  Marboz and Équennes-Éramecourt). Prose written for the old alternative ("si elle est plus
   faible, la réforme est plus favorable aux ménages") became the reverse of the truth
   without any test failing, because tests pinned counts, not sentences.
-- Under both baselines the poorest fifth fares better than the richest in 11 of 11
-  territories: progressivity is robust. Absolute claims are not, and they also
-  depend on how built land is valued.
+- Under both baselines the poorest fifth fares better than the richest in 16 of 18
+  territories with an income split (not in Villeurbanne and Bourg-en-Bresse).
+  Absolute claims are weaker: its total falls in 14 of 18 (11 in the variant).
+  The 18 are not independent: the two Brest entries rest on the same IRIS, and
+  Lille, Montreuil and Villeurbanne are inside their rings.
+- Hand-written counts go stale when the panel grows (Dec 2026). Adding ten
+  territories left « sauf un, Villeurbanne » on the protections page while the home
+  page, computed at build, was right. Counts and place lists in prose are now
+  computed (lib/impactSummary, lib/methodologyFacts).
 - Site value moved the category story (Nov 2026). Valuing built land as if vacant
   at its zone's density moves tax within each neighbourhood from dense blocks to
-  low-rise plots: blocks of 5+ pay less in 13 of 13 territories (10 in the
-  variant), houses more in 10 of 13, small 2–4 buildings less in only 4. The
+  low-rise plots: the median block of 5+ pays less in all 22 territories that have
+  any, though 8–37 % of such parcels pay more; houses more in 16 of 23 (18 in the
+  variant), small 2–4 buildings less in 11 of 22. The
   home page's old « appartement type » was the 2–4 category, so it now names the
   collective block. The richest fifth's total falls in Grenoble and Annemasse, so
   "the richest fifth pays more" is no longer a panel-wide claim. Income-fifth
@@ -94,8 +102,8 @@ both, giving ranges where they differ.
   figures for a « Logement social (bailleurs) » category, and their exemptions
   today now count. The poorest fifth's totals became less favourable where social
   estates house many of the poorest: the estates were dense blocks that gain, and
-  that gain now goes to landlords. "The poorest fare better than the richest" fell
-  from 11 to 10 of 11 territories (Villeurbanne: −1.5 % against −1.6 %). The
+  that gain now goes to landlords. "The poorest fare better than the richest" then
+  stopped holding in Villeurbanne. The
   protections page had promised that "no protection is removed"; ending the HLM
   exemption made that false, so the page now says what ends and why. Prose claims
   must be re-read whenever the model's scope changes, not only when counts move.
@@ -115,12 +123,13 @@ both, giving ranges where they differ.
   superseded by #67's per-dwelling figures.
 - Should the site quantify what the end of HLM exemptions costs landlords per
   commune? Only commune totals are publishable, and only with three landlords and
-  no dominant one; Cahors and Figeac show none.
+  no dominant one; Cahors, Figeac, Brest, Marboz and Gimont show none.
 - Will the departement field reliably distinguish communes with the same name?
   Currently displayed in the select option as "(93)" etc. — but may need INSEE code
   as the authoritative disambiguator if multiple communes share a name across departments.
 - Bundle size at scale: at what commune count does the static prerender become too slow
   or the client bundle too large? Likely fine to 50 communes; beyond that, consider
   dynamic loading per commune key.
-- The remaining editorial pages (justice, voie-juridique, logement-abordable, etc.)
-  are stubs. The theory for those pages will develop as they are built.
+- What an expert reviewer should attack first: the construction costs of the ten
+  territories added in December 2026 (pilot values, not yet sourced), villages
+  resting on a handful of sales, and the business share of today's tax.

@@ -469,7 +469,7 @@ export default function ScenariosPage() {
               fixés par l&apos;offre et la demande locales, pas par l&apos;impôt du
               propriétaire. En zone dense, les petits biens sous-bâtis restent en
               concurrence avec les immeubles collectifs, dont la taxe foncière baisse
-              dans tous les territoires modélisés, tandis que taxer les terrains
+              le plus souvent, tandis que taxer les terrains
               constructibles nus encourage la mise sur le marché de nouveaux
               logements — ce qui pèse sur les loyers plutôt que de les faire monter.{" "}
               <Link href="/sceptiques" className="text-marine underline underline-offset-2">

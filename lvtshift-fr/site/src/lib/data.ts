@@ -31,7 +31,10 @@ export function loadValidation(key: string): { checks: ValidationCheck[] } | nul
     throw e;
   }
 }
-export function loadRegister(): { communes: RegisterCommune[] } {
+export function loadRegister(): {
+  communes: RegisterCommune[];
+  territory_members?: Record<string, unknown[]>;
+} {
   return readJson("ingestion_register.json");
 }
 export function loadYields(): import("@/lib/yields").YieldsData {
