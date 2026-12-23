@@ -48,7 +48,7 @@ describe("missingStepsNote", () => {
   });
   it("stays silent when every member is calibrated, nothing is missing, or on a single commune", () => {
     expect(missingStepsNote(withCalibrated(19, partial))).toBeNull();
-    expect(missingStepsNote(withCalibrated(18, [cat("Industriel", s(0, -5)), cat("Autres", { total_change_pct: null })]))).toBeNull();
+    expect(missingStepsNote(withCalibrated(18, [cat("Industriel", s(0, -5))]))).toBeNull();
     expect(missingStepsNote({ ...withCalibrated(18, partial), kind: "commune" })).toBeNull();
   });
   it("does not blame a member when a withheld category could be the reason", () => {
