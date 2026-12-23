@@ -927,8 +927,11 @@ frozen in `territories.py`) — are **not** a metropolitan tax. Each member is r
 its own REI produit and held revenue-neutral on its own (`run_territory.py`, one
 process per commune); `export_web.build_territory_payload` then pools the
 per-parcel results into aggregates. The sensitivity band is re-solved commune by
-commune, each on its own levy, before pooling; income quintiles
-are ranked across the whole ring. A member that fails is listed in the payload's
+commune, each on its own levy, before pooling. Income quintiles
+are published under two rankings: across the whole ring (`by_income_quintile`) and
+within each commune (`by_income_quintile_within`, communes too small left out). The
+results page names the ranking on each table and chart; the home page, the
+exemptions page and the table on today's tax use the second. A member that fails is listed in the payload's
 `coverage`, never imputed. Montreuil, Villeurbanne, Lille and Brest appear both alone and in
 their ring; the site's panel totals count them once.
 

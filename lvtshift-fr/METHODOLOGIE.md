@@ -1043,8 +1043,11 @@ membre est résolue sur son propre produit REI et reste à recettes constantes
 (`run_territory.py`, un processus par commune) ; `export_web.build_territory_payload`
 agrège ensuite les résultats par parcelle. La bande de sensibilité est
 recalculée commune par commune, chacune sur son propre produit, avant
-agrégation ; les quintiles de revenu sont classés sur toute la
-couronne. Une commune en échec figure dans le champ `coverage`, jamais imputée.
+agrégation. Les quintiles de revenu sont publiés selon deux classements : sur
+toute la couronne (`by_income_quintile`) et au sein de chaque commune
+(`by_income_quintile_within`, communes trop petites exclues). La page de
+résultats indique lequel à chaque tableau et graphique ; l'accueil, la page sur les
+exonérations et protections et le tableau sur la taxe actuelle utilisent le second. Une commune en échec figure dans le champ `coverage`, jamais imputée.
 Montreuil, Villeurbanne, Lille et Brest apparaissent seules et dans leur couronne ; les totaux du
 panel sur le site ne les comptent qu'une fois.
 

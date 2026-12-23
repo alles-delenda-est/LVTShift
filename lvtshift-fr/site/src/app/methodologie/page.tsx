@@ -1035,8 +1035,18 @@ export default function MethodologiePage() {
               Chaque commune est résolue séparément, à recettes constantes sur son
               propre produit, puis les résultats sont agrégés ; la bande de
               sensibilité est elle aussi recalculée commune par commune. Les
-              quintiles de revenu y sont classés à l&apos;échelle de toute la
-              couronne. Montreuil, Villeurbanne, Lille et Brest figurent à la
+              quintiles de revenu y sont présentés selon deux classements. Le
+              premier range les quartiers de toute la couronne ensemble : il
+              mêle l&apos;effet de la réforme et les écarts entre communes
+              riches et pauvres, puisque chacune garde son propre produit. Le
+              second les range à l&apos;intérieur de chaque commune, là où
+              l&apos;impôt est réparti, puis regroupe les résultats ; il laisse
+              de côté les communes trop petites pour former cinq groupes. Les
+              deux peuvent donner des résultats différents, voire de signe
+              contraire : sur la page de résultats, chaque tableau et graphique
+              indique le sien. La page d&apos;accueil, la page sur les
+              exonérations et protections et le tableau sur l&apos;incertitude de
+              la taxe actuelle utilisent le second. Montreuil, Villeurbanne, Lille et Brest figurent à la
               fois seules et dans leur couronne ; les totaux du panel ne les comptent qu&apos;une
               fois.
             </p>

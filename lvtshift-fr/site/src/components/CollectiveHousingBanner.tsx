@@ -264,6 +264,9 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
 
             <div className="bg-white border border-lisere p-5">
               <GapChart gaps={gaps} />
+              <p className="text-xs text-gris mt-3 leading-relaxed">
+                Pour les couronnes, les revenus sont classés au sein de chaque commune.
+              </p>
               {gapNote && (
                 <p className="text-xs text-encre mt-4 leading-relaxed">{gapNote}</p>
               )}
