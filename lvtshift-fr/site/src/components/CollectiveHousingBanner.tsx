@@ -4,7 +4,7 @@ import type { ImpactSummary, QuintileGap } from "@/lib/impactSummary";
 import VariantTerm from "@/components/VariantTerm";
 
 /**
- * Home-page banner « L'immeuble collectif et les ménages modestes »: the prose
+ * Home-page banner « L'immeuble collectif et les quartiers modestes »: the prose
  * and two charts, all fed by lib/impactSummary so neither can drift from the
  * model. Plain HTML/CSS (no client JS): every value is also in the text, and
  * each chart carries a text alternative.
@@ -75,17 +75,17 @@ function GapChart({ gaps }: { gaps: QuintileGap[] }) {
   return (
     <figure>
       <figcaption className="text-sm text-encre leading-snug mb-3">
-        <strong>Variation de la taxe foncière, ménages les plus modestes et les plus aisés</strong>,
+        <strong>Variation de la taxe foncière, logements des quartiers les plus modestes et les plus aisés</strong>,
         par territoire (cas central). Plus un point est à gauche, plus le groupe paie moins.
       </figcaption>
       <p className="text-xs text-encre mb-3 flex flex-wrap gap-x-5 gap-y-1">
         <span>
           <span aria-hidden="true" className="inline-block w-4 h-4 mr-1.5 align-[-3px] rounded-full bg-marine" />
-          20 % les plus modestes
+          Quartiers les plus modestes
         </span>
         <span>
           <span aria-hidden="true" className="inline-block w-2 h-2 mx-1 mr-2 align-[0px] rotate-45 bg-rouge" />
-          20 % les plus aisés
+          Quartiers les plus aisés
         </span>
       </p>
 
@@ -140,7 +140,7 @@ function GapChart({ gaps }: { gaps: QuintileGap[] }) {
         <ul className="sr-only">
           {gaps.map((g) => (
             <li key={g.commune_key}>
-              {g.name} : 20 % les plus modestes {signedPct(g.poorest)}, 20 % les plus aisés {signedPct(g.richest)}.
+              {g.name} : quartiers les plus modestes {signedPct(g.poorest)}, quartiers les plus aisés {signedPct(g.richest)}.
             </li>
           ))}
         </ul>
@@ -167,29 +167,29 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
           id="immeuble-collectif"
           className="font-display text-[1.625rem] md:text-[2rem] font-medium text-marine leading-tight mb-6"
         >
-          L&apos;immeuble collectif et les ménages modestes
+          L&apos;immeuble collectif et les quartiers modestes
         </h2>
 
         <div className="grid lg:grid-cols-12 gap-x-12 gap-y-8 items-start">
           <div className="lg:col-span-5 font-body text-base text-encre leading-relaxed space-y-4">
             <p>
               Sur les {impact.poorestAnalysable} territoires où le découpage par
-              revenu est possible, le cinquième des ménages le plus modeste,
-              pris dans son ensemble, s&apos;en sort <strong>mieux</strong> que
-              le cinquième le plus aisé dans {impact.poorestBelowRichest}{" "}
+              revenu est possible, les logements des quartiers les plus
+              modestes, pris dans leur ensemble, s&apos;en sortent{" "}
+              <strong>mieux</strong> que ceux des quartiers les plus aisés dans {impact.poorestBelowRichest}{" "}
               d&apos;entre eux
               {alt ? (
                 <>
                   {" "}dans le{" "}
                   <VariantTerm kind="central">cas central</VariantTerm>,{" "}
                   {alt.poorestBelowRichest} dans la{" "}
-                  <VariantTerm kind="local">variante locale</VariantTerm>. Il paie moins qu&apos;aujourd&apos;hui dans{" "}
+                  <VariantTerm kind="local">variante locale</VariantTerm>. Ils paient moins qu&apos;aujourd&apos;hui dans{" "}
                   {impact.poorestPayLess} d&apos;entre eux dans le cas central,{" "}
                   {alt.poorestPayLess} dans la variante locale.
                 </>
               ) : (
                 <>
-                  , et paie moins qu&apos;aujourd&apos;hui dans{" "}
+                  , et paient moins qu&apos;aujourd&apos;hui dans{" "}
                   {impact.poorestPayLess} d&apos;entre eux.
                 </>
               )}
@@ -218,7 +218,10 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
               )}
             </p>
             <p className="text-sm text-gris">
-              Les logements sociaux ne sont pas comptés parmi les ménages : leur
+              Les quartiers sont classés selon leur revenu médian, au sein de
+              chaque commune, en cinq groupes : nous connaissons le revenu du
+              quartier, pas celui de chaque ménage. Les logements sociaux ne sont
+              pas comptés ici : leur
               taxe foncière n&apos;étant pas récupérable sur les locataires, sa
               variation pèse sur les bailleurs.
             </p>
@@ -236,7 +239,7 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
               </p>
               <ul className="divide-y divide-lisere/70">
                 <CountRow
-                  label="Les 20 % de ménages les plus modestes"
+                  label="Logements des quartiers les plus modestes"
                   central={impact.poorestPayLess}
                   alt={alt?.poorestPayLess}
                   of={impact.poorestAnalysable}
@@ -255,7 +258,7 @@ export function CollectiveHousingBanner({ impact, gaps, gapNote, footer }: Props
                 />
               </ul>
               <p className="text-xs text-gris mt-4">
-                Les 20 % de ménages les plus modestes : {impact.poorestAnalysable}{" "}
+                Quartiers les plus modestes : {impact.poorestAnalysable}{" "}
                 territoires où le découpage par revenu est possible
                 {impact.repeatedIncomeSplits.length > 0 &&
                   ` (sans recompter ${listFr(impact.repeatedIncomeSplits.map((n) => `« ${n} »`))}, dont le découpage au sein de chaque commune se réduit à celui d’une commune déjà comptée)`}

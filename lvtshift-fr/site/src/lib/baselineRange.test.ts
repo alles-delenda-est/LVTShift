@@ -33,7 +33,7 @@ describe("baselineRangeRows", () => {
     // net (sum of increases) when published, else half the gross figure
     expect(rows[0]).toMatchObject({ label: "Part de l'impôt qui change de payeur", central: 10, low: 15 });
     expect(rows[1]).toMatchObject({ central: 50, low: 42 });
-    const q1 = rows.find((r) => r.label === "20 % les plus modestes");
+    const q1 = rows.find((r) => r.label === "Quartiers les plus modestes");
     expect(q1).toMatchObject({ central: -17.4, low: -27.6, format: "signed" });
   });
   it("skips quintiles absent from both legs", () => {
@@ -45,7 +45,7 @@ describe("baselineRangeRows", () => {
   });
   it("keeps a null when one leg lacks a figure", () => {
     const partial = { ...b, low: leg({ by_income_quintile: null }) };
-    const q1 = baselineRangeRows(partial).find((r) => r.label === "20 % les plus modestes");
+    const q1 = baselineRangeRows(partial).find((r) => r.label === "Quartiers les plus modestes");
     expect(q1).toMatchObject({ central: -17.4, low: null });
   });
 });

@@ -222,7 +222,7 @@ export function impactSummary(communes: Commune[]): ImpactSummary {
 }
 
 const fifths = (p: FifthsPair) =>
-  `les plus modestes ${signedPct(p.poorest)}, les plus aisés ${signedPct(p.richest)}`;
+  `quartiers les plus modestes ${signedPct(p.poorest)}, les plus aisés ${signedPct(p.richest)}`;
 const doesWorse = (p: FifthsPair) => !(p.poorest < p.richest);
 
 /** The protections page's sentences on the poorest fifth, or "" when no
@@ -234,8 +234,8 @@ export function poorestSentence(s: ImpactSummary): string {
   const both = s.alt != null;
   const names = s.poorestExceptions.map((e) => e.name);
   const out = [
-    `Pris dans leur ensemble, les ménages les plus modestes s'en sortent mieux que les plus ` +
-      `aisés dans ${s.poorestBelowRichestBoth} des ${n} territoires où le modèle peut le mesurer` +
+    `Pris dans leur ensemble, les logements des quartiers les plus modestes s'en sortent mieux ` +
+      `que ceux des quartiers les plus aisés dans ${s.poorestBelowRichestBoth} des ${n} territoires où le modèle peut le mesurer` +
       (both ? ", dans le cas central comme dans la variante locale sur la taxe actuelle" : "") +
       (names.length ? ` (${names.length > 1 ? "exceptions" : "exception"} : ${listFr(names)})` : "") +
       ".",
@@ -247,7 +247,7 @@ export function poorestSentence(s: ImpactSummary): string {
   if (rises > 0 && s.poorestRiseHouseholdFalls === rises) {
     out.push(
       `${rises > 1 ? `Dans les ${rises} territoires où il ne baisse pas` : "Là où il ne baisse pas"} ` +
-        `dans le cas central, le ménage type du cinquième le plus modeste paie tout de même moins : ` +
+        `dans le cas central, le ménage type de ces quartiers paie tout de même moins : ` +
         `l'impôt augmente pour moins de la moitié de ces logements.`,
     );
   }
@@ -265,7 +265,7 @@ export function exceptionNote(exceptions: PoorestException[]): string[] | null {
   if (exceptions.length > 1) {
     return [
       `Exceptions : ${exceptions.map((e) => e.name).join(", ")}.`,
-      "Dans ces territoires, les plus modestes ne s’en sortent pas mieux que les plus aisés dans au moins une hypothèse.",
+      "Dans ces territoires, les quartiers les plus modestes ne s’en sortent pas mieux que les plus aisés dans au moins une hypothèse.",
     ];
   }
   const e = exceptions[0];
@@ -285,7 +285,7 @@ export function exceptionNote(exceptions: PoorestException[]): string[] | null {
   });
   return [
     `Exception : ${e.name}, ${failLabel} : ${fifths(failing)}.`,
-    `${okLabel}, l’écart y est de ${gap} point${Number(gap.replace(",", ".")) >= 2 ? "s" : ""} en faveur des plus modestes.`,
+    `${okLabel}, l’écart y est de ${gap} point${Number(gap.replace(",", ".")) >= 2 ? "s" : ""} en faveur des quartiers les plus modestes.`,
   ];
 }
 
@@ -362,7 +362,7 @@ export function bothPayLessNote(communes: Commune[], gaps: QuintileGap[]): strin
     xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${conj} ${xs[xs.length - 1]}`;
   const where = list(both.map((g) => place(g.name)), "et");
   return (
-    `${where.charAt(0).toUpperCase()}${where.slice(1)}, les ménages modestes comme aisés ` +
+    `${where.charAt(0).toUpperCase()}${where.slice(1)}, les logements des quartiers modestes comme aisés ` +
     `paient moins au total. À recettes égales, ` +
     `la hausse porte hors des ménages sur le terrain constructible laissé vide` +
     (multiples.length ? ` (impôt ${multiples.join(", ")})` : "") +

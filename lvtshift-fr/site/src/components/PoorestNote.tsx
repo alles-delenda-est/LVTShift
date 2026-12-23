@@ -31,8 +31,8 @@ export default function PoorestNote({
         Ici, les quartiers aisés ne détiennent pas plus de sol que les autres au
         regard de l&apos;impôt qu&apos;ils paient aujourd&apos;hui : l&apos;écart de
         revenu entre quartiers est étroit (revenu médian IRIS de{" "}
-        {hundred(n.q1Income)} à {hundred(n.q5Income)}), et les ménages les plus
-        aisés vivent presque tous en immeuble, qui paie moins. Les quartiers plus
+        {hundred(n.q1Income)} à {hundred(n.q5Income)}), et, dans les
+        plus aisés, presque tous les logements sont en immeuble, qui paie moins. Les quartiers plus
         modestes comptent encore beaucoup de maisons, minoritaires parmi les
         ménages mais majoritaires parmi les parcelles ; évalué à la densité que
         permet leur zone, leur sol pèse lourd
