@@ -97,7 +97,7 @@ test_synthetic.py  test bout-en-bout sur données synthétiques (passe ✅)
    annexes ; hors zone urbaine, seule une cour de 3 × la surface plancher prend
    ce prix. Les bureaux restent au résiduel, à leur propre coût.
 4. **Taxe actuelle** : produit TFPB communal réel (REI), calé commune par
-   commune sur sa répartition REI 2025 entre établissements industriels
+   commune (sauf Englos, répartie à la seule surface plancher) sur sa répartition REI 2025 entre établissements industriels
    (compensation WC75 ÷ taux 2020), locaux professionnels (base brute de CFE
    × 0,5 × 2,5) et logement, puis réparti à la surface plancher au sein de
    chaque groupe (usage BD TOPO). `--baseline floor` garde l'ancienne
@@ -269,7 +269,7 @@ export CSV seul : `run(..., make_report=False)`.
   Sur une parcelle mixte, le plus grand bâtiment décide de la méthode.
 - Même agrégés (catégorie, quintile), les montants de la taxe *actuelle*
   restent indicatifs : seules les parts industrielle et professionnelle de
-  chaque commune sont calées sur le REI. La robustesse des agrégats vaut
+  chaque commune (sauf Englos) sont calées sur le REI. La robustesse des agrégats vaut
   d'abord pour le volet LVT, pas pour la base de départ.
 - DVF exclut Alsace-Moselle et Mayotte ; les bâtiments viennent de BD TOPO V3
   (emprise + attributs dérivés MAJIC, flag d'appariement fichiers fonciers
