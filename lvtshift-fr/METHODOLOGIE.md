@@ -1460,8 +1460,9 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   2026) :** les grands immeubles paient moins dans les 22 territoires qui en
   comptent (Équennes-Éramecourt n'en a pas) ; les maisons paient davantage dans
   16 territoires sur 23 en cas central (18 en variante locale) ; le cinquième
-  le plus modeste s'en sort mieux que le plus aisé dans 16 des 18 territoires
-  découpés par revenu (exceptions : Villeurbanne +0,2 % contre −4,6 %, et
+  le plus modeste s'en sort mieux que le plus aisé dans 15 des 17 territoires
+  découpés par revenu (Brest compté une seule fois, le découpage de sa métropole
+  étant le sien ; exceptions : Villeurbanne +0,2 % contre −4,6 %, et
   Bourg-en-Bresse +14,1 % contre +2,3 %). Pour les communes de l'Ain sans
   exercice REI 2025 publié sur OFGL (Bourg-en-Bresse, Marboz), le modèle se
   replie automatiquement sur l'exercice 2024.

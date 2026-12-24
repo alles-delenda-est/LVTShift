@@ -79,11 +79,11 @@ both, giving ranges where they differ.
   Marboz and Équennes-Éramecourt). Prose written for the old alternative ("si elle est plus
   faible, la réforme est plus favorable aux ménages") became the reverse of the truth
   without any test failing, because tests pinned counts, not sentences.
-- Under both baselines the poorest fifth fares better than the richest in 16 of 18
+- Under both baselines the poorest fifth fares better than the richest in 15 of 17
   territories with an income split (not in Villeurbanne and Bourg-en-Bresse).
-  Absolute claims are weaker: its total falls in 14 of 18 (11 in the variant).
-  The 18 are not independent: the two Brest entries rest on the same IRIS, and
-  Lille, Montreuil and Villeurbanne are inside their rings.
+  Absolute claims are weaker: its total falls in 13 of 17 (10 in the variant).
+  Brest counts once: the métropole's split is the commune's own. The 17 are still
+  not independent: Lille, Montreuil and Villeurbanne are inside their rings.
 - Hand-written counts go stale when the panel grows (Dec 2026). Adding ten
   territories left « sauf un, Villeurbanne » on the protections page while the home
   page, computed at build, was right. Counts and place lists in prose are now

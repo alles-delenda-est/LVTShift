@@ -1,4 +1,4 @@
-import type { BandCategoryRow, BandQuintileRow, Commune, SensitivityLeg } from "@/lib/types";
+import type { BandCategoryRow, BandQuintileRow, Commune, QuintileRow, SensitivityLeg } from "@/lib/types";
 import { shiftedPct } from "@/lib/shift";
 import { listFr, signedPct } from "@/lib/format";
 
@@ -24,6 +24,8 @@ export interface LegCounts {
   blocksAnalysable: number;
   /** Large blocks of 5+ dwellings, where most flats are, paying less. */
   blocksPayLess: number;
+  /** Territories with an income split, each split counted once
+   *  (see repeatedIncomeSplits). */
   poorestAnalysable: number;
   poorestPayLess: number;
   /** Territories where the poorest fifth's total change is below the richest fifth's. */
@@ -65,6 +67,9 @@ export interface ImpactSummary extends LegCounts {
   /** The territories behind the gap between `poorestAnalysable` and
    *  `poorestBelowRichestBoth`. */
   poorestExceptions: PoorestException[];
+  /** Names of the territories left out of the income counts because their
+   *  split repeats that of a commune already counted. */
+  repeatedIncomeSplits: string[];
 }
 
 interface Inputs {
@@ -113,6 +118,40 @@ function legInputs(c: Commune, leg: SensitivityLeg): Inputs {
   };
 }
 
+function incomeRows(c: Commune): QuintileRow[] | null | undefined {
+  return c.kind === "territory" ? c.by_income_quintile_within : c.by_income_quintile;
+}
+
+/**
+ * Territories whose income split is the very split of one of their published
+ * members: only that member has enough neighbourhoods to be split by income
+ * (Brest in Brest métropole), so counting both would count the same homes
+ * twice. Partial overlaps (Lille and its first ring) are different splits and
+ * both count. Keys of the territories to leave out of the income counts.
+ */
+export function repeatedIncomeSplits(communes: Commune[]): Set<string> {
+  const byKey = new Map(communes.map((c) => [c.commune_key, c]));
+  const repeated = new Set<string>();
+  for (const t of communes) {
+    if (t.kind !== "territory" || !incomeRows(t)?.length) continue;
+    const same = (t.members ?? []).some((m) => {
+      const member = byKey.get(m.commune_key);
+      const rows = member && member !== t ? incomeRows(member) : null;
+      return (
+        !!rows?.length &&
+        incomeRows(t)!.every((r) => {
+          const o = rows.find((x) => x.quintile === r.quintile);
+          return o != null && o.parcels === r.parcels && o.total_change_pct === r.total_change_pct;
+        })
+      );
+    });
+    if (same) repeated.add(t.commune_key);
+  }
+  return repeated;
+}
+
+const withoutIncome = (i: Inputs): Inputs => ({ ...i, q1: null, q5: null, q1Household: null });
+
 function count(inputs: Inputs[]): LegCounts {
   const analysable = inputs.filter((i) => i.q1 != null && i.q5 != null);
   const withSmall = inputs.filter((i) => i.small != null);
@@ -140,14 +179,16 @@ export function impactSummary(communes: Commune[]): ImpactSummary {
     const s = shiftedPct(c.headline.net_pct_of_levy, c.headline.gross_pct_of_levy);
     if (s != null) shifts.push(s);
   }
-  const central = communes.map(centralInputs);
+  const repeated = repeatedIncomeSplits(communes);
+  const once = (c: Commune, i: Inputs) => (repeated.has(c.commune_key) ? withoutIncome(i) : i);
+  const central = communes.map((c) => once(c, centralInputs(c)));
   const houses = central.map((i) => i.house).filter((v): v is number => v != null);
 
   // A territory without the variant, or whose variant lacks quintiles the
   // central case has, would give the two counts different denominators.
   const legs = communes.map((c) => c.baseline_sensitivity?.low ?? null);
   const alt = legs.every((l) => l != null)
-    ? communes.map((c, k) => legInputs(c, legs[k]!))
+    ? communes.map((c, k) => once(c, legInputs(c, legs[k]!)))
     : null;
   const comparable =
     alt != null &&
@@ -176,6 +217,7 @@ export function impactSummary(communes: Commune[]): ImpactSummary {
       ? central.filter((i, k) => below(i) && below(alt![k])).length
       : central.filter(below).length,
     poorestExceptions: exceptions,
+    repeatedIncomeSplits: communes.filter((c) => repeated.has(c.commune_key)).map((c) => c.name),
   };
 }
 
@@ -265,7 +307,9 @@ export interface QuintileGap {
  */
 export function quintileGaps(communes: Commune[]): QuintileGap[] {
   const rows: QuintileGap[] = [];
+  const repeated = repeatedIncomeSplits(communes);
   for (const c of communes) {
+    if (repeated.has(c.commune_key)) continue;
     const { q1, q5 } = centralInputs(c);
     if (q1 != null && q5 != null) {
       rows.push({ commune_key: c.commune_key, name: c.name, poorest: q1, richest: q5 });

@@ -1311,7 +1311,8 @@ Same columns as above, payloads published since:
   2026):** large blocks pay less in all 22 territories that have them
   (Équennes-Éramecourt has none); houses pay more in 16 of 23 territories under
   the central case (18 under the local variant); the poorest fifth fares better
-  than the richest in 16 of the 18 with income groups (exceptions: Villeurbanne
+  than the richest in 15 of the 17 with income groups (Brest
+  counted once, its métropole's split being the city's own; exceptions: Villeurbanne
   +0.2 % vs −4.6 %, and Bourg-en-Bresse +14.1 % vs +2.3 %). For Ain communes
   whose 2025 REI is not yet published on OFGL (Bourg-en-Bresse, Marboz), the
   baseline and unbuilt-tax loaders fall back to 2024.
