@@ -1050,13 +1050,15 @@ maintained-stock rule (§3.1) values such buildings at a 30-year effective age,
 which brought Paris to 83.3 % with 34.8 % of built parcels still at the bound.
 With both sides of the residual on habitable area, the calibrated costs and the
 per-type non-residential valuation (§3.1, §3.4, §4), Paris comes out at
-**75.3 %** with 3.6 % of built parcels whose residual sits at the bound: its
+**75.4 %** with 3.6 % of built parcels whose residual sits at the bound: its
 land share is measured, not set by the cap. No commune has more than half its
 built parcels at the cap; Neuilly-sur-Seine has the most (19.0 %), and the
-preflight `land_share_clip` check warns nowhere. Lyon is at 60.0 %, the Paris
-ring 63.5 % and the Lyon ring 55.2 %. Across the 188 modelled communes, 37 lie
-above 65 % and 2 below 40 % (Cahors 36.5 %, Limeil-Brévannes 39.2 %). Figures
-are from the November 2026 site-value run; under site value the clip bounds
+preflight `land_share_clip` check warns nowhere. Lyon is at 60.4 %, the Paris
+ring 63.8 % and the Lyon ring 54.5 %. Across the 221 modelled communes, 34 lie
+above 65 % and 8 below 40 %: five around Brest (25.2 % in Guilers to 34.9 % in
+Gouesnou), Capinghem 35.0 %, Cahors 38.1 % and Limeil-Brévannes 39.2 %. Figures
+are those of the ingestion register of 24 December 2026
+(`docs/INGESTION_REGISTER.md`); under site value the clip bounds
 only the residual that sets each IRIS's land total, so a parcel's own share can
 pass it. `headline.built_at_cap_pct` records the share of built parcels whose
 residual is at the bound, and the site labels the land share "plafonnée" when it
@@ -1067,9 +1069,9 @@ balance sheet puts built land at 51 % of land + dwellings at end-2023, 44 % for
 households alone), not a
 test each commune must pass. Communes contiguous to Paris (itself 75 %)
 naturally sit at 65–75 %, and land is 65–75 % of value in prime office
-districts (Gemini review). Most of the 37 communes above 65 % are inner-ring
-communes next to Paris (Puteaux 69.5 %, Saint-Cloud 75.3 %, Clichy 73.6 %,
-Courbevoie, Nanterre, Montreuil, Pantin…); the register's WARN outside the
+districts (Gemini review). Of the 34 communes above 65 %, 29 are in the
+inner ring around Paris (Puteaux 72.3 %, Saint-Cloud 74.5 %, Clichy 72.4 %,
+Courbevoie, Pantin…); the register's WARN outside the
 range is a prompt to look, not a failure.
 
 *House costs.* The house cost moves land shares the way its sign predicts:
@@ -1490,8 +1492,9 @@ published file (CI test).
 - **REI layers** held neutral: Commune + intercommunalité (configurable). The
   preflight `rei_layers` check reports, per commune, which FB layers exist and the
   share left out: in 92/93/94 there is no GFP layer (EPTs and the MGP levy no
-  FB); in the Métropole de Lyon a *Syndicat* layer is material in 45 communes
-  (5–23 % of the FB bill). Syndicat rates sit on the same VLC base, so leaving
+  FB); in the Métropole de Lyon a *Syndicat* layer is material in 44 communes
+  (5–23 % of the FB bill), and in Roubaix, Loos, Pérenchies and Mandres-les-Roses
+  (5–9 %). Syndicat rates sit on the same VLC base, so leaving
   them out scales the euro amounts but not the % changes.
 
 ## 5. Validation

@@ -111,7 +111,17 @@ type RegisterDisplayRow =
 
 export default function MethodologiePage() {
   const { communes } = loadIndex();
-  const { communes: registerCommunes, territory_members: registerTerritories } = loadRegister();
+  const {
+    generated: registerDate,
+    communes: registerCommunes,
+    territory_members: registerTerritories,
+  } = loadRegister();
+  // Members of the territories: counted here, detailed in the full register
+  const registerMembers = Object.values(registerTerritories ?? {}).flat();
+  const membersWithAlert = registerMembers.filter((m) => m.verdict !== "OK").length;
+  const membersWithoutIncomeChart = registerMembers.filter((m) =>
+    m.checks.some((c) => c.check === "income_quintiles" && c.severity !== "OK"),
+  ).length;
 
   // Figures quoted in the prose below, computed so they follow the payloads
   const payloads = communes.map((c) => loadCommune(c.commune_key));
@@ -764,6 +774,25 @@ export default function MethodologiePage() {
                 )}
                 .
               </>
+            )}
+            {registerMembers.length > 0 && (
+              <>
+                {" "}Le tableau montre les communes qui ont leur propre page, et
+                Mulhouse. Les {registerMembers.length} autres communes des territoires
+                sont contrôlées de la même façon&nbsp;: {membersWithAlert} ont au moins
+                une alerte, dont {membersWithoutIncomeChart} parce que les revenus par
+                quartier y sont absents ou trop peu détaillés pour un graphique. Leur détail est dans le{" "}
+                <a
+                  href="https://github.com/alles-delenda-est/LVTShift/blob/main/lvtshift-fr/docs/INGESTION_REGISTER.md"
+                  className="underline underline-offset-2"
+                >
+                  registre complet
+                </a>
+                .
+              </>
+            )}
+            {registerDate && (
+              <> État au {new Date(registerDate).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.</>
             )}
           </p>
 

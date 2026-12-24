@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import pandas as pd
 import preflight as pf
 
@@ -198,3 +201,67 @@ def test_rei_fetch_paginates_past_one_page(monkeypatch):
     assert offsets == [0, 100]
     assert len(out["2025"]) == 150
 
+
+def _income_run(tmp_path, incomes, exempt, farmland):
+    n = len(incomes)
+    out = [e or f for e, f in zip(exempt, farmland)]
+    df = pd.DataFrame({
+        "property_category": ["Single Family Residential"] * n,
+        "tax_change": [0.0] * n, "tax_change_pct": [0.0] * n,
+        "current_tax": [0.0 if o else 100.0 for o in out],
+        "new_tax": [0.0 if o else 100.0 for o in out],
+        "taxable_land_value": [0.0 if o else 50.0 for o in out],
+        "taxable_improvement_value": [0.0 if o else 50.0 for o in out],
+        "median_income": incomes, "is_fully_exempt": exempt, "is_farmland_excluded": farmland,
+    })
+    (tmp_path / "test.csv").write_text(df.to_csv(index=False), encoding="utf-8")
+    return {c["check"]: c for c in pf.analyze_run(_Cfg(), out_dir=str(tmp_path))}
+
+
+def test_parcel_counts_and_incomes_follow_the_published_filter(tmp_path):
+    # 10 published parcels with 10 incomes make 5 groups; 40 exempt parcels sharing one
+    # income and 1 excluded farmland would break the groups if they were counted
+    incomes = [20000.0 + 1000 * i for i in range(10)] + [20000.0] * 40 + [90000.0]
+    checks = _income_run(tmp_path, incomes, [False] * 10 + [True] * 40 + [False],
+                         [False] * 50 + [True])
+    assert checks["model_ran"]["detail"] == {"parcels_processed": 51, "parcels_published": 10}
+    assert checks["income_quintiles"]["detail"] == {"quintile_bins": 5, "distinct_incomes": 10}
+
+
+def test_income_message_gives_the_real_cause(tmp_path):
+    def message(incomes):
+        n = len(incomes)
+        return _income_run(tmp_path, incomes, [False] * n, [False] * n)["income_quintiles"]["message"]
+    spread = [20000.0 + 1000 * i for i in range(10)]
+    assert "partagent le même revenu" in message(spread + [20000.0] * 40)   # tied, not too few
+    assert "trop peu varié" in message(spread[:4])
+    assert "aucun revenu publié" in message([float("nan")] * 4)
+
+
+def test_register_matches_the_published_figures():
+    """The register must be regenerated whenever published results change (offline).
+
+    It had kept 12 communes of an older version while the site published 221."""
+    data = Path(__file__).resolve().parent / "site" / "public" / "data"
+    read = lambda name: json.loads((data / name).read_text(encoding="utf-8"))
+    reg = read("ingestion_register.json")
+    rows = {r["commune_key"]: {c["check"]: c["detail"] for c in r["checks"]}
+            for r in reg["communes"] + [m for ms in reg["territory_members"].values() for m in ms]}
+    published, charted, at_cap = {}, {}, {}
+    for c in read("index.json")["communes"]:
+        page = read(f"{c['commune_key']}.json")
+        if c["kind"] == "territory":
+            published.update({m["commune_key"]: m for m in page["members"]})
+        else:
+            published[c["commune_key"]] = page["headline"]
+            charted[c["commune_key"]] = bool(page["by_income_quintile"])
+            at_cap[c["commune_key"]] = page["headline"]["built_at_cap_pct"]
+    missing = set(published) - set(rows)
+    assert not missing, f"not in the register: {sorted(missing)}"
+    assert set(rows) - set(published) == {"mulhouse"}     # not modellable, no page
+    for key, chart in charted.items():
+        assert (rows[key]["income_quintiles"]["quintile_bins"] == 5) == chart, key
+        assert rows[key]["land_share_clip"]["at_cap_pct"] == at_cap[key], key
+    for key, p in published.items():
+        assert rows[key]["model_ran"]["parcels_published"] == p["parcels_modeled"], key
+        assert rows[key]["land_share_band"]["land_share_pct"] == p["land_share_pct"], key

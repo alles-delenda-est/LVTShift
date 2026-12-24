@@ -32,8 +32,9 @@ export function loadValidation(key: string): { checks: ValidationCheck[] } | nul
   }
 }
 export function loadRegister(): {
+  generated?: string; // ISO date
   communes: RegisterCommune[];
-  territory_members?: Record<string, unknown[]>;
+  territory_members?: Record<string, RegisterCommune[]>;
 } {
   return readJson("ingestion_register.json");
 }
