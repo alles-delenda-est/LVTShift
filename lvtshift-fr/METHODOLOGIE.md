@@ -629,14 +629,18 @@ le facteur 2,5 en découle.
   les parts industrielle et professionnelle dépassent ensemble 75 %, elles sont
   ramenées à 75 %, le facteur national pouvant déborder dans les communes très
   tertiaires ou industrielles (Rungis 77 %, Marcy-l'Étoile 84 %, Vaujours 93 %).
-- **Repli.** Si les données REI manquent ou sont malformées, la répartition
-  revient à la seule surface plancher, avec une note. Les 188 communes
-  modélisées sont toutes calées.
+- **Repli.** Si les données REI manquent, sont malformées ou donnent une
+  répartition impossible, la répartition revient à la seule surface plancher,
+  avec une note. Au 24 décembre 2026, 220 des 221 communes publiées sont calées.
+  L'exception est Englos (première couronne de Lille) : après le facteur
+  national de 2,5, notre estimation des locaux professionnels y atteindrait
+  131 % de la base (environ 52 % avant ce facteur). Une part supérieure à 100 %
+  est rejetée, non plafonnée.
 - **Publication.** La méthode, les parts cibles et les parts obtenues figurent
   dans la provenance de chaque fichier publié (`current_tax_baseline`).
   `run_commune.py --baseline floor` reproduit l'ancienne base à la surface
   plancher, en sensibilité.
-- **Variante calculée en parallèle.** Chaque calcul répartit une seconde fois
+- **Variante calculée en parallèle.** Chaque calcul calé répartit une seconde fois
   la taxe actuelle avec la cible professionnelle à la part locale qu'implique la
   taxe d'habitation de 2017, 1 − 0,5 × `J11`/`E11` (REI 2017) − 2 × la part
   industrielle (`ingest.fetch_th2017_housing_share` ; l'indicateur brut, × 1,0,
@@ -993,7 +997,9 @@ maisons révélait ; avec le produit publié, ce facteur donnait en euros
 l'impôt sur le logement social exonéré, celui d'un seul bailleur ou d'une
 seule parcelle dans certaines communes (revue de sécurité du 11 novembre
 2026). Les étapes ne sont publiées que là où les groupes de locaux ont été
-conservés (la base calibrée, toutes les communes publiées) ; sur la base de
+conservés (la base calibrée, toutes les communes publiées sauf Englos : dans la
+couronne de Lille, les catégories de bien présentes à Englos n'ont donc pas
+d'étapes, ce que le site signale) ; sur la base de
 la seule surface, elle déplacerait aussi l'impôt des commerces et de
 l'industrie. L'exposant figure dans la provenance de chaque fichier publié
 (`rent_price_elasticity`).
@@ -1043,8 +1049,11 @@ membre est résolue sur son propre produit REI et reste à recettes constantes
 (`run_territory.py`, un processus par commune) ; `export_web.build_territory_payload`
 agrège ensuite les résultats par parcelle. La bande de sensibilité est
 recalculée commune par commune, chacune sur son propre produit, avant
-agrégation ; les quintiles de revenu sont classés sur toute la
-couronne. Une commune en échec figure dans le champ `coverage`, jamais imputée.
+agrégation. Les quintiles de revenu sont publiés selon deux classements : sur
+toute la couronne (`by_income_quintile`) et au sein de chaque commune
+(`by_income_quintile_within`, communes trop petites exclues). La page de
+résultats indique lequel à chaque tableau et graphique ; l'accueil, la page sur les
+exonérations et protections et le tableau sur la taxe actuelle utilisent le second. Une commune en échec figure dans le champ `coverage`, jamais imputée.
 Montreuil, Villeurbanne, Lille et Brest apparaissent seules et dans leur couronne ; les totaux du
 panel sur le site ne les comptent qu'une fois.
 
