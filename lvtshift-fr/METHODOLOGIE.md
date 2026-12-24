@@ -1477,8 +1477,7 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   lyonnaise +44,0 → +39,9 %), les grands terrains nus prenant une plus grande
   part de l'impôt ; les petits immeubles de 2 à 4 logements de la couronne
   lyonnaise reviennent à l'équilibre (0,0 % en cas central, −1,1 % en variante
-  locale), soit strictement moins dans 4 territoires en cas central (5 en
-  variante locale).
+  locale).
 
 **Constat de politique publique.** Dans le couloir chimique et industriel
 lyonnais, la LVT déplace l'impôt de l'industrie vers les ménages dans le cas
@@ -1694,8 +1693,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      22 % pour la Cour des comptes). La variante publiée est locale : la part
      des entreprises qu'implique la taxe d'habitation de 2017 (§3.5). Elle
      dépasse le cas central dans les villes, et les ménages y paient donc plus :
-     le premier quintile parisien passe de −21,4 à −10,6 %, le lyonnais de −16,6
-     à −5,8 %, et les cotisations commerciales de Paris de +58,0 % à +7,2 %
+     le premier quintile parisien passe de −25,3 à −15,2 %, le lyonnais de −17,1
+     à −6,5 %, et les cotisations commerciales de Paris de +67,1 % à +13,0 %
      (variation médiane ; §3.7). Les nouvelles cotisations sont identiques dans
      les deux cas ; seul le point de départ bouge. Le sous-comptage n'est pas
      uniforme : il est plus fort là où beaucoup de locaux sont vacants ou
@@ -1798,7 +1797,7 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    bâti entre parcelles disparaît. Avant la règle du bâti entretenu, c'était le cas
    de Paris (95,5 % à la borne), de Lyon et de 53 autres communes. Aucune commune
    n'a désormais plus de la moitié de ses parcelles bâties à une borne ;
-   Neuilly-sur-Seine en a le plus au plafond (25,3 %), Paris 5,6 % (§3.7). Le
+   Neuilly-sur-Seine en a le plus au plafond (19,0 %), Paris 3,6 % (§3.7). Le
    contrôle `land_share_clip` du preflight le signale. Le plafond d'âge effectif (30 ans) et
    la rampe (q 1,2–2,5) sont des choix raisonnés ; publier une sensibilité sur ces
    paramètres reste à faire (THEORY.md).
