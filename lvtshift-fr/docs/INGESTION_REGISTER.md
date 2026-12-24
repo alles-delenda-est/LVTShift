@@ -89,7 +89,7 @@
 - **[OK] model_ran** (run) — Exécuté : 21 906 parcelles traitées, dont 12 209 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 38,1 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -115,7 +115,7 @@
 - **[OK] model_ran** (run) — Exécuté : 12 877 parcelles traitées, dont 7 279 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 44,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -249,7 +249,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 829 parcelles traitées, dont 1 752 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 46,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -262,7 +262,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 885 parcelles traitées, dont 2 757 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 60,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -275,7 +275,7 @@
 - **[OK] model_ran** (run) — Exécuté : 986 parcelles traitées, dont 292 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 59,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -485,7 +485,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 685 parcelles traitées, dont 2 578 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -523,7 +523,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 141 parcelles traitées, dont 3 010 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 63,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -599,7 +599,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 025 parcelles traitées, dont 2 917 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 65,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,3 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -676,7 +676,7 @@
 - **[OK] model_ran** (run) — Exécuté : 726 parcelles traitées, dont 625 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 68,0 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -741,7 +741,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 706 parcelles traitées, dont 2 462 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 59,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -792,7 +792,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 089 parcelles traitées, dont 2 871 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 66,0 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -806,7 +806,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 023 parcelles traitées, dont 2 832 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 65,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -846,7 +846,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 981 parcelles traitées, dont 1 836 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 62,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -859,7 +859,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 241 parcelles traitées, dont 1 140 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 63,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -872,7 +872,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 656 parcelles traitées, dont 1 333 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 49,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -957,7 +957,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 712 parcelles traitées, dont 1 621 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 54,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -970,7 +970,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 734 parcelles traitées, dont 2 493 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 42,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -983,7 +983,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 571 parcelles traitées, dont 1 687 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 60,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1020,7 +1020,7 @@
 - **[OK] model_ran** (run) — Exécuté : 773 parcelles traitées, dont 604 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 48,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1057,7 +1057,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 437 parcelles traitées, dont 2 385 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 54,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1070,7 +1070,7 @@
 - **[OK] model_ran** (run) — Exécuté : 479 parcelles traitées, dont 394 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 48,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1083,7 +1083,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 930 parcelles traitées, dont 1 789 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 66,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -1121,7 +1121,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 439 parcelles traitées, dont 5 093 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1134,7 +1134,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 175 parcelles traitées, dont 3 522 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 51,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1184,7 +1184,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 049 parcelles traitées, dont 4 916 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 55,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1197,7 +1197,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 033 parcelles traitées, dont 981 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 62,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1210,7 +1210,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 931 parcelles traitées, dont 2 883 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1308,7 +1308,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 353 parcelles traitées, dont 1 838 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 45,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1345,7 +1345,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 855 parcelles traitées, dont 1 437 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 44,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1358,7 +1358,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 310 parcelles traitées, dont 1 236 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1383,7 +1383,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 827 parcelles traitées, dont 2 590 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1396,7 +1396,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 917 parcelles traitées, dont 2 555 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 45,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1409,7 +1409,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 496 parcelles traitées, dont 2 255 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 64,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1422,7 +1422,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 743 parcelles traitées, dont 4 165 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 60,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1472,7 +1472,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 430 parcelles traitées, dont 4 013 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 60,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1485,7 +1485,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 984 parcelles traitées, dont 1 744 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1535,7 +1535,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 061 parcelles traitées, dont 1 876 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1548,7 +1548,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 605 parcelles traitées, dont 1 437 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1585,7 +1585,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 076 parcelles traitées, dont 2 876 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 66,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -1599,7 +1599,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 195 parcelles traitées, dont 1 100 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1612,7 +1612,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 654 parcelles traitées, dont 4 031 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 39,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -1639,7 +1639,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 445 parcelles traitées, dont 2 083 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1652,7 +1652,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 828 parcelles traitées, dont 1 612 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 48,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1677,7 +1677,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 788 parcelles traitées, dont 1 624 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 49,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1690,7 +1690,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 321 parcelles traitées, dont 3 005 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1703,7 +1703,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 534 parcelles traitées, dont 4 430 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 64,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1716,7 +1716,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 597 parcelles traitées, dont 1 145 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 47,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1741,7 +1741,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 613 parcelles traitées, dont 3 365 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 45,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1754,7 +1754,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 835 parcelles traitées, dont 3 440 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 48,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1767,7 +1767,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 688 parcelles traitées, dont 1 320 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 45,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1780,7 +1780,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 100 parcelles traitées, dont 1 066 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 74,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,7 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -1806,7 +1806,7 @@
 - **[OK] model_ran** (run) — Exécuté : 811 parcelles traitées, dont 663 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 64,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1819,7 +1819,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 778 parcelles traitées, dont 1 927 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 46,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1856,7 +1856,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 870 parcelles traitées, dont 2 517 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 62,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1869,7 +1869,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 923 parcelles traitées, dont 4 923 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 51,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1894,7 +1894,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 133 parcelles traitées, dont 5 792 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 69,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -1908,7 +1908,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 730 parcelles traitées, dont 5 320 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (13 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 52,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1921,7 +1921,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 340 parcelles traitées, dont 6 041 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 55,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2030,7 +2030,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 568 parcelles traitées, dont 1 144 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2056,7 +2056,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 131 parcelles traitées, dont 1 732 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2069,7 +2069,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 583 parcelles traitées, dont 5 864 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (18 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2083,7 +2083,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 854 parcelles traitées, dont 1 626 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 54,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2097,7 +2097,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 503 parcelles traitées, dont 2 173 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2111,7 +2111,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 689 parcelles traitées, dont 2 754 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 59,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2125,7 +2125,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 102 parcelles traitées, dont 2 643 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 63,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2139,7 +2139,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 167 parcelles traitées, dont 1 410 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 59,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2153,7 +2153,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 765 parcelles traitées, dont 4 164 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2167,7 +2167,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 349 parcelles traitées, dont 637 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2180,7 +2180,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 097 parcelles traitées, dont 4 241 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2194,7 +2194,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 519 parcelles traitées, dont 3 951 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2208,7 +2208,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 990 parcelles traitées, dont 1 102 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 71,0 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -2223,7 +2223,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 176 parcelles traitées, dont 1 591 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2237,7 +2237,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 466 parcelles traitées, dont 1 183 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 54,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2251,7 +2251,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 656 parcelles traitées, dont 3 879 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2265,7 +2265,7 @@
 - **[OK] model_ran** (run) — Exécuté : 8 494 parcelles traitées, dont 5 351 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 42,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2279,7 +2279,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 955 parcelles traitées, dont 3 190 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2293,7 +2293,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 828 parcelles traitées, dont 3 462 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 59,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2307,7 +2307,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 619 parcelles traitées, dont 2 228 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2321,7 +2321,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 992 parcelles traitées, dont 1 880 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 48,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2334,7 +2334,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 905 parcelles traitées, dont 1 550 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2347,7 +2347,7 @@
 - **[OK] model_ran** (run) — Exécuté : 625 parcelles traitées, dont 532 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2361,7 +2361,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 875 parcelles traitées, dont 2 154 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 54,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2388,7 +2388,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 329 parcelles traitées, dont 786 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2402,7 +2402,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 620 parcelles traitées, dont 2 210 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 55,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2416,7 +2416,7 @@
 - **[OK] model_ran** (run) — Exécuté : 987 parcelles traitées, dont 723 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2430,7 +2430,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 947 parcelles traitées, dont 3 850 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 63,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2444,7 +2444,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 584 parcelles traitées, dont 3 691 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 63,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2458,7 +2458,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 503 parcelles traitées, dont 2 093 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 49,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2471,7 +2471,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 810 parcelles traitées, dont 4 238 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2485,7 +2485,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 502 parcelles traitées, dont 6 330 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2499,7 +2499,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 080 parcelles traitées, dont 2 577 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 59,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2513,7 +2513,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 137 parcelles traitées, dont 1 186 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2527,7 +2527,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 526 parcelles traitées, dont 786 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 62,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2541,7 +2541,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 010 parcelles traitées, dont 3 409 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2555,7 +2555,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 344 parcelles traitées, dont 2 469 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 54,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2568,7 +2568,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 974 parcelles traitées, dont 6 269 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (14 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2595,7 +2595,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 695 parcelles traitées, dont 2 061 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2608,7 +2608,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 747 parcelles traitées, dont 3 982 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2622,7 +2622,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 938 parcelles traitées, dont 4 248 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 54,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2635,7 +2635,7 @@
 - **[OK] model_ran** (run) — Exécuté : 8 436 parcelles traitées, dont 6 814 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 52,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2649,7 +2649,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 264 parcelles traitées, dont 3 392 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2663,7 +2663,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 527 parcelles traitées, dont 2 962 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 53,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2676,7 +2676,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 415 parcelles traitées, dont 3 552 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2703,7 +2703,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 923 parcelles traitées, dont 5 424 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 51,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2717,7 +2717,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 070 parcelles traitées, dont 2 027 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2730,7 +2730,7 @@
 - **[OK] model_ran** (run) — Exécuté : 8 647 parcelles traitées, dont 6 140 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 51,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2743,7 +2743,7 @@
 - **[OK] model_ran** (run) — Exécuté : 11 969 parcelles traitées, dont 9 525 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (19 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2757,7 +2757,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 309 parcelles traitées, dont 1 018 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 52,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2771,7 +2771,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 160 parcelles traitées, dont 1 166 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 55,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2785,7 +2785,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 612 parcelles traitées, dont 1 771 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 60,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2842,7 +2842,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 107 parcelles traitées, dont 957 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 35,0 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -2856,7 +2856,7 @@
 - **[OK] model_ran** (run) — Exécuté : 714 parcelles traitées, dont 517 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 61,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2869,7 +2869,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 232 parcelles traitées, dont 1 092 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2882,7 +2882,7 @@
 - **[OK] model_ran** (run) — Exécuté : 9 895 parcelles traitées, dont 9 297 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 59,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2907,7 +2907,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 165 parcelles traitées, dont 1 960 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 56,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2920,7 +2920,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 597 parcelles traitées, dont 1 377 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2946,7 +2946,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 836 parcelles traitées, dont 6 331 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 63,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2972,7 +2972,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 611 parcelles traitées, dont 5 330 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2986,7 +2986,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 559 parcelles traitées, dont 4 244 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 62,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2999,7 +2999,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 704 parcelles traitées, dont 1 218 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 60,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3012,7 +3012,7 @@
 - **[OK] model_ran** (run) — Exécuté : 8 496 parcelles traitées, dont 7 827 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3025,7 +3025,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 706 parcelles traitées, dont 5 251 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 60,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3038,7 +3038,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 596 parcelles traitées, dont 2 291 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 58,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3051,7 +3051,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 738 parcelles traitées, dont 4 913 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 49,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3085,7 +3085,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 037 parcelles traitées, dont 1 935 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 25,9 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -3099,7 +3099,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 875 parcelles traitées, dont 4 230 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 34,9 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -3113,7 +3113,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 220 parcelles traitées, dont 4 322 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 25,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -3127,7 +3127,7 @@
 - **[OK] model_ran** (run) — Exécuté : 15 142 parcelles traitées, dont 10 070 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 67,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -3141,7 +3141,7 @@
 - **[OK] model_ran** (run) — Exécuté : 24 841 parcelles traitées, dont 10 175 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 31,1 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -3155,7 +3155,7 @@
 - **[OK] model_ran** (run) — Exécuté : 10 820 parcelles traitées, dont 6 548 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 29,7 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -3169,6 +3169,6 @@
 - **[OK] model_ran** (run) — Exécuté : 6 658 parcelles traitées, dont 6 103 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
-  *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
+  *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 43,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).

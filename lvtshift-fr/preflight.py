@@ -298,7 +298,7 @@ def analyze_run(cfg, out_dir: str = "output") -> list:
          f"Quintiles de revenu : {nq}/5 groupes — revenu IRIS trop peu varié "
          f"({ninc} valeurs distinctes, minimum {ew.MIN_IRIS_INCOMES})."),
         adaptation=(None if nq == 5 else
-                    "Structurel (petite commune / peu d'IRIS) : agrégat quintile "
+                    "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile "
                     "mis à null, aucun graphique publié."),
         detail={"quintile_bins": nq, "distinct_incomes": ninc}))
 

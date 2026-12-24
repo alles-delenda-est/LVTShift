@@ -517,7 +517,7 @@
           "category": "validation",
           "severity": "WARN",
           "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-          "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+          "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
           "detail": {
             "quintile_bins": 0,
             "distinct_incomes": 9
@@ -732,7 +732,7 @@
           "category": "validation",
           "severity": "WARN",
           "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-          "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+          "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
           "detail": {
             "quintile_bins": 0,
             "distinct_incomes": 4
@@ -1878,7 +1878,7 @@
           "category": "validation",
           "severity": "WARN",
           "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-          "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+          "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
           "detail": {
             "quintile_bins": 0,
             "distinct_incomes": 0
@@ -1986,7 +1986,7 @@
           "category": "validation",
           "severity": "WARN",
           "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-          "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+          "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
           "detail": {
             "quintile_bins": 0,
             "distinct_incomes": 0
@@ -2094,7 +2094,7 @@
           "category": "validation",
           "severity": "WARN",
           "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-          "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+          "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
           "detail": {
             "quintile_bins": 0,
             "distinct_incomes": 0
@@ -2739,7 +2739,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -3060,7 +3060,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -3702,7 +3702,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -4344,7 +4344,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -4882,7 +4882,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -5313,7 +5313,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -5420,7 +5420,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 10
@@ -5741,7 +5741,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
@@ -5848,7 +5848,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -5955,7 +5955,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -6707,7 +6707,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 6
@@ -6814,7 +6814,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -6921,7 +6921,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -7242,7 +7242,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
@@ -7563,7 +7563,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -7670,7 +7670,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -7777,7 +7777,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 10
@@ -8098,7 +8098,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -8205,7 +8205,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 12
@@ -8633,7 +8633,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -8740,7 +8740,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -8847,7 +8847,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 6
@@ -9703,7 +9703,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -10024,7 +10024,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -10131,7 +10131,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -10345,7 +10345,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -10455,7 +10455,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 6
@@ -10565,7 +10565,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -10672,7 +10672,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 6
@@ -11106,7 +11106,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -11216,7 +11216,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -11653,7 +11653,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -11760,7 +11760,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -12084,7 +12084,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -12191,7 +12191,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -12301,7 +12301,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -12521,7 +12521,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -12631,7 +12631,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -12851,7 +12851,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -12961,7 +12961,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -13071,7 +13071,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -13181,7 +13181,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -13395,7 +13395,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -13505,7 +13505,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -13615,7 +13615,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -13722,7 +13722,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -13936,7 +13936,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
@@ -14046,7 +14046,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -14376,7 +14376,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -14486,7 +14486,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
@@ -14703,7 +14703,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -14810,7 +14810,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (13 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 13
@@ -14920,7 +14920,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -15247,7 +15247,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -15469,7 +15469,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -15580,7 +15580,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (18 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 18
@@ -15691,7 +15691,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -15802,7 +15802,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -15913,7 +15913,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -16024,7 +16024,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -16135,7 +16135,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -16246,7 +16246,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -16357,7 +16357,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -16465,7 +16465,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -16576,7 +16576,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -16687,7 +16687,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -16798,7 +16798,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -16909,7 +16909,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -17020,7 +17020,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -17131,7 +17131,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -17242,7 +17242,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -17353,7 +17353,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -17464,7 +17464,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -17575,7 +17575,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -17686,7 +17686,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -17797,7 +17797,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -17908,7 +17908,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -18130,7 +18130,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -18241,7 +18241,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -18352,7 +18352,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -18463,7 +18463,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -18574,7 +18574,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -18685,7 +18685,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -18796,7 +18796,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -18907,7 +18907,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -19018,7 +19018,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -19129,7 +19129,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -19240,7 +19240,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -19351,7 +19351,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -19462,7 +19462,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -19573,7 +19573,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (14 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 14
@@ -19795,7 +19795,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -19906,7 +19906,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
@@ -20017,7 +20017,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -20128,7 +20128,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -20239,7 +20239,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -20350,7 +20350,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -20461,7 +20461,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -20683,7 +20683,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
@@ -20794,7 +20794,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -20905,7 +20905,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 12
@@ -21016,7 +21016,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (19 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 19
@@ -21127,7 +21127,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -21238,7 +21238,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -21349,7 +21349,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -21565,7 +21565,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -21672,7 +21672,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -21782,7 +21782,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -21889,7 +21889,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -22103,7 +22103,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -22213,7 +22213,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -22430,7 +22430,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 8
@@ -22647,7 +22647,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 10
@@ -22757,7 +22757,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -22864,7 +22864,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -22971,7 +22971,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 9
@@ -23081,7 +23081,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -23188,7 +23188,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -23295,7 +23295,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 7
@@ -23405,7 +23405,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 0
@@ -23513,7 +23513,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 3
@@ -23621,7 +23621,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 2
@@ -23729,7 +23729,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
@@ -23837,7 +23837,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -23945,7 +23945,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 5
@@ -24053,7 +24053,7 @@
             "category": "validation",
             "severity": "WARN",
             "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).",
-            "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
+            "adaptation": "Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
               "distinct_incomes": 4
