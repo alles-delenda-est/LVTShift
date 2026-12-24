@@ -35,6 +35,7 @@ import { altColumn } from "@/lib/baselineRange";
 import { categoryNotes, hasCategoryNotes } from "@/lib/categoryNotes";
 import { socialNote } from "@/lib/socialHousing";
 import { pct } from "@/lib/format";
+import { missingStepsNote } from "@/lib/steps";
 import { ROUGE, GREEN } from "@/components/charts/theme";
 
 /** Caption under charts that carry the building-cost whiskers. */
@@ -110,6 +111,7 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
     ? altColumn(commune.baseline_sensitivity)
     : null;
   const notes = categoryNotes(publishedCategories(commune.by_category));
+  const missingSteps = missingStepsNote(commune);
   const social = socialNote(commune);
 
   return (
@@ -301,6 +303,18 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
                 baseline={commune.baseline_sensitivity}
                 withinCommune={commune.kind === "territory"}
               />
+              {commune.kind === "territory" && (
+                <p className="text-xs text-gris font-body mt-2 max-w-3xl leading-relaxed">
+                  Les groupes de revenu de ce tableau sont formés à l&apos;intérieur
+                  de chaque commune, sans les communes trop petites pour en former
+                  cinq
+                  {commune.by_income_quintile_within_coverage_pct != null
+                    ? ` (couverture : ${commune.by_income_quintile_within_coverage_pct.toLocaleString("fr-FR")} % des parcelles). `
+                    : ". "}
+                  Leurs chiffres diffèrent donc de ceux des groupes classés
+                  sur l&apos;ensemble de la couronne, présentés plus bas.
+                </p>
+              )}
             </section>
           )}
 
@@ -405,17 +419,20 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
               className="text-xs uppercase tracking-[0.18em] text-gris mb-3"
             >
               Impact par quintile de revenu
+              {commune.kind === "territory" && " — classement sur l’ensemble de la couronne"}
             </h3>
             {commune.kind === "territory" && (
               <p className="text-sm text-encre font-body mb-3 max-w-3xl leading-relaxed">
                 Classement des revenus sur l&apos;ensemble de la couronne. Comme
                 chaque commune garde son propre produit fiscal, ce classement
                 mêle l&apos;effet de la réforme et les écarts entre communes
-                riches et pauvres — à lire avec le graphique suivant.
+                riches et pauvres — à lire avec le classement au sein de chaque
+                commune, présenté plus bas.
               </p>
             )}
             <IncomeQuintileChart
               quintiles={commune.by_income_quintile}
+              ranking={commune.kind === "territory" ? "classement sur l’ensemble de la couronne" : undefined}
               band={{
                 low: commune.headline_sensitivity?.low?.by_income_quintile,
                 high: commune.headline_sensitivity?.high?.by_income_quintile,
@@ -460,7 +477,13 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
             <StepsTable
               byCategory={publishedCategories(commune.by_category)}
               byQuintile={commune.by_income_quintile}
+              ringRanking={commune.kind === "territory"}
             />
+            {missingSteps && (
+              <p className="text-sm text-encre font-body mt-3 max-w-3xl leading-relaxed">
+                {missingSteps}
+              </p>
+            )}
             <p className="text-xs text-gris font-body mt-2 max-w-3xl leading-relaxed">
               L&apos;impôt d&apos;aujourd&apos;hui est lui-même une estimation : faute
               d&apos;accès aux valeurs locatives réelles, il est réparti selon la
@@ -495,6 +518,7 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
               </p>
               <IncomeQuintileChart
                 quintiles={commune.by_income_quintile_within ?? null}
+                ranking="classement au sein de chaque commune"
                 band={{
                   low: commune.headline_sensitivity?.low?.by_income_quintile_within,
                   high: commune.headline_sensitivity?.high?.by_income_quintile_within,

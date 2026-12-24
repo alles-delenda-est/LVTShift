@@ -558,12 +558,16 @@ claims were wrong. Its point that the CFE proxy undercounts was right, and the
   professional shares together exceed 75 %, both are scaled down to 75 %, because
   the national scale can overshoot in business-heavy communes (Rungis 77 %,
   Marcy-l'Étoile 84 %, Vaujours 93 %).
-- **Fallback.** Missing or malformed REI data fall back to plain floor area,
-  with a note. All 188 modelled communes are calibrated.
+- **Fallback.** Missing or malformed REI data, or an impossible split, fall back
+  to plain floor area, with a note. As of 24 December 2026, 220 of the 221
+  published communes are calibrated. The exception is Englos (Lille's inner
+  ring): after the national factor of 2.5, our estimate for business premises
+  would reach 131 % of the base (about 52 % before it). A share above 100 % is
+  rejected, not capped.
 - **Published.** The method, the targets and the achieved shares are in each
   payload's provenance (`current_tax_baseline`). `run_commune.py --baseline
   floor` reproduces the old floor-area baseline as a sensitivity.
-- **Alternative computed alongside.** Every run also shares today's tax a
+- **Alternative computed alongside.** Every calibrated run also shares today's tax a
   second time with the professional target at the local share implied by the
   2017 taxe d'habitation, 1 − 0.5 × `J11`/`E11` (REI 2017) − 2 × the industrial
   share (`ingest.fetch_th2017_housing_share`; the raw proxy, × 1.0, where the
@@ -882,7 +886,9 @@ reform every unexempt parcel's bill scales by one factor, which any row of
 houses gave away, and with the published levy that factor yielded the euro
 tax on exempt social housing, one landlord's or one parcel's in some
 communes (security review, 2026-11-11). The steps are published only where the
-run kept the tax groups (the calibrated baseline, every published commune);
+run kept the tax groups (the calibrated baseline, every published commune except
+Englos: in the Lille ring, the property categories found in Englos therefore have
+no steps, which the site says);
 on the plain floor-area baseline it would re-weight shops and industry too.
 The exponent is in each payload's provenance (`rent_price_elasticity`).
 
@@ -927,8 +933,11 @@ frozen in `territories.py`) — are **not** a metropolitan tax. Each member is r
 its own REI produit and held revenue-neutral on its own (`run_territory.py`, one
 process per commune); `export_web.build_territory_payload` then pools the
 per-parcel results into aggregates. The sensitivity band is re-solved commune by
-commune, each on its own levy, before pooling; income quintiles
-are ranked across the whole ring. A member that fails is listed in the payload's
+commune, each on its own levy, before pooling. Income quintiles
+are published under two rankings: across the whole ring (`by_income_quintile`) and
+within each commune (`by_income_quintile_within`, communes too small left out). The
+results page names the ranking on each table and chart; the home page, the
+exemptions page and the table on today's tax use the second. A member that fails is listed in the payload's
 `coverage`, never imputed. Montreuil, Villeurbanne, Lille and Brest appear both alone and in
 their ring; the site's panel totals count them once.
 
