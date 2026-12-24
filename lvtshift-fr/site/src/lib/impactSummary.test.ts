@@ -26,8 +26,8 @@ describe("impactSummary on the published data", () => {
     expect(s.poorestPayLess).toBe(13);
     expect(s.poorestBelowRichest).toBe(15); // Villeurbanne & Bourg-en-Bresse
     expect(s.houseMedianMin).toBe(-35.8); // Gimont
-    expect(s.houseMedianMax).toBe(117); // Paris
-    expect(s.shiftMin).toBe(23.2); // Paris
+    expect(s.houseMedianMax).toBe(117.9); // Paris
+    expect(s.shiftMin).toBe(23.3); // Paris
     expect(s.shiftMax).toBe(53.7); // Gimont
   });
 
@@ -64,8 +64,8 @@ describe("the exceptions to the « sur 17 » headline", () => {
     expect(s.poorestExceptions).toEqual([
       {
         name: "Villeurbanne",
-        central: { poorest: 0.2, richest: -4.6 },
-        local: { poorest: 13, richest: 6.4 },
+        central: { poorest: 0.1, richest: -4.8 },
+        local: { poorest: 12.8, richest: 6.3 },
       },
       {
         name: "Bourg-en-Bresse",
@@ -112,8 +112,8 @@ describe("quintileGaps on the published data", () => {
   });
 
   it("orders the widest advantage for the poorest first", () => {
-    expect(gaps[0].commune_key).toBe("roubaix"); // −32,7 % vs +49,1 %
-    expect(gaps[0]).toMatchObject({ poorest: -32.7, richest: 49.1 });
+    expect(gaps[0].commune_key).toBe("roubaix"); // −33,3 % vs +48,5 %
+    expect(gaps[0]).toMatchObject({ poorest: -33.3, richest: 48.5 });
     expect(gaps.at(-1)!.commune_key).toBe("bourg-en-bresse"); // +14,1 % vs +2,3 %
     const diffs = gaps.map((g) => g.poorest - g.richest);
     expect(diffs).toEqual([...diffs].sort((a, b) => a - b));

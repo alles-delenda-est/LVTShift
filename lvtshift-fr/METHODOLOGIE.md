@@ -1111,8 +1111,8 @@ un immeuble de 200 logements compte 200 fois) et, pour mémoire, la simple
 **médiane par parcelle**. Le site trace le total en barre et le ménage type en
 losange. La médiane par parcelle trompe là où les quartiers modestes mêlent
 beaucoup de petites maisons et quelques grands immeubles : à Villeurbanne, la
-parcelle médiane du quintile le plus pauvre paie +17,9 % et le groupe +0,2 %,
-alors que son ménage type paie −24,0 % (base centrale), car les grands
+parcelle médiane du quintile le plus pauvre paie +17,7 % et le groupe +0,1 %,
+alors que son ménage type paie −23,9 % (base centrale), car les grands
 immeubles, où vivent la plupart de ses ménages, sont les plus gagnants. Les logements viennent de BD TOPO
 (`nombre_de_logements`, réparti entre parcelles au prorata de l'emprise) ; les
 parcelles résidentielles sans décompte sont imputées (maison = 1 ; appartements =
@@ -1422,22 +1422,26 @@ foncier d'activité (§3.4, *Foncier urbain non bâti*), avec le contrôle crois
 BD TOPO ; le terrain AU évalué sur le tissu de même vocation de son IRIS, net de
 voirie (PR #84) ; les parcelles pavillonnaires de plus de 5 000 m², bâties ou
 nues, évaluées comme terrains à diviser (PR #85, 25 novembre : tous les
-territoires recalculés).
+territoires recalculés). Les onze communes d'origine présentées individuellement
+(de Grenoble à Lyon dans le tableau) ont été recalculées le 23 décembre 2026 avec
+le même modèle, la copie des données sources utilisée en novembre n'ayant pas été
+conservée : écarts d'au plus 1,7 point pour un groupe de revenu (total et ménage type) et
+3,8 points pour une catégorie hors terrain nu, sans changement de signe.
 Mêmes colonnes que ci-dessus, données publiées depuis :
 
 | | Part déplacée, % du produit | Maisons | 2–4 | 5+ | Commerce | Totaux Q1 / Q5 |
 |---|---|---|---|---|---|---|
-| Grenoble | 40,2 | +71,4 | +25,7 | −29,9 | +24,5 | −49,2 / −0,4 |
-| Annemasse | 36,3 | +104,1 | +13,5 | −34,5 | +13,2 | −19,6 / −14,3 |
-| Villeurbanne | 32,6 | +62,1 | +27,6 | −26,3 | +58,9 | +0,2 / −4,6 |
-| Roubaix | 39,5 | −23,0 | −28,4 | −41,9 | −22,6 | −32,7 / +49,1 |
-| Cahors | 38,5 | +5,4 | −16,7 | −39,3 | −37,9 | — / — |
+| Grenoble | 40,2 | +71,4 | +25,7 | −29,9 | +24,8 | −49,1 / −0,4 |
+| Annemasse | 36,3 | +103,9 | +13,5 | −34,5 | +13,2 | −19,6 / −14,4 |
+| Villeurbanne | 32,6 | +61,7 | +27,5 | −26,4 | +57,9 | +0,1 / −4,8 |
+| Roubaix | 39,6 | −23,8 | −29,2 | −42,5 | −20,9 | −33,3 / +48,5 |
+| Cahors | 38,6 | +5,4 | −16,6 | −39,5 | −38,1 | — / — |
 | Montreuil | 33,6 | +49,9 | +22,5 | −31,3 | +33,1 | −10,5 / +11,4 |
-| Figeac | 38,2 | −5,6 | −28,7 | −54,6 | −31,2 | — / — |
-| Sète | 33,8 | +37,7 | +0,1 | −37,6 | +34,4 | −22,1 / +4,9 |
-| La Rochelle | 36,4 | −2,2 | −16,6 | −37,2 | −1,3 | −9,3 / −0,6 |
-| Paris | 23,2 | +117,0 | +35,7 | −14,7 | +67,3 | −25,3 / +6,3 |
-| Lyon | 28,3 | +74,3 | +22,7 | −16,0 | +11,8 | −17,1 / +9,1 |
+| Figeac | 38,2 | −5,4 | −28,4 | −54,3 | −31,1 | — / — |
+| Sète | 33,7 | +38,0 | +0,4 | −37,5 | +33,3 | −21,9 / +5,1 |
+| La Rochelle | 36,4 | −2,2 | −16,5 | −37,2 | −1,7 | −9,3 / −0,6 |
+| Paris | 23,3 | +117,9 | +35,8 | −14,8 | +67,1 | −25,3 / +6,3 |
+| Lyon | 28,3 | +74,2 | +22,7 | −16,2 | +11,6 | −17,1 / +9,1 |
 | Paris extra-muros (petite couronne) | 35,1 | +40,2 | +12,8 | −35,5 | +28,4 | −7,9 / +2,1 |
 | Lyon extra-muros (Métropole hors Lyon) | 38,3 | +39,9 | 0,0 | −39,8 | −27,8 | −5,5 / −1,1 |
 | Lille | 37,2 | −7,6 | −20,8 | −20,7 | −75,8 | −2,7 / +6,7 |
@@ -1462,7 +1466,7 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   16 territoires sur 23 en cas central (18 en variante locale) ; le cinquième
   le plus modeste s'en sort mieux que le plus aisé dans 15 des 17 territoires
   découpés par revenu (Brest compté une seule fois, le découpage de sa métropole
-  étant le sien ; exceptions : Villeurbanne +0,2 % contre −4,6 %, et
+  étant le sien ; exceptions : Villeurbanne +0,1 % contre −4,8 %, et
   Bourg-en-Bresse +14,1 % contre +2,3 %). Pour les communes de l'Ain sans
   exercice REI 2025 publié sur OFGL (Bourg-en-Bresse, Marboz), le modèle se
   replie automatiquement sur l'exercice 2024.
@@ -1661,7 +1665,7 @@ ces règles à l'export et sur chaque fichier publié (test CI).
 - **Part foncière descendante** — terrain total ÷ valeur immobilière bâtie totale
   doit avoisiner le patrimoine national de l'INSEE (44–51 % de terrain fin 2023). Cahors
   atteignait ~53 % après la correction d'année de construction par DPE (contre
-  85 % dégénéré auparavant — voir §6) et se situe à 38,0 % avec la valorisation
+  85 % dégénéré auparavant — voir §6) et se situe à 38,1 % avec la valorisation
   du non-résidentiel par type. La fourchette 40–65 % est un repère
   métropolitain, non un test par commune (§3.7).
 - **Cohérence de signe** — le foncier agricole/naturel, hors de la réforme, ne
