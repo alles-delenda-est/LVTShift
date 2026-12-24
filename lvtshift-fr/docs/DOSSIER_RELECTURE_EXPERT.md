@@ -42,6 +42,7 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 - **Ce que nous faisons.** La part des locaux professionnels est un indicateur tiré de la CFE, multiplié par un facteur national unique de 2,5. L'indicateur brut ne retrouve qu'environ 40 % de la base nationale (8,6 % contre 22 % selon la Cour des comptes).
 - **La variante.** Une part propre à chaque commune, déduite de la taxe d'habitation de 2017.
 - **L'enjeu.** Pour les quartiers les plus modestes, Paris passe de −25,3 % à −15,2 %, Lyon de −17,1 % à −6,5 % et Lille de −3,2 % à +12,5 %.
+- **Un cas où ce facteur échoue.** À Englos (couronne lilloise), il porterait la part des locaux professionnels à 131 % de la base. Le modèle rejette ce chiffre et y répartit la taxe à la seule surface. Les 220 autres communes sont calées.
 - **Le second point faible.** À surface égale, deux logements d'une même commune paient aujourd'hui le même impôt dans le modèle. En réalité, l'impôt suit une valeur locative de 1970 qui dépend du quartier, du confort et de la catégorie. Cela touche tous les résultats par revenu.
 - **Questions.** Laquelle des deux hypothèses devrait être le cas central ? La répartition à la surface fausse-t-elle les résultats par revenu, et dans quel sens ?
 
