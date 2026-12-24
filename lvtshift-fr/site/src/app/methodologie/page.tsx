@@ -955,7 +955,12 @@ export default function MethodologiePage() {
               déplace donc davantage la charge des entreprises vers les
               ménages. Dans le couloir chimique et industriel lyonnais, dans le
               cas central, elle fait baisser l&apos;impôt de l&apos;industrie
-              et monter celui des ménages.
+              et monter celui des ménages. Une seule commune fait exception à
+              ce calage : Englos, dans la couronne de Lille. Après la
+              multiplication par 2,5, les locaux professionnels y
+              représenteraient plus de 100&nbsp;% de la taxe ; elle y est donc
+              répartie selon la seule surface de plancher, sans distinguer les
+              groupes.
             </p>
             <p className="font-body text-sm text-encre leading-relaxed mb-3">
               <strong>
