@@ -295,6 +295,8 @@ DATA_SOURCES = {
 # Lyon 1 750-2 300, Lyon ring 1 600-2 100. Houses in those areas take their own
 # house_cost_eur_m2, on the EPTB new-house survey (docs/research/house-costs-2025.md):
 # Paris 2 300, inner ring 2 100, Lyon 2 400, Lyon ring 2 250 per true-gross m².
+# The ten territories added in December 2026 follow the same method for flats
+# and houses (docs/research/new-territory-costs-2026-12.md).
 # The other panel communes keep their
 # pilot values on the SDES house-cost survey (EPTB) gradient. A ±15 % move
 # flows linearly into improvement value: a first-order sensitivity, reported
@@ -342,21 +344,21 @@ LYON = CommuneConfig(
 
 # Additional communes & territories from the comparison video (2026-12-01)
 LILLE = CommuneConfig(
-    "59350", "Lille", "59", construction_cost_eur_m2=1850.0, key="lille")
+    "59350", "Lille", "59", construction_cost_eur_m2=1950.0, house_cost_eur_m2=2100.0, key="lille")
 BREST = CommuneConfig(
-    "29019", "Brest", "29", construction_cost_eur_m2=1800.0, key="brest")
+    "29019", "Brest", "29", construction_cost_eur_m2=2100.0, house_cost_eur_m2=2400.0, key="brest")
 BOURG_EN_BRESSE = CommuneConfig(
-    "01053", "Bourg-en-Bresse", "01", construction_cost_eur_m2=1750.0, key="bourg-en-bresse")
+    "01053", "Bourg-en-Bresse", "01", construction_cost_eur_m2=1650.0, house_cost_eur_m2=2050.0, key="bourg-en-bresse")
 ANGOULEME = CommuneConfig(
-    "16015", "Angoulême", "16", construction_cost_eur_m2=1700.0, key="angouleme")
+    "16015", "Angoulême", "16", construction_cost_eur_m2=1650.0, house_cost_eur_m2=1750.0, key="angouleme")
 EPERNAY = CommuneConfig(
-    "51230", "Épernay", "51", construction_cost_eur_m2=1750.0, key="epernay")
+    "51230", "Épernay", "51", construction_cost_eur_m2=1650.0, house_cost_eur_m2=1900.0, key="epernay")
 MARBOZ = CommuneConfig(
-    "01232", "Marboz", "01", construction_cost_eur_m2=1650.0, key="marboz")
+    "01232", "Marboz", "01", construction_cost_eur_m2=1650.0, house_cost_eur_m2=2050.0, key="marboz")
 GIMONT = CommuneConfig(
-    "32147", "Gimont", "32", construction_cost_eur_m2=1600.0, key="gimont")
+    "32147", "Gimont", "32", construction_cost_eur_m2=1600.0, house_cost_eur_m2=1850.0, key="gimont")
 EQUENNES_ERAMECOURT = CommuneConfig(
-    "80276", "Équennes-Éramecourt", "80", construction_cost_eur_m2=1600.0, key="equennes-eramecourt")
+    "80276", "Équennes-Éramecourt", "80", construction_cost_eur_m2=1750.0, house_cost_eur_m2=1800.0, key="equennes-eramecourt")
 
 # Registry for the CLI / run_commune driver (--commune <key>)
 COMMUNES = {
@@ -395,16 +397,16 @@ SITE_COMMUNES = tuple(COMMUNES)
 TERRITORY_COST_EUR_M2 = {
     "paris-extra-muros": 2400.0,
     "lyon-extra-muros": 1850.0,
-    "lille-premiere-couronne": 1750.0,
-    "brest-metropole": 1750.0,
+    "lille-premiere-couronne": 1850.0,
+    "brest-metropole": 2000.0,
 }
 # House cost by territory (docs/research/house-costs-2025.md): EPTB 2024 per m²
 # SDP, indexed, finishing/fees/plot uplifts, ÷ 0.90 habitable/SDP, × 0.82.
 TERRITORY_HOUSE_COST_EUR_M2 = {
     "paris-extra-muros": 2100.0,
     "lyon-extra-muros": 2250.0,
-    "lille-premiere-couronne": None,
-    "brest-metropole": None,
+    "lille-premiere-couronne": 1950.0,
+    "brest-metropole": 2250.0,
 }
 TERRITORY_ACTIVITY_LAND_RATIO = {
     "paris-extra-muros": ACTIVITY_LAND_RATIO_DEFAULT,

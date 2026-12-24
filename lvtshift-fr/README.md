@@ -66,7 +66,8 @@ test_synthetic.py  test bout-en-bout sur données synthétiques (passe ✅)
    logement social neuf (DHUP/SISAL, indice BT01) ; les maisons y ont leur
    propre coût, tiré de l'enquête EPTB du SDES sur les maisons neuves (Paris
    2 300, petite couronne 2 100, Lyon et Villeurbanne 2 400, couronne lyonnaise
-   2 250). Ces coûts sont divisés par 0,71 (appartements) ou 0,82 (maisons)
+   2 250). Les dix territoires ajoutés en décembre 2026 suivent la même méthode
+   (`docs/research/new-territory-costs-2026-12.md`). Ces coûts sont divisés par 0,71 (appartements) ou 0,82 (maisons)
    pour passer au m² habitable. Les bâtiments non résidentiels sont typés
    d'après l'usage et la nature BD TOPO (hangar, atelier, grande surface,
    bureaux, hangar agricole, serre, salle de sport, annexe, culte) ; chaque
@@ -252,9 +253,9 @@ export CSV seul : `run(..., make_report=False)`.
   associatifs et les autres exonérations temporaires (deux ans du neuf privé,
   délibérations locales) absorbent encore une part du produit actuel **et**
   paient la LVT simulée.
-- **Coûts de construction et ratio habitable ÷ brut.** Hors Paris, petite
-  couronne et territoires lyonnais, les coûts restent des valeurs pilotes non
-  calées. Le maillon le moins sourcé est le rapport surface habitable ÷ vraie
+- **Coûts de construction et ratio habitable ÷ brut.** Grenoble, Annemasse,
+  Roubaix, Cahors, Figeac, Sète et La Rochelle gardent des valeurs pilotes non
+  calées, et un seul coût pour les maisons et les appartements. Le maillon le moins sourcé est le rapport surface habitable ÷ vraie
   surface brute sous-jacent aux coûts (0,71 / 0,82) : ±0,05 déplace la valeur
   bâti d'environ ±7 %. Le coût des maisons est plus incertain autour de Lyon,
   où les maisons neuves de l'échantillon EPTB sont probablement plus sur

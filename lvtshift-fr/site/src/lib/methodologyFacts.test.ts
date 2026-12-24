@@ -17,7 +17,7 @@ const payloads = index.map((c) => loadCommune(c.commune_key));
 describe("methodology facts on the published data", () => {
   it("counts the communes outside the land-share band", () => {
     expect(outsideLandShareBand(panelLandShares(index, loadCommune).values())).toEqual({
-      above: 34, below: 3, of: 221,
+      above: 34, below: 8, of: 221,
     });
   });
 

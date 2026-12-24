@@ -19,16 +19,16 @@ describe("impactSummary on the published data", () => {
   it("matches the central-case figures in the published payloads", () => {
     expect(s.housesPayMore).toBe(16);
     expect(s.smallBuildingsAnalysable).toBe(22); // Équennes-Éramecourt has no 2–4 blocks
-    expect(s.smallBuildingsPayLess).toBe(11);
+    expect(s.smallBuildingsPayLess).toBe(12);
     expect(s.blocksAnalysable).toBe(22); // Équennes-Éramecourt has no 5+ blocks
     expect(s.blocksPayLess).toBe(22);
     expect(s.poorestAnalysable).toBe(17); // 5 small communes: no quintiles; Brest counted once
     expect(s.poorestPayLess).toBe(13);
     expect(s.poorestBelowRichest).toBe(15); // Villeurbanne & Bourg-en-Bresse
-    expect(s.houseMedianMin).toBe(-35.8); // Gimont
+    expect(s.houseMedianMin).toBe(-35.9); // Gimont
     expect(s.houseMedianMax).toBe(117.9); // Paris
     expect(s.shiftMin).toBe(23.3); // Paris
-    expect(s.shiftMax).toBe(53.7); // Gimont
+    expect(s.shiftMax).toBe(53.8); // Gimont
   });
 
   it("matches the local-variant figures in the published payloads", () => {
@@ -69,8 +69,8 @@ describe("the exceptions to the « sur 17 » headline", () => {
       },
       {
         name: "Bourg-en-Bresse",
-        central: { poorest: 14.1, richest: 2.3 },
-        local: { poorest: 19.8, richest: 7.5 },
+        central: { poorest: 14, richest: 0.7 },
+        local: { poorest: 19.8, richest: 5.8 },
       },
     ]);
     expect(s.poorestAnalysable - s.poorestExceptions.length).toBe(s.poorestBelowRichestBoth);
@@ -114,7 +114,7 @@ describe("quintileGaps on the published data", () => {
   it("orders the widest advantage for the poorest first", () => {
     expect(gaps[0].commune_key).toBe("roubaix"); // −33,3 % vs +48,5 %
     expect(gaps[0]).toMatchObject({ poorest: -33.3, richest: 48.5 });
-    expect(gaps.at(-1)!.commune_key).toBe("bourg-en-bresse"); // +14,1 % vs +2,3 %
+    expect(gaps.at(-1)!.commune_key).toBe("bourg-en-bresse"); // +14,0 % vs +0,7 %
     const diffs = gaps.map((g) => g.poorest - g.richest);
     expect(diffs).toEqual([...diffs].sort((a, b) => a - b));
   });

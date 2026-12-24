@@ -1426,7 +1426,9 @@ territoires recalculés). Les onze communes d'origine présentées individuellem
 (de Grenoble à Lyon dans le tableau) ont été recalculées le 23 décembre 2026 avec
 le même modèle, la copie des données sources utilisée en novembre n'ayant pas été
 conservée : écarts d'au plus 1,7 point pour un groupe de revenu (total et ménage type) et
-3,8 points pour une catégorie hors terrain nu, sans changement de signe.
+3,8 points pour une catégorie hors terrain nu, sans changement de signe. Les dix
+territoires ajoutés en décembre (de Lille à Équennes-Éramecourt) ont été recalculés
+le même jour avec des coûts de construction sourcés (§4).
 Mêmes colonnes que ci-dessus, données publiées depuis :
 
 | | Part déplacée, % du produit | Maisons | 2–4 | 5+ | Commerce | Totaux Q1 / Q5 |
@@ -1444,16 +1446,16 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
 | Lyon | 28,3 | +74,2 | +22,7 | −16,2 | +11,6 | −17,1 / +9,1 |
 | Paris extra-muros (petite couronne) | 35,1 | +40,2 | +12,8 | −35,5 | +28,4 | −7,9 / +2,1 |
 | Lyon extra-muros (Métropole hors Lyon) | 38,3 | +39,9 | 0,0 | −39,8 | −27,8 | −5,5 / −1,1 |
-| Lille | 37,2 | −7,6 | −20,8 | −20,7 | −75,8 | −2,7 / +6,7 |
-| Lille et première couronne (19 communes) | 38,0 | +11,7 | −12,9 | −27,5 | −63,0 | +2,6 / +8,9 |
-| Brest | 36,9 | +23,2 | −1,2 | −31,9 | −16,6 | −11,5 / +16,4 |
-| Brest et Brest métropole (8 communes) | 38,7 | −2,3 | −14,5 | −36,4 | −38,9 | −11,5 / +16,4 |
-| Bourg-en-Bresse *(REI 2024)* | 37,9 | +71,3 | +8,3 | −34,4 | +12,3 | +14,1 / +2,3 |
-| Angoulême | 38,9 | +7,2 | −21,2 | −53,2 | +2,9 | −12,1 / +11,6 |
-| Épernay | 39,2 | +43,4 | +0,5 | −44,2 | −20,7 | +12,1 / +25,9 |
-| Marboz *(REI 2024)* | 36,9 | +29,4 | −3,8 | −16,9 | −75,3 | — / — |
-| Gimont | 53,7 | −35,8 | −59,3 | −56,7 | −69,8 | — / — |
-| Équennes-Éramecourt *(8 ventes DVF)* | 38,0 | −17,0 | — | — | — | — / — |
+| Lille | 37,2 | −8,6 | −21,1 | −20,0 | −75,4 | −3,2 / +7,6 |
+| Lille et première couronne (19 communes) | 38,0 | +10,9 | −13,2 | −27,1 | −62,3 | +2,2 / +9,4 |
+| Brest | 37,2 | +21,6 | −1,4 | −28,7 | −14,3 | −15,8 / +21,4 |
+| Brest et Brest métropole (8 communes) | 39,1 | −4,9 | −15,6 | −35,4 | −33,8 | −15,8 / +21,4 |
+| Bourg-en-Bresse *(REI 2024)* | 37,4 | +62,7 | +9,5 | −33,2 | +12,5 | +14,0 / +0,7 |
+| Angoulême | 38,9 | +6,9 | −21,3 | −52,8 | +4,1 | −11,8 / +11,3 |
+| Épernay | 39,2 | +41,5 | −0,3 | −44,5 | −19,5 | +11,6 / +21,9 |
+| Marboz *(REI 2024)* | 36,8 | +29,7 | −3,5 | −16,7 | −75,2 | — / — |
+| Gimont | 53,8 | −35,9 | −59,3 | −54,8 | −69,9 | — / — |
+| Équennes-Éramecourt *(8 ventes DVF)* | 37,9 | −17,5 | — | — | — | — / — |
 
 - **La correction joue dans les deux sens.** La part du terrain nu dans le
   produit baisse là où les ventes de terrains à bâtir le plaçaient au-dessus du
@@ -1467,7 +1469,7 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   le plus modeste s'en sort mieux que le plus aisé dans 15 des 17 territoires
   découpés par revenu (Brest compté une seule fois, le découpage de sa métropole
   étant le sien ; exceptions : Villeurbanne +0,1 % contre −4,8 %, et
-  Bourg-en-Bresse +14,1 % contre +2,3 %). Pour les communes de l'Ain sans
+  Bourg-en-Bresse +14,0 % contre +0,7 %). Pour les communes de l'Ain sans
   exercice REI 2025 publié sur OFGL (Bourg-en-Bresse, Marboz), le modèle se
   replie automatiquement sur l'exercice 2024.
 - **Ce qui bouge le plus :** le cinquième le plus aisé de Grenoble (−9,0 →
@@ -1535,7 +1537,11 @@ ces règles à l'export et sur chaque fichier publié (test CI).
   l'INSEE (`docs/research/construction-costs-2025.md`) : **Paris 2650**
   (fourchette plausible 2350–3100), **petite couronne 2400** (Montreuil et tout le
   92/93/94 ; 2150–2700), **Lyon et Villeurbanne 2000** (1750–2300), **couronne
-  métropolitaine 1850** (1600–2100). Les autres communes du panel gardent leurs
+  métropolitaine 1850** (1600–2100). Les dix territoires ajoutés en décembre 2026
+  suivent la même méthode (`docs/research/new-territory-costs-2026-12.md`) :
+  **Lille 1950**, sa première couronne 1850, **Brest 2100**, le reste de sa
+  métropole 2000, Bourg-en-Bresse, Angoulême, Épernay et Marboz 1650, Gimont 1600,
+  Équennes-Éramecourt 1750. Les autres communes du panel gardent leurs
   valeurs pilotes sur le gradient de l'enquête EPTB du SDES : Grenoble/Annemasse
   1900, Sète/La Rochelle 1850, Roubaix 1750, Cahors 1650, Figeac 1600. (Anciennes
   valeurs pilotes : Paris 2300, petite couronne 2150, Lyon et les deux
@@ -1560,7 +1566,10 @@ ces règles à l'export et sur chaque fichier publié (test CI).
   de grande couronne, alors que les maisons neuves du Rhône sont probablement plus
   sur mesure (non vérifié). Les chiffres lyonnais appellent donc plus de
   prudence ; une variante prudente pour la couronne lyonnaise serait d'environ
-  2080. Les autres communes du panel gardent un coût unique (`house_cost_eur_m2`
+  2080. Pour les dix territoires de décembre, les mêmes étapes partent du chiffre
+  EPTB de leur département : Lille 2100, sa couronne 1950, Brest 2400, sa couronne
+  2250, Bourg-en-Bresse et Marboz 2050, Angoulême 1750, Épernay 1900, Gimont 1850,
+  Équennes-Éramecourt 1800. Les autres communes du panel gardent un coût unique (`house_cost_eur_m2`
   = None), leurs valeurs pilotes reposant déjà sur le gradient EPTB. Le
   déclencheur q du bâti entretenu garde le coût communal (§3.1).
 - **Ratios de surface** (par `type_local` ; les autres types prennent le ratio
@@ -1776,7 +1785,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    dépréciation). Nette amélioration sur la base dégénérée antérieure, mais
    généralisation à documenter.
 4. **Coûts de construction et base de surface.** Les coûts de Paris, de la petite
-   couronne et des territoires lyonnais sont calés, avec des fourchettes
+   couronne, des territoires lyonnais et des dix territoires ajoutés en décembre
+   2026 sont calés, avec des fourchettes
    plausibles publiées (§4) ; le logement social est un indicateur du parc privé
    et sous-estimera le bâti de prestige ou protégé. Les maisons y ont leur propre
    coût fondé sur l'EPTB, dont l'étape la moins sourcée est la majoration de
@@ -1785,7 +1795,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    restante est `cost_net_to_gross` (habitable ÷ vraie surface brute), le maillon
    le moins sourcé : ±0,05 déplace la valeur bâti d'environ ±7 %, qui se reporte
    sur le résiduel foncier. Le `net_to_gross` mesuré ne fixe que les niveaux en
-   euros. Les autres communes du panel gardent des coûts pilotes non calés. Les
+   euros. Grenoble, Annemasse, Roubaix, Cahors, Figeac, Sète et La Rochelle gardent
+   des coûts pilotes non calés. Les
    coûts du non-résidentiel sont des ratios au coût du logement tirés d'un seul
    guide commercial (point 7). Les
    erreurs de nombre de niveaux BD TOPO sont la principale source de dispersion de

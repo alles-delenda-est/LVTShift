@@ -1144,7 +1144,11 @@ export default function MethodologiePage() {
               moins cher à reconstruire qu&apos;un appartement autour de
               Paris, mais plus cher autour de Lyon, où les maisons neuves de
               l&apos;enquête sont probablement plus souvent construites sur
-              mesure : les chiffres lyonnais sont les plus fragiles. Les
+              mesure : les chiffres lyonnais sont les plus fragiles. Les dix
+              territoires ajoutés en décembre 2026 (de Lille à
+              Équennes-Éramecourt) suivent la même méthode : par exemple
+              1&thinsp;950&thinsp;€/m² pour un appartement et 2&thinsp;100
+              pour une maison à Lille, 2&thinsp;100 et 2&thinsp;400 à Brest. Les
               autres communes du panel gardent un coût unique, aux valeurs
               pilotes (de 1&thinsp;600&thinsp;€/m² à Figeac à
               1&thinsp;900&thinsp;€/m² à Grenoble et Annemasse). Les prix

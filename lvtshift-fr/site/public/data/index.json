@@ -141,7 +141,7 @@
       "insee": "59350",
       "departement": "59",
       "parcels_modeled": 56568,
-      "land_share_pct": 63.5,
+      "land_share_pct": 62.4,
       "gross_pct_of_levy": 74.5
     },
     {
@@ -153,8 +153,8 @@
       "insee": "29019",
       "departement": "29",
       "parcels_modeled": 37600,
-      "land_share_pct": 52.1,
-      "gross_pct_of_levy": 73.9
+      "land_share_pct": 44.9,
+      "gross_pct_of_levy": 74.5
     },
     {
       "n_communes_unique": 1,
@@ -165,8 +165,8 @@
       "insee": "01053",
       "departement": "01",
       "parcels_modeled": 9226,
-      "land_share_pct": 46.4,
-      "gross_pct_of_levy": 75.9
+      "land_share_pct": 47.0,
+      "gross_pct_of_levy": 74.8
     },
     {
       "n_communes_unique": 1,
@@ -177,8 +177,8 @@
       "insee": "16015",
       "departement": "16",
       "parcels_modeled": 22671,
-      "land_share_pct": 44.9,
-      "gross_pct_of_levy": 77.9
+      "land_share_pct": 45.5,
+      "gross_pct_of_levy": 77.8
     },
     {
       "n_communes_unique": 1,
@@ -189,7 +189,7 @@
       "insee": "51230",
       "departement": "51",
       "parcels_modeled": 9180,
-      "land_share_pct": 48.2,
+      "land_share_pct": 49.6,
       "gross_pct_of_levy": 78.5
     },
     {
@@ -201,7 +201,7 @@
       "insee": "01232",
       "departement": "01",
       "parcels_modeled": 1752,
-      "land_share_pct": 51.9,
+      "land_share_pct": 46.7,
       "gross_pct_of_levy": 73.7
     },
     {
@@ -213,8 +213,8 @@
       "insee": "32147",
       "departement": "32",
       "parcels_modeled": 2757,
-      "land_share_pct": 62.7,
-      "gross_pct_of_levy": 107.5
+      "land_share_pct": 60.5,
+      "gross_pct_of_levy": 107.6
     },
     {
       "n_communes_unique": 1,
@@ -225,8 +225,8 @@
       "insee": "80276",
       "departement": "80",
       "parcels_modeled": 292,
-      "land_share_pct": 63.6,
-      "gross_pct_of_levy": 76.0
+      "land_share_pct": 59.7,
+      "gross_pct_of_levy": 75.9
     },
     {
       "n_communes_unique": 121,
@@ -261,8 +261,8 @@
       "insee": null,
       "departement": "59",
       "parcels_modeled": 163159,
-      "land_share_pct": 61.7,
-      "gross_pct_of_levy": 76.0
+      "land_share_pct": 60.1,
+      "gross_pct_of_levy": 75.9
     },
     {
       "n_communes_unique": 7,
@@ -273,8 +273,8 @@
       "insee": null,
       "departement": "29",
       "parcels_modeled": 80983,
-      "land_share_pct": 54.8,
-      "gross_pct_of_levy": 77.4
+      "land_share_pct": 45.8,
+      "gross_pct_of_levy": 78.2
     }
   ],
   "currency": "EUR"
