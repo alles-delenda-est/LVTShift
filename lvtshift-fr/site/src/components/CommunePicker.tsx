@@ -26,6 +26,7 @@ import StepsTable from "@/components/charts/StepsTable";
 import TerritoryMembers from "@/components/TerritoryMembers";
 import SocialHousingNote from "@/components/SocialHousingNote";
 import PoorestNote from "@/components/PoorestNote";
+import FewSalesNote from "@/components/FewSalesNote";
 import { publishedCategories, withheldCategories } from "@/lib/disclosure";
 import {
   computePrivateHouseholdWinners,
@@ -203,6 +204,11 @@ export default function CommunePicker({ communes }: CommunePickerProps) {
             {commune.departement ? ` · Département : ${commune.departement}` : ""}
           </p>
         </div>
+
+        <FewSalesNote
+          communeKey={commune.commune_key}
+          parcels={commune.headline.parcels_modeled}
+        />
 
         {/* Charts in logical order */}
         <div className="space-y-10">
