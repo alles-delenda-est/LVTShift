@@ -29,9 +29,9 @@ Chaque résultat est calculé sous deux hypothèses sur la taxe actuelle (choix 
 | Résultat | Cas central | Variante locale | Solidité |
 |---|---|---|---|
 | Le grand immeuble type (5 logements ou plus) paie moins | 22 territoires sur 22 | 22 sur 22 | Forte |
-| Le cinquième le plus modeste s'en sort mieux que le plus aisé | 15 sur 17 | 15 sur 17 | Bonne pour le classement ; voir le choix 4 pour la définition |
+| Les logements des quartiers les plus modestes s'en sortent mieux que ceux des plus aisés | 15 sur 17 | 15 sur 17 | Bonne pour le classement ; voir le choix 4 pour la définition |
 | La maison type paie plus | 16 sur 23 | 18 sur 23 | Moyenne : dépend du choix 3 |
-| L'impôt total du cinquième le plus modeste baisse | 13 sur 17 | 10 sur 17 | Fragile : dépend du choix 1 |
+| L'impôt total des logements des quartiers les plus modestes baisse | 13 sur 17 | 10 sur 17 | Fragile : dépend du choix 1 |
 
 Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'est compté qu'une fois. Lille, Montreuil et Villeurbanne figurent aussi dans leur couronne : les 17 territoires ne sont donc pas indépendants.
 
@@ -41,16 +41,16 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 
 - **Ce que nous faisons.** La part des locaux professionnels est un indicateur tiré de la CFE, multiplié par un facteur national unique de 2,5. L'indicateur brut ne retrouve qu'environ 40 % de la base nationale (8,6 % contre 22 % selon la Cour des comptes).
 - **La variante.** Une part propre à chaque commune, déduite de la taxe d'habitation de 2017.
-- **L'enjeu.** Pour le cinquième le plus modeste, Paris passe de −25,3 % à −15,2 %, Lyon de −17,1 % à −6,5 % et Lille de −3,2 % à +12,5 %.
+- **L'enjeu.** Pour les quartiers les plus modestes, Paris passe de −25,3 % à −15,2 %, Lyon de −17,1 % à −6,5 % et Lille de −3,2 % à +12,5 %.
 - **Le second point faible.** À surface égale, deux logements d'une même commune paient aujourd'hui le même impôt dans le modèle. En réalité, l'impôt suit une valeur locative de 1970 qui dépend du quartier, du confort et de la catégorie. Cela touche tous les résultats par revenu.
 - **Questions.** Laquelle des deux hypothèses devrait être le cas central ? La répartition à la surface fausse-t-elle les résultats par revenu, et dans quel sens ?
 
 ### Choix 2. Le coût du bâti, donc la valeur du sol
 
 - **Ce que nous faisons.** Le sol est un reste : toute erreur sur le bâti s'y reporte.
-- **L'enjeu.** Un coût du bâti de ±20 % déplace la part du sol à Lyon de 52 à 68 %, et à Paris de 71 à 80 %. Quand les revenus sont classés commune par commune, le signe du cinquième le plus modeste en dépend à Villeurbanne (−1,1 à +0,9 %) et dans la couronne lilloise (−0,8 à +4,3 %). Classés à l'échelle d'une couronne, il en dépend dans la couronne lyonnaise (−8,1 à +1,0 %).
+- **L'enjeu.** Un coût du bâti de ±20 % déplace la part du sol à Lyon de 52 à 68 %, et à Paris de 71 à 80 %. Quand les revenus sont classés commune par commune, le signe des quartiers les plus modestes en dépend à Villeurbanne (−1,1 à +0,9 %) et dans la couronne lilloise (−0,8 à +4,3 %). Classés à l'échelle d'une couronne, il en dépend dans la couronne lyonnaise (−8,1 à +1,0 %).
 - **Points faibles.** Le passage de la surface habitable à la surface brute (±0,05 déplace la valeur du bâti d'environ 7 %) est le maillon le moins sourcé. Les coûts viennent de sources publiques pour Paris, Lyon, leurs couronnes et les dix territoires ajoutés en décembre. Grenoble, Annemasse, Roubaix, Cahors, Figeac, Sète et La Rochelle gardent des valeurs pilotes.
-- **À Brest, le coût du bâti est peut-être trop élevé.** Dans cinq communes de la métropole, le sol ne vaut plus que 25 à 35 % du total. À Guilers et à Bohars, 20 et 25 % des parcelles bâties atteignent la limite basse que le modèle fixe au sol (15 %). Avec le bas de la fourchette de coûts, le cinquième le plus modeste de Brest paie 12,7 % de moins au lieu de 15,8 %, et le plus aisé 17,3 % de plus au lieu de 21,4 % : aucun signe ne change.
+- **À Brest, le coût du bâti est peut-être trop élevé.** Dans cinq communes de la métropole, le sol ne vaut plus que 25 à 35 % du total. À Guilers et à Bohars, 20 et 25 % des parcelles bâties atteignent la limite basse que le modèle fixe au sol (15 %). Avec le bas de la fourchette de coûts, les quartiers les plus modestes de Brest paient 12,7 % de moins au lieu de 15,8 %, et les plus aisés 17,3 % de plus au lieu de 21,4 % : aucun signe ne change.
 - **La dépréciation est un jugement.** Un logement perd sa valeur sur 80 ans, jusqu'à un plancher de 25 %. Là où les prix dépassent nettement le coût de reconstruction, son âge est plafonné à 30 ans. Sans ce plafond, 95,5 % des parcelles bâties de Paris atteignaient la limite haute du sol (85 %). La sensibilité à ce choix n'est pas encore publiée.
 - **Questions.** Le coût du logement social neuf est-il un bon indicateur du parc privé ancien ? Le plafond de 30 ans est-il défendable ?
 
@@ -61,11 +61,11 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 - **L'enjeu.** Ce choix pèse surtout sur les maisons et les petits immeubles, peu sur les groupes de revenu. Avec un exposant de 0,3 ou 0,7 au lieu de 0,5, l'impôt de la maison type bougeait d'environ 15 points à Lyon et Villeurbanne (essais faits sur une version antérieure du modèle).
 - **Question.** Connaissez-vous des ventes de terrains, ou des bilans d'aménageurs, qui permettraient d'estimer ces paramètres ?
 
-### Choix 4. Ce que veut dire « le cinquième le plus modeste »
+### Choix 4. Ce que veut dire « les quartiers les plus modestes »
 
-- **Ce que nous faisons.** Les parcelles d'une commune sont classées selon le revenu médian de leur quartier (Filosofi 2021), puis coupées en cinq groupes. Les logements sociaux n'en font pas partie.
+- **Ce que nous faisons.** Les parcelles d'une commune sont classées selon le revenu médian de leur quartier (Filosofi 2021), puis coupées en cinq groupes. Les logements sociaux n'en font pas partie. Le site parle désormais des « logements des quartiers les plus modestes » (plutôt que des « 20 % de ménages les plus modestes »).
 - **Points faibles.** Ce ne sont donc ni des ménages classés selon leur propre revenu, ni les deux premiers déciles nationaux. Le groupe rassemble de 12 % (Villeurbanne) à 33 % (Sète) des logements. Il peut contenir des ménages aisés, et des ménages modestes se trouvent dans les autres groupes.
-- **Question.** Faut-il classer les logements plutôt que les parcelles ? Et quelle formulation est honnête pour le grand public ?
+- **Question.** Faut-il classer les logements plutôt que les parcelles ? Et la formulation retenue (« logements des quartiers les plus modestes ») est-elle assez honnête pour le grand public ?
 
 ### Choix 5. Qui supporte la taxe
 
@@ -75,7 +75,7 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 
 ## 4. Les limites que nous connaissons déjà
 
-- **Petites communes.** Équennes-Éramecourt repose sur 8 ventes, Marboz sur 141, Gimont sur 259. Aucune décomposition par revenu n'y est publiée.
+- **Petites communes.** Le site avertit le lecteur en dessous de 50 ventes utilisables en cinq ans : Équennes-Éramecourt repose sur 8 ventes (note au-dessus de ses résultats) et Englos sur 40 (dans la couronne lilloise, signalée dans le tableau de la couronne). Marboz repose sur 141 ventes, Gimont sur 259. Aucune décomposition par revenu n'est publiée pour les trois communes rurales autonomes (Équennes-Éramecourt, Marboz, Gimont).
 - **Décomposition en deux étapes.** Le site sépare l'effet du passage aux valeurs de marché et celui du passage au sol. Ce partage suppose que les loyers montent moins vite que les prix (élasticité de 0,8), d'après une seule étude française qui compare des communes entre elles (Chapelle et Eyméoud, 2022). Il ne change aucun résultat total.
 - **Année fiscale.** Bourg-en-Bresse et Marboz utilisent les recettes de 2024, celles de 2025 n'étant pas publiées.
 - **Bâtiments non résidentiels.** Leurs coûts viennent d'un seul guide commercial, à ±25 %.
