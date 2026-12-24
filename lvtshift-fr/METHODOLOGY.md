@@ -1493,7 +1493,8 @@ published file (CI test).
   preflight `rei_layers` check reports, per commune, which FB layers exist and the
   share left out: in 92/93/94 there is no GFP layer (EPTs and the MGP levy no
   FB); in the Métropole de Lyon a *Syndicat* layer is material in 44 communes
-  (5–23 % of the FB bill). Syndicat rates sit on the same VLC base, so leaving
+  (5–23 % of the FB bill), and in Roubaix, Loos, Pérenchies and Mandres-les-Roses
+  (5–9 %). Syndicat rates sit on the same VLC base, so leaving
   them out scales the euro amounts but not the % changes.
 
 ## 5. Validation

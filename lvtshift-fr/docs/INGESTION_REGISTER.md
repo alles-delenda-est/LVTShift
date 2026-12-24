@@ -805,7 +805,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune ; modélisé Commune+GFP = 17 922 619 € ; hors périmètre 0,0 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 3 023 parcelles traitées, dont 2 832 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (10 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 65,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
@@ -1082,7 +1082,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune ; modélisé Commune+GFP = 19 353 471 € ; hors périmètre 0,0 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 1 930 parcelles traitées, dont 1 789 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (10 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[WARN] land_share_band** (validation) — Part foncière 66,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
@@ -1133,7 +1133,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune ; modélisé Commune+GFP = 20 736 523 € ; hors périmètre 0,0 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 4 175 parcelles traitées, dont 3 522 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (12 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 51,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -1907,7 +1907,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune ; modélisé Commune+GFP = 13 103 080 € ; hors périmètre 0,0 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 5 730 parcelles traitées, dont 5 320 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (13 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (13 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 52,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -2068,7 +2068,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune, GFP, Syndicat ; modélisé Commune+GFP = 29 258 456 € ; hors périmètre 1,6 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 6 583 parcelles traitées, dont 5 864 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (18 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (18 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 57,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -2567,7 +2567,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune, GFP, Syndicat ; modélisé Commune+GFP = 26 780 695 € ; hors périmètre 3,3 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 7 974 parcelles traitées, dont 6 269 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (14 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (14 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -2729,7 +2729,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune, GFP, Syndicat ; modélisé Commune+GFP = 14 331 611 € ; hors périmètre 2,6 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 8 647 parcelles traitées, dont 6 140 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (12 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 51,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -2742,7 +2742,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune, GFP, Syndicat ; modélisé Commune+GFP = 45 145 981 € ; hors périmètre 1,1 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 11 969 parcelles traitées, dont 9 525 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (19 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (19 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 50,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
@@ -2971,7 +2971,7 @@
 - **[OK] rei_layers** (source) — REI FB 2025 : couches Commune ; modélisé Commune+GFP = 7 184 639 € ; hors périmètre 0,0 % du produit FB total.
 - **[OK] model_ran** (run) — Exécuté : 5 611 parcelles traitées, dont 5 330 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
-- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (10 valeurs distinctes, minimum 10).  
+- **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
   *Adaptation :* Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.
 - **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).

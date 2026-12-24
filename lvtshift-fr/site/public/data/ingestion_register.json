@@ -5419,7 +5419,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (10 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -7776,7 +7776,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (10 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -8204,7 +8204,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (12 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -14809,7 +14809,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (13 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (13 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -15579,7 +15579,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (18 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (18 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -19572,7 +19572,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (14 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (14 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -20904,7 +20904,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (12 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -21015,7 +21015,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (19 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (19 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,
@@ -22646,7 +22646,7 @@
             "check": "income_quintiles",
             "category": "validation",
             "severity": "WARN",
-            "message": "Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (10 valeurs distinctes, minimum 10).",
+            "message": "Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).",
             "adaptation": "Structurel (petite commune / peu d'IRIS) : agrégat quintile mis à null, aucun graphique publié.",
             "detail": {
               "quintile_bins": 0,

@@ -1663,7 +1663,8 @@ ces règles à l'export et sur chaque fichier publié (test CI).
   contrôle `rei_layers` du preflight indique, par commune, les strates FB
   existantes et la part laissée de côté : dans le 92/93/94 il n'y a pas de strate
   GFP (ni les EPT ni la MGP ne lèvent de FB) ; dans la Métropole de Lyon une
-  strate *Syndicat* est significative dans 44 communes (5 à 23 % du produit FB).
+  strate *Syndicat* est significative dans 44 communes (5 à 23 % du produit FB), ainsi qu'à
+  Roubaix, Loos, Pérenchies et Mandres-les-Roses (5 à 9 %).
   Les taux syndicaux portent sur la même base VLC : les exclure réduit les montants
   en euros mais pas les variations en %.
 

@@ -277,8 +277,8 @@ def analyze_run(cfg, out_dir: str = "output") -> list:
         detail={"deviation_pct": round(dev * 100, 3) if dev is not None else None}))
 
     # Authoritative: ask the real exporter whether 5 quintile bins actually form
-    # (≥5 distinct incomes is necessary but not sufficient — quantile boundaries
-    # can collapse on tied IRIS values, as for Cahors).
+    # (enough distinct incomes is necessary but not sufficient — quantile boundaries
+    # collapse when many parcels share one IRIS income, as for Saint-Priest).
     ninc = int(kept["median_income"].nunique()) if "median_income" in kept.columns else 0
     try:
         q = ew.build_by_income_quintile(kept)
@@ -292,6 +292,9 @@ def analyze_run(cfg, out_dir: str = "output") -> list:
          if nq == 5 else
          "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune."
          if ninc == 0 else
+         f"Quintiles de revenu : {nq}/5 groupes — trop de parcelles partagent le même "
+         f"revenu IRIS pour former cinq groupes ({ninc} valeurs distinctes)."
+         if ninc >= ew.MIN_IRIS_INCOMES else
          f"Quintiles de revenu : {nq}/5 groupes — revenu IRIS trop peu varié "
          f"({ninc} valeurs distinctes, minimum {ew.MIN_IRIS_INCOMES})."),
         adaptation=(None if nq == 5 else

@@ -781,7 +781,7 @@ export default function MethodologiePage() {
                 Mulhouse. Les {registerMembers.length} autres communes des territoires
                 sont contrôlées de la même façon&nbsp;: {membersWithAlert} ont au moins
                 une alerte, dont {membersWithoutIncomeChart} parce que les revenus par
-                quartier y sont trop peu détaillés pour un graphique. Leur détail est dans le{" "}
+                quartier y sont absents ou trop peu détaillés pour un graphique. Leur détail est dans le{" "}
                 <a
                   href="https://github.com/alles-delenda-est/LVTShift/blob/main/lvtshift-fr/docs/INGESTION_REGISTER.md"
                   className="underline underline-offset-2"
