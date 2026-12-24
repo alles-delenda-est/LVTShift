@@ -545,6 +545,9 @@ def land_value_residual(p: pd.DataFrame, cfg,
 # retail boxes) and those floored at the farmland value are already priced off
 # their plot.
 SITE_POOLED_FLAGS = frozenset({"built_residual", "built_clipped_high", "built_clipped_low"})
+# After site_value_land: re-shared within the IRIS, or a large non-residential
+# site valued at the IRIS's rate (_large_sites)
+SITE_VALUED_FLAGS = frozenset({"built_site_value", "built_large_site"})
 
 
 def _zone_quantile(values: pd.Series, zones: list, q: float, min_n: int) -> pd.Series:
@@ -579,7 +582,12 @@ def site_value_land(p: pd.DataFrame, params: dict | None = None) -> pd.DataFrame
     the label has fewer than min_zone_parcels): the stand-in for the density
     the zone permits, which open data do not give in structured form. What
     stands on the plot does not enter: a block and a house on identical plots
-    of one zone get the same land. (density_rule "max_own", the rule until
+    of one zone get the same land. Non-residential plots above the plot-area
+    cap stay out of the sharing (_large_sites): each takes the resulting land
+    per unit of weight (the commune's where its IRIS shares none) × its whole
+    effective area, uncapped, × site_use_factor (business land), as
+    vacant_site_value values building-less land. Their own residual is not
+    kept, so the commune's built land total is not either. (density_rule "max_own", the rule until
     2026-11-11, used max(own floor-area ratio, reference FAR), lending a plot
     built above its zone's density its own.) In a house-scale zone (reference
     FAR below surplus_max_ref_far), plot area beyond surplus_plot_multiple ×
@@ -604,7 +612,8 @@ def site_value_land(p: pd.DataFrame, params: dict | None = None) -> pd.DataFrame
     Adds land_value_current, market_value_current and lv_flag_current
     (before re-sharing) and
     site_density (the density used); updates land_value, improvement_value,
-    market_value, land_share, land_share_raw and lv_flag ('built_site_value').
+    market_value, land_share, land_share_raw and lv_flag ('built_site_value',
+    or 'built_large_site' for a large non-residential site).
     """
     from config import SITE_VALUE
     prm = {**SITE_VALUE, **(params or {})}
@@ -640,16 +649,24 @@ def site_value_land(p: pd.DataFrame, params: dict | None = None) -> pd.DataFrame
 
     sp = _site_pool(out, pool, prm)
     density, weight, group = sp["density"], sp["weight"], sp["group"]
-    total = out.loc[pool, "land_value"].groupby(group).transform("sum")
-    land = total * weight / weight.groupby(group).transform("sum")
-
+    large = _large_sites(out, pool, sp, prm)
+    residual, w = out.loc[pool, "land_value"], weight.where(~large, 0.0)
+    shared = residual.where(~large, 0.0)
+    w_sum = w.groupby(group).transform("sum")
+    rate = (shared.groupby(group).transform("sum") / w_sum.where(w_sum > 0)
+            ).fillna(float(shared.sum() / w.sum()))
+    land = rate * weight
+    if large.any():
+        factor = (pd.to_numeric(out.loc[pool, "site_use_factor"], errors="coerce").fillna(1.0)
+                  if "site_use_factor" in out.columns else 1.0)
+        land = land.where(~large, rate * sp["weight_full"] * factor)
     out.loc[pool, "land_value"] = land
     out.loc[pool, "improvement_value"] = cost[pool]
     out.loc[pool, "market_value"] = land + cost[pool]
     share = land / (land + cost[pool]).replace(0, np.nan)
     out.loc[pool, "land_share"] = share
     out.loc[pool, "land_share_raw"] = share
-    out.loc[pool, "lv_flag"] = "built_site_value"
+    out.loc[pool, "lv_flag"] = np.where(large, "built_large_site", "built_site_value")
     out.loc[pool, "site_density"] = density
     return out
 
@@ -721,11 +738,13 @@ def _site_pool(out: pd.DataFrame, pool: pd.Series, prm: dict) -> dict:
 
     far = floor[pool] / area[pool]
     cap = float(area[pool].quantile(float(prm["plot_cap_quantile"])))
-    plot = area[pool].clip(upper=cap)
+    whole = area[pool]
+    plot = whole.clip(upper=cap)
     if "zone_typ" in out.columns:            # A/N: only the house's yard is building land
         from config import DRC_CURTILAGE_FACTOR
         rural = out.loc[pool, "zone_typ"].isin(["A", "N"])
         plot = plot.where(~rural, np.minimum(plot, DRC_CURTILAGE_FACTOR * floor[pool]))
+        whole = whole.where(~rural, np.minimum(whole, DRC_CURTILAGE_FACTOR * floor[pool]))
         # ...so its density is measured on that yard, not on the fields around it
         far = far.where(~rural, floor[pool] / plot)
     zone_cols = [c for c in ("zone_typ", "zone_libelle") if c in out.columns]
@@ -741,10 +760,33 @@ def _site_pool(out: pd.DataFrame, pool: pd.Series, prm: dict) -> dict:
     net, threshold = _large_plot_params(prm)
     eff = _house_scale_area(plot, typical_plot, k_sur, w_sur, net, threshold)
     weight = plot.where(~house_scale, eff) * density ** theta
+    # the same without the plot-area cap, for large sites (_large_sites)
+    eff_full = _house_scale_area(whole, typical_plot, k_sur, w_sur, net, threshold)
+    weight_full = whole.where(~house_scale, eff_full) * density ** theta
     group = (out.loc[pool, "iris"].astype("object").fillna("_commune")
              if "iris" in out.columns else pd.Series("_commune", index=far.index))
-    return {"density": density, "weight": weight, "group": group, "far": far,
+    return {"density": density, "weight": weight, "weight_full": weight_full,
+            "group": group, "far": far,
             "ref": ref, "plot": plot, "cap": cap, "zone_cols": zone_cols}
+
+
+def _large_sites(out: pd.DataFrame, pool: pd.Series, sp: dict, prm: dict) -> pd.Series:
+    """Built plots kept out of their IRIS's sharing (config.SITE_VALUE
+    ["large_sites"]): non-residential and larger than the plot-area cap.
+
+    Shared by weight, one of these would count as a plot at the cap and hand
+    the rest of its land value to its neighbours. Its own residual is no better
+    guide: a housing price per m² applied to a terminal or a hospital (0.1 to
+    2.3 times the IRIS's rate, p10-p90 of 251 sites, 14 communes). Frames
+    without a building_type have none."""
+    rule = prm.get("large_sites", "rate")
+    if rule not in ("rate", "pooled"):
+        raise ValueError(f"unknown large_sites rule {rule!r}")
+    if rule == "pooled" or "building_type" not in out.columns:
+        return pd.Series(False, index=sp["weight"].index)
+    kind = out.loc[pool, "building_type"]
+    area = pd.to_numeric(out.loc[pool, "parcel_area_m2"], errors="coerce")
+    return kind.notna() & kind.ne("residential") & (area > sp["cap"])
 
 
 def _zone_lookup(values: pd.Series, zones: list, targets: list, q: float,
@@ -899,17 +941,19 @@ def vacant_site_value(p: pd.DataFrame, params: dict | None = None) -> pd.DataFra
     exempt = (out["is_exempt_public"].fillna(False).astype(bool)
               if "is_exempt_public" in out.columns
               else pd.Series(False, index=out.index))
-    pooled = out["lv_flag"].eq("built_site_value")
+    valued = out["lv_flag"].isin(SITE_VALUED_FLAGS)     # sets densities and typical plots
     vacant = (out["lv_flag"].isin(VACANT_PRICED_FLAGS) & (floor <= 0)
               & ~exempt & (area > 0))
-    if not pooled.any() or not vacant.any():
+    # the rate comes from the shared land alone, not from large sites
+    shared = out.index[out["lv_flag"].eq("built_site_value")]
+    if not len(shared) or not vacant.any():
         return out
-    sp = _site_pool(out, pooled, prm)
-    lam_g = (out.loc[pooled, "land_value"].groupby(sp["group"]).sum()
-             / sp["weight"].groupby(sp["group"]).sum())
-    lam_commune = float(out.loc[pooled, "land_value"].sum() / sp["weight"].sum())
+    sp = _site_pool(out, valued, prm)
+    land_s, weight_s, group_s = out.loc[shared, "land_value"], sp["weight"][shared], sp["group"][shared]
+    lam_g = land_s.groupby(group_s).sum() / weight_s.groupby(group_s).sum()
+    lam_commune = float(land_s.sum() / weight_s.sum())
 
-    pooled_zones = [out.loc[pooled, c].astype("object") for c in sp["zone_cols"]]
+    pooled_zones = [out.loc[valued, c].astype("object") for c in sp["zone_cols"]]
     target_zones = [out.loc[vacant, c].astype("object") for c in sp["zone_cols"]]
     if target_zones:
         density = _zone_lookup(sp["far"], pooled_zones, target_zones, q_ref, min_n)
@@ -932,7 +976,7 @@ def vacant_site_value(p: pd.DataFrame, params: dict | None = None) -> pd.DataFra
           if "zone_typ" in out.columns else pd.Series("", index=a.index))
     au = zt.astype(str).str.upper().str.startswith("AU")
     if au.any():
-        density.loc[au] = _au_density(out, pooled, au, sp, q_ref, min_n)
+        density.loc[au] = _au_density(out, valued, au, sp, q_ref, min_n)
 
     # Effective area: the rule of built plots of the same zone (_site_pool),
     # so building on a plot never changes its land value. House-scale zones:

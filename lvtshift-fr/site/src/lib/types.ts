@@ -153,6 +153,9 @@ export interface Commune {
        *  weight throughout (runs before PR #85) */
       subdivision_threshold_m2?: number | null;
       density_rule?: "zone" | "max_own";
+      /** non-residential plots above the plot cap take the neighbourhood's rate on
+       *  their whole area ("rate"), or were shared with it ("pooled", older runs) */
+      large_sites?: "rate" | "pooled";
     };
     /** the tax on non-agricultural unbuilt land (TFPNB, TAFNB) that the reform
      *  replaces: whether the run counted it, the amount, the non-agricultural

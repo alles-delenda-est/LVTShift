@@ -5,6 +5,7 @@ run_commune.classify_and_price_land, the band's treatment of it).
 Run: python -m pytest -q test_land_use.py
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -237,6 +238,9 @@ def test_open_space_becomes_natural_land_inside_the_reform(monkeypatch):
     assert out.loc["biz", "land_type"] == "constructible"
     assert abs(out.loc["biz", "vacant_price_factor"] - cfg.activity_land_ratio) < 1e-12
     assert out.loc["home", "vacant_price_factor"] == 1.0
+    # read for built parcels too: large non-residential sites use it
+    assert out.loc["biz", "site_use_factor"] == cfg.activity_land_ratio
+    assert out.loc["house", "site_use_factor"] == 1.0
     assert out.loc["house", "land_type"] == "built" and pd.isna(out.loc["house", "vacant_use"])
     # open space stays inside the reform: it carries its share of the
     # replaced tax on unbuilt land
@@ -580,3 +584,146 @@ def test_au_density_ignores_parcels_without_iris_and_needs_no_optional_columns()
     estimate.vacant_site_value(estimate.site_value_land(bare, prm), prm)   # runs
     with pytest.raises(ValueError):
         estimate.vacant_site_value(estimate.site_value_land(p, prm), {**prm, "development_net_share": 1.5})
+
+
+# ---------------------------------------------------------------- #
+# Airports and other large non-residential sites (Guipavas, 2026-12-24)
+# ---------------------------------------------------------------- #
+
+def test_airfields_are_business_land_where_the_plan_is_silent():
+    layer = "BDTOPO_V3:aerodrome"
+    assert layer in lu.BDTOPO_LAND_USE_LAYERS
+    use = lambda nature, state="En service": lu.bdtopo_feature_use(
+        layer, {"nature": nature, "etat_de_l_objet": state})
+    assert use("Aérodrome") == lu.ACTIVITY
+    assert use("Aérodrome", "Non exploité") is None and use("Hydrobase") is None
+    # the label of Brest airport's zone names no use the plan reader knows
+    label = "US - Fonctions, services, installations et équipements à rayonnement métropolitain"
+    plan = lu.zone_use(pd.Series(["U"]), None, pd.Series([label]))
+    out = lu.vacant_use(plan, pd.Series([0.0]), pd.Series([1.0]))
+    assert out.loc[0, "vacant_use"] == lu.ACTIVITY
+
+
+def _airport_frame(kind="office"):
+    """60 houses in I1; in I2, 5 houses beside a 200 000 m² site whose own
+    residual is most of I2's land. In I1 a shop on a house-size plot, and a
+    vacant house-size plot in each; V3 is vacant land of the site's size."""
+    rows = _fabric("H", "I1", "UC", HAB, [0.5] * 60) + _fabric("N", "I2", "UC", HAB, [0.5] * 5)
+    rows += _fabric("BIG", "I2", "UC", HAB, [0.3], area=200_000.0)
+    rows += _fabric("SHOP", "I1", "UC", HAB, [0.5])
+    rows += [_vacant("V1", "I1", "U", "UC", HAB, 500.0), _vacant("V2", "I2", "U", "UC", HAB, 500.0),
+             _vacant("V3", "I2", "U", "UC", HAB, 200_000.0)]
+    p = _finish(rows)
+    p["building_type"] = np.where(p["floor_area_m2"] > 0, "residential", None)
+    p.loc[p["idpar"].eq("SHOP0"), "building_type"] = "office"
+    big = p["idpar"].eq("BIG0")
+    p.loc[big, "building_type"] = kind
+    p.loc[big, "land_value"] = 40_000_000.0
+    return p
+
+
+AIR = {"min_zone_parcels": 3, "plot_cap_quantile": 0.98}
+
+
+def _airport_run(p, **over):
+    prm = {**AIR, **over}
+    return estimate.vacant_site_value(estimate.site_value_land(p, prm), prm).set_index("idpar")
+
+
+def test_large_non_residential_site_does_not_price_its_neighbours():
+    out = _airport_run(_airport_frame())
+    assert out["lv_flag"].eq("built_large_site").sum() == 1      # the shop's plot is ordinary
+    assert out.loc["BIG0", "lv_flag"] == "built_large_site"
+    # neighbours, built and vacant, stay at the houses' level
+    assert np.allclose(out.loc[["N0", "V2", "H0", "V1", "SHOP0"], "land_value"], 600_000.0)
+    # the site is worth what vacant land of its size, zone and use beside it is
+    assert abs(out.loc["BIG0", "land_value"] / out.loc["V3", "land_value"] - 1.0) < 1e-9
+    assert out.loc["BIG0", "improvement_value"] == 1_000_000.0
+    # the former rule pushed the site's land onto its neighbours
+    old = _airport_run(_airport_frame(), large_sites="pooled")
+    assert old.loc["BIG0", "lv_flag"] == "built_site_value"
+    assert old.loc["V2", "land_value"] > 5 * out.loc["V2", "land_value"]
+
+
+def test_large_site_on_business_land_takes_the_business_ratio():
+    p = _airport_frame()
+    p["site_use_factor"] = np.where(p["idpar"].isin(["BIG0", "SHOP0"]), 0.45, 1.0)
+    out, ref = _airport_run(p), _airport_run(_airport_frame())
+    assert abs(out.loc["BIG0", "land_value"] / ref.loc["BIG0", "land_value"] - 0.45) < 1e-9
+    assert out.loc["SHOP0", "land_value"] == ref.loc["SHOP0", "land_value"]    # pooled plots: no
+
+
+def test_large_residential_estate_and_unknown_buildings_stay_pooled():
+    for p in (_airport_frame("residential"), _airport_frame().drop(columns="building_type")):
+        new, old = _airport_run(p), _airport_run(p, large_sites="pooled")
+        assert not new["lv_flag"].eq("built_large_site").any()
+        assert np.array_equal(new["land_value"], old["land_value"])
+    with pytest.raises(ValueError, match="large_sites"):
+        _airport_run(_airport_frame(), large_sites="yes")
+
+
+def test_large_site_counts_in_its_zones_density_for_built_and_vacant_alike():
+    """Same zone, plot and IRIS: a vacant plot is worth a built one, also where
+    the large site moves the zone's reference density."""
+    rows = _fabric("H", "I1", "UC", HAB, [0.5] * 60)
+    rows += _fabric("N", "I2", "US", HAB, [0.3, 0.4, 0.5, 0.6, 0.7])
+    rows += _fabric("M", "I2", "UC", HAB, [0.5] * 5)      # a second zone, or density cancels out
+    rows += _fabric("BIG", "I2", "US", HAB, [3.0], area=200_000.0)
+    rows += [_vacant("V2", "I2", "U", "US", HAB, 500.0)]
+    p = _finish(rows)
+    p["building_type"] = np.where(p["idpar"].eq("BIG0"), "office", "residential")
+    out = _airport_run(p)
+    assert out.loc["BIG0", "lv_flag"] == "built_large_site"
+    assert abs(out.loc["V2", "land_value"] / out.loc["N0", "land_value"] - 1.0) < 1e-9
+
+
+def test_large_site_in_a_natural_zone_counts_only_its_yard():
+    def land(area):
+        p = _airport_frame()
+        big = p["idpar"].eq("BIG0")
+        p.loc[big, ["zone_typ", "zone_libelle"]] = "N"
+        p.loc[big, "parcel_area_m2"] = area         # same building, yard < plot
+        out = _airport_run(p)
+        assert out.loc["BIG0", "lv_flag"] == "built_large_site"
+        return out.loc["BIG0", "land_value"]
+    assert abs(land(400_000.0) / land(200_000.0) - 1.0) < 1e-9
+
+
+def test_neighbourhood_with_only_a_large_site_takes_the_commune_rate():
+    full = _airport_run(_airport_frame())
+    p = _airport_frame()
+    out = _airport_run(p[~p["idpar"].str.startswith("N")].reset_index(drop=True))
+    assert out.loc["BIG0", "lv_flag"] == "built_large_site"
+    assert np.allclose(out.loc[["V2", "BIG0"], "land_value"], full.loc[["V2", "BIG0"], "land_value"])
+
+
+def test_cost_band_moves_a_large_site_with_the_land_around_it(tmp_path):
+    """The band follows a re-run at another building cost: a large site moves
+    as the vacant land beside it, never on its own building's cost."""
+    import run_pipeline as rp
+    p = _airport_run(_airport_frame()).reset_index()
+    p["new_tax"], p["category_fr"], p["PROPERTY_CATEGORY"] = 1.0, "maison", "Single Family Residential"
+    (tmp_path / "x.csv").write_text("a\n", encoding="utf-8")
+    b = pd.DataFrame({"idpar": p["idpar"], "nb_logements": 1, "footprint_m2": 100.0, "n_levels": 1})
+    rp._write_households(p, b, str(tmp_path), "x")
+    side = pd.read_csv(tmp_path / "x.households.csv").set_index(p["idpar"])
+    assert side.loc["BIG0", "site_vacant"] and not side.loc["BIG0", "residual_land"]
+    df = pd.DataFrame({"taxable_land_value": p["land_value"].astype(float),
+                       "taxable_improvement_value": p["improvement_value"].astype(float),
+                       "_iris": side["iris"].values, "_residual_land": side["residual_land"].values,
+                       "_site_vacant": side["site_vacant"].values})
+    ratio = (export_web._cost_shocked_land(df, 0.2) / df["taxable_land_value"])
+    assert np.allclose(ratio, 1.0 - 0.2 * 1_000_000.0 / 600_000.0)
+
+
+def test_runs_from_before_the_large_site_rule_say_so(tmp_path):
+    from config import COMMUNES, SITE_VALUE, slug_of
+    path = tmp_path / f"{slug_of(COMMUNES['cahors'])}.households.meta.json"
+    rec = {"concept": "site", **SITE_VALUE}
+    for saved, want in (("rate", "rate"), (None, "pooled")):
+        land = {k: v for k, v in rec.items() if k != "large_sites" or saved}
+        path.write_text(json.dumps({"land_value": land}), encoding="utf-8")
+        assert export_web.load_land_method("cahors", str(tmp_path))["large_sites"] == want
+    path.write_text(json.dumps({"land_value": {**rec, "large_sites": "own"}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="large_sites"):
+        export_web.load_land_method("cahors", str(tmp_path))

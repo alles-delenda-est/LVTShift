@@ -40,7 +40,7 @@
 - **[OK] model_ran** (run) — Exécuté : 12 895 parcelles traitées, dont 11 889 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (65 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 57,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Annemasse (74012, dépt 74) — OK
@@ -52,7 +52,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 204 parcelles traitées, dont 4 261 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 54,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 53,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villeurbanne (69266, dépt 69) — OK
@@ -64,7 +64,7 @@
 - **[OK] model_ran** (run) — Exécuté : 10 782 parcelles traitées, dont 9 640 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (45 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 53,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 52,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Roubaix (59512, dépt 59) — WARN
@@ -77,7 +77,7 @@
 - **[OK] model_ran** (run) — Exécuté : 33 992 parcelles traitées, dont 31 714 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (34 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 40,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 41,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Cahors (46042, dépt 46) — WARN
@@ -90,7 +90,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 38,1 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 38,0 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -103,7 +103,7 @@
 - **[OK] model_ran** (run) — Exécuté : 14 218 parcelles traitées, dont 13 275 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (40 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 64,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 64,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Figeac (46102, dépt 46) — WARN
@@ -116,7 +116,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 44,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 45,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Sète (34301, dépt 34) — OK
@@ -128,7 +128,7 @@
 - **[OK] model_ran** (run) — Exécuté : 11 300 parcelles traitées, dont 10 262 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 56,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### La Rochelle (17300, dépt 17) — WARN
@@ -140,7 +140,7 @@
 - **[OK] model_ran** (run) — Exécuté : 29 209 parcelles traitées, dont 27 032 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (29 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 68,5 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 68,4 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -164,7 +164,7 @@
 - **[OK] model_ran** (run) — Exécuté : 78 189 parcelles traitées, dont 75 081 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (754 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 75,4 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 75,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 3,6 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -189,7 +189,7 @@
 - **[OK] model_ran** (run) — Exécuté : 60 860 parcelles traitées, dont 56 568 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (88 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 62,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Brest (29019, dépt 29) — OK
@@ -201,7 +201,7 @@
 - **[OK] model_ran** (run) — Exécuté : 42 175 parcelles traitées, dont 37 600 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (57 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 44,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 44,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bourg-en-Bresse (01053, dépt 01) — OK
@@ -213,7 +213,7 @@
 - **[OK] model_ran** (run) — Exécuté : 10 773 parcelles traitées, dont 9 226 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 47,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 46,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Angoulême (16015, dépt 16) — OK
@@ -225,7 +225,7 @@
 - **[OK] model_ran** (run) — Exécuté : 24 681 parcelles traitées, dont 22 671 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 45,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 46,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Épernay (51230, dépt 51) — OK
@@ -237,7 +237,7 @@
 - **[OK] model_ran** (run) — Exécuté : 13 002 parcelles traitées, dont 9 180 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 49,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 50,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Marboz (01232, dépt 01) — WARN
@@ -263,7 +263,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 60,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 60,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Équennes-Éramecourt (80276, dépt 80) — WARN
@@ -299,12 +299,12 @@
 | Châtenay-Malabry | 92019 | 92 | oui | OK | 0 | 0 |
 | Châtillon | 92020 | 92 | oui | WARN | 0 | 1 |
 | Chaville | 92022 | 92 | oui | WARN | 0 | 1 |
-| Clamart | 92023 | 92 | oui | WARN | 0 | 1 |
+| Clamart | 92023 | 92 | oui | OK | 0 | 0 |
 | Clichy | 92024 | 92 | oui | WARN | 0 | 1 |
 | Colombes | 92025 | 92 | oui | OK | 0 | 0 |
 | Courbevoie | 92026 | 92 | oui | WARN | 0 | 1 |
 | Fontenay-aux-Roses | 92032 | 92 | oui | OK | 0 | 0 |
-| Garches | 92033 | 92 | oui | WARN | 0 | 1 |
+| Garches | 92033 | 92 | oui | WARN | 0 | 2 |
 | La Garenne-Colombes | 92035 | 92 | oui | WARN | 0 | 1 |
 | Gennevilliers | 92036 | 92 | oui | OK | 0 | 0 |
 | Issy-les-Moulineaux | 92040 | 92 | oui | WARN | 0 | 1 |
@@ -317,7 +317,7 @@
 | Neuilly-sur-Seine | 92051 | 92 | oui | WARN | 0 | 1 |
 | Le Plessis-Robinson | 92060 | 92 | oui | WARN | 0 | 1 |
 | Puteaux | 92062 | 92 | oui | WARN | 0 | 1 |
-| Rueil-Malmaison | 92063 | 92 | oui | OK | 0 | 0 |
+| Rueil-Malmaison | 92063 | 92 | oui | WARN | 0 | 1 |
 | Saint-Cloud | 92064 | 92 | oui | WARN | 0 | 1 |
 | Sceaux | 92071 | 92 | oui | WARN | 0 | 2 |
 | Sèvres | 92072 | 92 | oui | WARN | 0 | 2 |
@@ -435,7 +435,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 329 parcelles traitées, dont 6 065 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (30 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 64,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,3 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bagneux (92007, dépt 92) — OK
@@ -447,7 +447,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 977 parcelles traitées, dont 3 487 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 58,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bois-Colombes (92009, dépt 92) — WARN
@@ -459,7 +459,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 111 parcelles traitées, dont 3 802 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 68,1 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 66,4 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,2 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -486,7 +486,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 61,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Châtenay-Malabry (92019, dépt 92) — OK
@@ -498,7 +498,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 784 parcelles traitées, dont 3 211 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (14 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 58,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Châtillon (92020, dépt 92) — WARN
@@ -510,7 +510,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 855 parcelles traitées, dont 3 627 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 66,5 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 65,8 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -524,10 +524,10 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 63,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
-### Clamart (92023, dépt 92) — WARN
+### Clamart (92023, dépt 92) — OK
 
 - **[OK] dvf_coverage** (source) — DVF complet : 5/5 années.
 - **[OK] cadastre_parcelles** (source) — Parcellaire cadastral disponible.
@@ -536,8 +536,7 @@
 - **[OK] model_ran** (run) — Exécuté : 9 963 parcelles traitées, dont 9 519 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (20 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 65,2 % (bande 40–65 %).  
-  *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
+- **[OK] land_share_band** (validation) — Part foncière 64,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Clichy (92024, dépt 92) — WARN
@@ -549,7 +548,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 489 parcelles traitées, dont 2 280 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (20 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 72,4 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 72,3 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,3 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -562,7 +561,7 @@
 - **[OK] model_ran** (run) — Exécuté : 13 743 parcelles traitées, dont 12 761 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (31 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 62,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Courbevoie (92026, dépt 92) — WARN
@@ -600,7 +599,8 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 65,0 % (bande 40–65 %).
+- **[WARN] land_share_band** (validation) — Part foncière 65,2 % (bande 40–65 %).  
+  *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,3 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### La Garenne-Colombes (92035, dépt 92) — WARN
@@ -612,7 +612,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 958 parcelles traitées, dont 2 740 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 67,0 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 67,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,4 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -625,7 +625,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 454 parcelles traitées, dont 4 559 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (16 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 62,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 64,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Issy-les-Moulineaux (92040, dépt 92) — WARN
@@ -637,7 +637,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 787 parcelles traitées, dont 4 278 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (18 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 72,2 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 72,7 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,6 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -650,7 +650,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 542 parcelles traitées, dont 2 316 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (22 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 75,2 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 75,8 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,8 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -663,7 +663,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 719 parcelles traitées, dont 3 480 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 65,4 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 66,1 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -677,7 +677,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 68,0 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 68,5 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -690,7 +690,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 797 parcelles traitées, dont 4 459 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (16 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 67,6 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 67,9 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -703,7 +703,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 643 parcelles traitées, dont 2 445 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 69,0 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 68,7 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,2 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -716,7 +716,7 @@
 - **[OK] model_ran** (run) — Exécuté : 10 616 parcelles traitées, dont 9 529 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (32 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 64,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Neuilly-sur-Seine (92051, dépt 92) — WARN
@@ -728,7 +728,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 706 parcelles traitées, dont 2 636 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (26 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 77,9 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 78,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 19,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -742,7 +742,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 59,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Puteaux (92062, dépt 92) — WARN
@@ -754,11 +754,11 @@
 - **[OK] model_ran** (run) — Exécuté : 2 573 parcelles traitées, dont 2 281 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 72,3 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 72,0 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,2 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
-### Rueil-Malmaison (92063, dépt 92) — OK
+### Rueil-Malmaison (92063, dépt 92) — WARN
 
 - **[OK] dvf_coverage** (source) — DVF complet : 5/5 années.
 - **[OK] cadastre_parcelles** (source) — Parcellaire cadastral disponible.
@@ -767,7 +767,8 @@
 - **[OK] model_ran** (run) — Exécuté : 12 476 parcelles traitées, dont 11 401 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (29 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 64,6 % (bande 40–65 %).
+- **[WARN] land_share_band** (validation) — Part foncière 66,2 % (bande 40–65 %).  
+  *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Cloud (92064, dépt 92) — WARN
@@ -779,7 +780,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 502 parcelles traitées, dont 3 124 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (12 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 74,5 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 74,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,5 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -793,7 +794,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 66,0 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 66,1 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -820,7 +821,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 772 parcelles traitées, dont 4 492 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 69,0 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 68,1 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -833,7 +834,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 048 parcelles traitées, dont 1 935 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 66,3 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 66,4 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -847,7 +848,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 62,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Ville-d'Avray (92077, dépt 92) — WARN
@@ -873,7 +874,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 49,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Aubervilliers (93001, dépt 93) — OK
@@ -885,7 +886,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 113 parcelles traitées, dont 4 684 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (25 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 56,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Aulnay-sous-Bois (93005, dépt 93) — OK
@@ -897,7 +898,7 @@
 - **[OK] model_ran** (run) — Exécuté : 15 820 parcelles traitées, dont 15 189 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (30 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 61,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bagnolet (93006, dépt 93) — OK
@@ -909,7 +910,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 420 parcelles traitées, dont 3 161 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (15 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 59,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Le Blanc-Mesnil (93007, dépt 93) — OK
@@ -921,7 +922,7 @@
 - **[OK] model_ran** (run) — Exécuté : 9 562 parcelles traitées, dont 9 273 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 58,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bobigny (93008, dépt 93) — OK
@@ -933,7 +934,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 830 parcelles traitées, dont 5 364 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (16 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 49,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 48,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bondy (93010, dépt 93) — OK
@@ -945,7 +946,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 167 parcelles traitées, dont 6 944 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (20 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 52,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 53,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Le Bourget (93013, dépt 93) — WARN
@@ -958,7 +959,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 54,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Clichy-sous-Bois (93014, dépt 93) — WARN
@@ -971,7 +972,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 42,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 43,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Coubron (93015, dépt 93) — WARN
@@ -996,7 +997,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 131 parcelles traitées, dont 3 466 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (12 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 50,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Drancy (93029, dépt 93) — OK
@@ -1008,7 +1009,7 @@
 - **[OK] model_ran** (run) — Exécuté : 13 117 parcelles traitées, dont 12 496 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (28 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 56,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Dugny (93030, dépt 93) — WARN
@@ -1021,7 +1022,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 48,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 47,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Épinay-sur-Seine (93031, dépt 93) — OK
@@ -1033,7 +1034,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 095 parcelles traitées, dont 4 753 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (18 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 49,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 50,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Gagny (93032, dépt 93) — OK
@@ -1045,7 +1046,7 @@
 - **[OK] model_ran** (run) — Exécuté : 9 117 parcelles traitées, dont 8 805 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 55,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Gournay-sur-Marne (93033, dépt 93) — WARN
@@ -1058,7 +1059,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 54,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 54,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### L'Île-Saint-Denis (93039, dépt 93) — WARN
@@ -1071,7 +1072,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 48,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Les Lilas (93045, dépt 93) — WARN
@@ -1084,7 +1085,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 66,3 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 69,1 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1097,7 +1098,7 @@
 - **[OK] model_ran** (run) — Exécuté : 9 466 parcelles traitées, dont 9 100 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 46,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 45,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Montfermeil (93047, dépt 93) — OK
@@ -1109,7 +1110,7 @@
 - **[OK] model_ran** (run) — Exécuté : 8 264 parcelles traitées, dont 7 682 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 57,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Neuilly-Plaisance (93049, dépt 93) — WARN
@@ -1135,7 +1136,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 51,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Noisy-le-Grand (93051, dépt 93) — OK
@@ -1147,7 +1148,7 @@
 - **[OK] model_ran** (run) — Exécuté : 11 025 parcelles traitées, dont 9 937 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (18 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 50,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Noisy-le-Sec (93053, dépt 93) — OK
@@ -1159,7 +1160,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 665 parcelles traitées, dont 6 100 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (16 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 56,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Pantin (93055, dépt 93) — WARN
@@ -1185,7 +1186,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 55,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 56,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Le Pré-Saint-Gervais (93061, dépt 93) — WARN
@@ -1211,7 +1212,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 58,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Romainville (93063, dépt 93) — OK
@@ -1223,7 +1224,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 568 parcelles traitées, dont 4 145 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 63,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Rosny-sous-Bois (93064, dépt 93) — OK
@@ -1247,7 +1248,7 @@
 - **[OK] model_ran** (run) — Exécuté : 13 548 parcelles traitées, dont 11 917 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (35 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 57,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Ouen-sur-Seine (93070, dépt 93) — WARN
@@ -1259,7 +1260,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 001 parcelles traitées, dont 3 653 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 66,1 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 65,7 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1272,7 +1273,7 @@
 - **[OK] model_ran** (run) — Exécuté : 8 046 parcelles traitées, dont 7 517 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (20 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 48,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Stains (93072, dépt 93) — OK
@@ -1284,7 +1285,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 450 parcelles traitées, dont 4 696 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (14 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 53,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 53,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Tremblay-en-France (93073, dépt 93) — OK
@@ -1296,7 +1297,7 @@
 - **[OK] model_ran** (run) — Exécuté : 10 725 parcelles traitées, dont 9 406 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (13 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 61,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Vaujours (93074, dépt 93) — WARN
@@ -1309,7 +1310,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 45,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 45,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villemomble (93077, dépt 93) — OK
@@ -1321,7 +1322,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 236 parcelles traitées, dont 6 085 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (12 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 58,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villepinte (93078, dépt 93) — OK
@@ -1333,7 +1334,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 528 parcelles traitées, dont 7 222 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (14 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 44,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 43,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villetaneuse (93079, dépt 93) — WARN
@@ -1346,7 +1347,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 44,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 44,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Ablon-sur-Seine (94001, dépt 94) — WARN
@@ -1359,7 +1360,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 56,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 56,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Alfortville (94002, dépt 94) — OK
@@ -1371,7 +1372,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 130 parcelles traitées, dont 3 852 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (15 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 59,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 60,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Arcueil (94003, dépt 94) — WARN
@@ -1384,7 +1385,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 61,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 60,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Boissy-Saint-Léger (94004, dépt 94) — WARN
@@ -1397,7 +1398,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 45,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 46,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bonneuil-sur-Marne (94011, dépt 94) — WARN
@@ -1410,7 +1411,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 64,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 64,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bry-sur-Marne (94015, dépt 94) — WARN
@@ -1423,7 +1424,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (6 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 60,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Cachan (94016, dépt 94) — OK
@@ -1435,7 +1436,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 813 parcelles traitées, dont 3 449 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 58,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Champigny-sur-Marne (94017, dépt 94) — OK
@@ -1447,7 +1448,7 @@
 - **[OK] model_ran** (run) — Exécuté : 15 492 parcelles traitées, dont 14 391 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (32 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 57,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Charenton-le-Pont (94018, dépt 94) — WARN
@@ -1459,7 +1460,7 @@
 - **[OK] model_ran** (run) — Exécuté : 1 162 parcelles traitées, dont 1 075 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 69,5 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 71,4 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,2 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1473,7 +1474,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 60,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 60,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Chevilly-Larue (94021, dépt 94) — WARN
@@ -1486,7 +1487,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 50,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Choisy-le-Roi (94022, dépt 94) — OK
@@ -1510,7 +1511,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 907 parcelles traitées, dont 5 889 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (30 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Fontenay-sous-Bois (94033, dépt 94) — WARN
@@ -1522,7 +1523,7 @@
 - **[OK] model_ran** (run) — Exécuté : 10 139 parcelles traitées, dont 9 278 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (20 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 66,9 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 65,6 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1536,7 +1537,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 50,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Gentilly (94037, dépt 94) — WARN
@@ -1549,7 +1550,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 61,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### L'Haÿ-les-Roses (94038, dépt 94) — OK
@@ -1561,7 +1562,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 664 parcelles traitées, dont 4 509 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (12 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 57,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Ivry-sur-Seine (94041, dépt 94) — OK
@@ -1573,7 +1574,7 @@
 - **[OK] model_ran** (run) — Exécuté : 4 095 parcelles traitées, dont 3 751 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (21 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 60,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Joinville-le-Pont (94042, dépt 94) — WARN
@@ -1586,7 +1587,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 66,3 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 66,1 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1600,7 +1601,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 61,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 60,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Limeil-Brévannes (94044, dépt 94) — WARN
@@ -1613,7 +1614,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 39,2 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 38,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1626,7 +1627,7 @@
 - **[OK] model_ran** (run) — Exécuté : 5 873 parcelles traitées, dont 5 659 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (23 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 60,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Mandres-les-Roses (94047, dépt 94) — WARN
@@ -1640,7 +1641,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 61,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Marolles-en-Brie (94048, dépt 94) — WARN
@@ -1653,7 +1654,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 48,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 48,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Nogent-sur-Marne (94052, dépt 94) — OK
@@ -1665,7 +1666,7 @@
 - **[OK] model_ran** (run) — Exécuté : 3 880 parcelles traitées, dont 3 732 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 64,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 64,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,1 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Noiseau (94053, dépt 94) — WARN
@@ -1691,7 +1692,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 61,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Ormesson-sur-Marne (94055, dépt 94) — WARN
@@ -1704,7 +1705,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 64,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Périgny (94056, dépt 94) — WARN
@@ -1729,7 +1730,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 256 parcelles traitées, dont 7 125 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (13 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 62,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Le Plessis-Trévise (94059, dépt 94) — WARN
@@ -1742,7 +1743,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 45,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 45,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### La Queue-en-Brie (94060, dépt 94) — WARN
@@ -1755,7 +1756,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 48,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 48,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Rungis (94065, dépt 94) — WARN
@@ -1768,7 +1769,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 45,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 45,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Mandé (94067, dépt 94) — WARN
@@ -1781,7 +1782,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 74,3 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 73,6 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,7 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1794,7 +1795,7 @@
 - **[OK] model_ran** (run) — Exécuté : 16 690 parcelles traitées, dont 16 504 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (34 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 64,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 64,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Maurice (94069, dépt 94) — WARN
@@ -1807,7 +1808,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 64,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 64,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Santeny (94070, dépt 94) — WARN
@@ -1820,7 +1821,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 46,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 46,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Sucy-en-Brie (94071, dépt 94) — OK
@@ -1832,7 +1833,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 644 parcelles traitées, dont 7 046 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 60,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Thiais (94073, dépt 94) — OK
@@ -1857,7 +1858,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 62,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villecresnes (94075, dépt 94) — WARN
@@ -1870,7 +1871,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 51,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 50,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villejuif (94076, dépt 94) — OK
@@ -1882,7 +1883,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 404 parcelles traitées, dont 6 078 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (21 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 60,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 60,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villeneuve-le-Roi (94077, dépt 94) — WARN
@@ -1895,7 +1896,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 69,3 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 69,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1909,7 +1910,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (13 valeurs distinctes).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 52,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Villiers-sur-Marne (94079, dépt 94) — WARN
@@ -1922,7 +1923,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 55,0 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Vincennes (94080, dépt 94) — WARN
@@ -1934,7 +1935,7 @@
 - **[OK] model_ran** (run) — Exécuté : 2 971 parcelles traitées, dont 2 894 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (17 revenus IRIS distincts).
-- **[WARN] land_share_band** (validation) — Part foncière 73,8 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 73,7 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 1,4 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -1947,7 +1948,7 @@
 - **[OK] model_ran** (run) — Exécuté : 12 806 parcelles traitées, dont 11 157 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (36 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 58,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 
@@ -2031,7 +2032,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 57,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 56,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Bron (69029, dépt 69) — OK
@@ -2043,7 +2044,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 132 parcelles traitées, dont 5 435 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (16 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 50,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 48,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Cailloux-sur-Fontaines (69033, dépt 69) — WARN
@@ -2057,7 +2058,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 57,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Caluire-et-Cuire (69034, dépt 69) — WARN
@@ -2070,7 +2071,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (18 valeurs distinctes).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 57,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Champagne-au-Mont-d'Or (69040, dépt 69) — WARN
@@ -2098,7 +2099,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 58,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Charly (69046, dépt 69) — WARN
@@ -2181,7 +2182,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 58,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Écully (69081, dépt 69) — WARN
@@ -2195,7 +2196,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 61,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Fleurieu-sur-Saône (69085, dépt 69) — WARN
@@ -2224,7 +2225,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 57,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Fontaines-sur-Saône (69088, dépt 69) — WARN
@@ -2252,7 +2253,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 50,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Givors (69091, dépt 69) — WARN
@@ -2266,7 +2267,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 42,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 42,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Grigny-sur-Rhône (69096, dépt 69) — WARN
@@ -2280,7 +2281,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 50,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 50,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Irigny (69100, dépt 69) — WARN
@@ -2294,7 +2295,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 59,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Limonest (69116, dépt 69) — WARN
@@ -2308,7 +2309,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 56,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Lissieu (69117, dépt 69) — WARN
@@ -2322,7 +2323,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 48,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Marcy-l'Étoile (69127, dépt 69) — WARN
@@ -2335,7 +2336,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 56,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### La Mulatière (69142, dépt 69) — WARN
@@ -2348,7 +2349,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 50,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Neuville-sur-Saône (69143, dépt 69) — WARN
@@ -2375,7 +2376,7 @@
 - **[OK] model_ran** (run) — Exécuté : 6 466 parcelles traitées, dont 5 973 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 56,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Poleymieux-au-Mont-d'Or (69153, dépt 69) — WARN
@@ -2417,7 +2418,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 56,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Cyr-au-Mont-d'Or (69191, dépt 69) — WARN
@@ -2431,7 +2432,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 63,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Didier-au-Mont-d'Or (69194, dépt 69) — WARN
@@ -2445,7 +2446,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 63,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Fons (69199, dépt 69) — WARN
@@ -2459,7 +2460,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 49,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 50,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Sainte-Foy-lès-Lyon (69202, dépt 69) — WARN
@@ -2472,7 +2473,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 56,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 56,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Genis-Laval (69204, dépt 69) — WARN
@@ -2486,7 +2487,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 56,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Genis-les-Ollières (69205, dépt 69) — WARN
@@ -2500,7 +2501,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 59,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Germain-au-Mont-d'Or (69207, dépt 69) — WARN
@@ -2528,7 +2529,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 62,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 62,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Tassin-la-Demi-Lune (69244, dépt 69) — WARN
@@ -2542,7 +2543,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 57,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### La Tour-de-Salvagny (69250, dépt 69) — WARN
@@ -2556,7 +2557,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 54,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 53,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Vaulx-en-Velin (69256, dépt 69) — WARN
@@ -2582,7 +2583,7 @@
 - **[OK] model_ran** (run) — Exécuté : 7 435 parcelles traitées, dont 6 399 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (21 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 47,8 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 48,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Vernaison (69260, dépt 69) — WARN
@@ -2596,7 +2597,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 58,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 59,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Chassieu (69271, dépt 69) — WARN
@@ -2609,7 +2610,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 58,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Corbas (69273, dépt 69) — WARN
@@ -2623,7 +2624,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 54,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Décines-Charpieu (69275, dépt 69) — WARN
@@ -2636,7 +2637,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 52,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Feyzin (69276, dépt 69) — WARN
@@ -2650,7 +2651,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 57,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 56,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Genay (69278, dépt 69) — WARN
@@ -2664,7 +2665,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 53,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 54,0 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Jonage (69279, dépt 69) — WARN
@@ -2677,7 +2678,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 57,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 55,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Meyzieu (69282, dépt 69) — WARN
@@ -2690,7 +2691,7 @@
 - **[OK] model_ran** (run) — Exécuté : 10 638 parcelles traitées, dont 9 397 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (12 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 54,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 54,1 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Mions (69283, dépt 69) — WARN
@@ -2704,7 +2705,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 51,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Montanay (69284, dépt 69) — WARN
@@ -2718,7 +2719,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 50,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 50,3 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Rillieux-la-Pape (69286, dépt 69) — WARN
@@ -2731,7 +2732,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (12 valeurs distinctes).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 51,2 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 51,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-Priest (69290, dépt 69) — WARN
@@ -2744,7 +2745,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (19 valeurs distinctes).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 50,1 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 50,2 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Sathonay-Camp (69292, dépt 69) — WARN
@@ -2786,7 +2787,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 60,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 
@@ -2830,7 +2831,7 @@
 - **[OK] model_ran** (run) — Exécuté : 21 148 parcelles traitées, dont 19 010 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (23 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 54,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Capinghem (59128, dépt 59) — WARN
@@ -2843,7 +2844,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 35,0 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 34,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -2895,7 +2896,7 @@
 - **[OK] model_ran** (run) — Exécuté : 12 151 parcelles traitées, dont 11 583 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (11 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 61,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Lezennes (59346, dépt 59) — WARN
@@ -2908,7 +2909,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 56,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 56,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Lompret (59356, dépt 59) — WARN
@@ -2934,7 +2935,7 @@
 - **[OK] model_ran** (run) — Exécuté : 8 756 parcelles traitées, dont 7 847 dans les résultats publiés (hors parcelles exonérées et terres agricoles).
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[OK] income_quintiles** (validation) — Quintiles de revenu : 5/5 groupes produits (10 revenus IRIS distincts).
-- **[OK] land_share_band** (validation) — Part foncière 43,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 40,6 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### La Madeleine (59368, dépt 59) — WARN
@@ -2947,7 +2948,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (8 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 63,3 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Marcq-en-Barœul (59378, dépt 59) — WARN
@@ -2973,7 +2974,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — trop de parcelles partagent le même revenu IRIS pour former cinq groupes (10 valeurs distinctes).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 53,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 54,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Pérenchies (59457, dépt 59) — WARN
@@ -2987,7 +2988,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 62,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 63,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Prémesques (59470, dépt 59) — WARN
@@ -3013,7 +3014,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (9 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 58,6 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 58,5 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Saint-André-lez-Lille (59527, dépt 59) — WARN
@@ -3026,7 +3027,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 60,7 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 61,4 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Sequedin (59566, dépt 59) — WARN
@@ -3039,7 +3040,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 58,9 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 57,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 ### Wattignies (59648, dépt 59) — WARN
@@ -3052,7 +3053,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (7 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 49,5 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 49,8 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
 
@@ -3086,7 +3087,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune.  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 25,9 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 25,7 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3100,7 +3101,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (3 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 34,9 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 34,5 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3114,7 +3115,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (2 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 25,2 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 24,2 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3128,7 +3129,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 67,3 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 38,6 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3142,7 +3143,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 31,1 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 30,5 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3156,7 +3157,7 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (5 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[WARN] land_share_band** (validation) — Part foncière 29,7 % (bande 40–65 %).  
+- **[WARN] land_share_band** (validation) — Part foncière 28,0 % (bande 40–65 %).  
   *Adaptation :* Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).
 
@@ -3170,5 +3171,5 @@
 - **[OK] revenue_neutrality** (validation) — Neutralité des recettes : écart 0,00 %.
 - **[WARN] income_quintiles** (validation) — Quintiles de revenu : 0/5 groupes — revenu IRIS trop peu varié (4 valeurs distinctes, minimum 10).  
   *Adaptation :* Structurel (revenus IRIS peu nombreux ou concentrés) : agrégat quintile mis à null, aucun graphique publié.
-- **[OK] land_share_band** (validation) — Part foncière 43,4 % (bande 40–65 %).
+- **[OK] land_share_band** (validation) — Part foncière 42,9 % (bande 40–65 %).
 - **[OK] land_share_clip** (validation) — Parcelles bâties dont le résiduel atteint le plafond de part foncière (85 %) : 0,0 % (valeur du site : la part de chaque parcelle n'est pas bornée).

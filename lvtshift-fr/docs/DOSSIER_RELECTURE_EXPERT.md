@@ -1,6 +1,6 @@
 # Dossier de relecture experte — LVTShift-FR
 
-*Version de travail du 23 décembre 2026, pour une relecture espérée en janvier 2027. Temps de lecture : dix minutes. Le détail est dans [`METHODOLOGIE.md`](../METHODOLOGIE.md).*
+*Version de travail du 24 décembre 2026, pour une relecture espérée en janvier 2027. Temps de lecture : dix minutes. Le détail est dans [`METHODOLOGIE.md`](../METHODOLOGIE.md).*
 
 ## Ce que nous vous demandons
 
@@ -30,8 +30,8 @@ Chaque résultat est calculé sous deux hypothèses sur la taxe actuelle (choix 
 |---|---|---|---|
 | Le grand immeuble type (5 logements ou plus) paie moins | 22 territoires sur 22 | 22 sur 22 | Forte |
 | Les logements des quartiers les plus modestes s'en sortent mieux que ceux des plus aisés | 15 sur 17 | 15 sur 17 | Bonne pour le classement ; voir le choix 4 pour la définition |
-| La maison type paie plus | 16 sur 23 | 18 sur 23 | Moyenne : dépend du choix 3 |
-| L'impôt total des logements des quartiers les plus modestes baisse | 13 sur 17 | 10 sur 17 | Fragile : dépend du choix 1 |
+| La maison type paie plus | 17 sur 23 | 19 sur 23 | Moyenne : dépend du choix 3 |
+| L'impôt total des logements des quartiers les plus modestes baisse | 14 sur 17 | 10 sur 17 | Fragile : dépend du choix 1 |
 
 Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'est compté qu'une fois. Lille, Montreuil et Villeurbanne figurent aussi dans leur couronne : les 17 territoires ne sont donc pas indépendants.
 
@@ -41,7 +41,7 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 
 - **Ce que nous faisons.** La part des locaux professionnels est un indicateur tiré de la CFE, multiplié par un facteur national unique de 2,5. L'indicateur brut ne retrouve qu'environ 40 % de la base nationale (8,6 % contre 22 % selon la Cour des comptes).
 - **La variante.** Une part propre à chaque commune, déduite de la taxe d'habitation de 2017.
-- **L'enjeu.** Pour les quartiers les plus modestes, Paris passe de −25,3 % à −15,2 %, Lyon de −17,1 % à −6,5 % et Lille de −3,2 % à +12,5 %.
+- **L'enjeu.** Pour les quartiers les plus modestes, Paris passe de −25,6 % à −15,5 %, Lyon de −19,5 % à −9,3 % et Lille de −8,1 % à +6,9 %.
 - **Un cas où ce facteur échoue.** À Englos (couronne lilloise), il porterait la part des locaux professionnels à 131 % de la base. Le modèle rejette ce chiffre et y répartit la taxe à la seule surface. Les 220 autres communes sont calées.
 - **Le second point faible.** À surface égale, deux logements d'une même commune paient aujourd'hui le même impôt dans le modèle. En réalité, l'impôt suit une valeur locative de 1970 qui dépend du quartier, du confort et de la catégorie. Cela touche tous les résultats par revenu.
 - **Questions.** Laquelle des deux hypothèses devrait être le cas central ? La répartition à la surface fausse-t-elle les résultats par revenu, et dans quel sens ?
@@ -49,15 +49,15 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 ### Choix 2. Le coût du bâti, donc la valeur du sol
 
 - **Ce que nous faisons.** Le sol est un reste : toute erreur sur le bâti s'y reporte.
-- **L'enjeu.** Un coût du bâti de ±20 % déplace la part du sol à Lyon de 52 à 68 %, et à Paris de 71 à 80 %. Quand les revenus sont classés commune par commune, le signe des quartiers les plus modestes en dépend à Villeurbanne (−1,1 à +0,9 %) et dans la couronne lilloise (−0,8 à +4,3 %). Classés à l'échelle d'une couronne, il en dépend dans la couronne lyonnaise (−8,1 à +1,0 %).
+- **L'enjeu.** Un coût du bâti de ±20 % déplace la part du sol à Lyon de 52 à 69 %, et à Paris de 70 à 80 %. Quand les revenus sont classés commune par commune, le signe des quartiers les plus modestes en dépend dans la couronne lilloise (−3,4 à +1,6 %). Classés à l'échelle d'une couronne, il en dépend dans la couronne lyonnaise (−7,7 à +1,3 %).
 - **Points faibles.** Le passage de la surface habitable à la surface brute (±0,05 déplace la valeur du bâti d'environ 7 %) est le maillon le moins sourcé. Les coûts viennent de sources publiques pour Paris, Lyon, leurs couronnes et les dix territoires ajoutés en décembre. Grenoble, Annemasse, Roubaix, Cahors, Figeac, Sète et La Rochelle gardent des valeurs pilotes.
-- **À Brest, le coût du bâti est peut-être trop élevé.** Dans cinq communes de la métropole, le sol ne vaut plus que 25 à 35 % du total. À Guilers et à Bohars, 20 et 25 % des parcelles bâties atteignent la limite basse que le modèle fixe au sol (15 %). Avec le bas de la fourchette de coûts, les quartiers les plus modestes de Brest paient 12,7 % de moins au lieu de 15,8 %, et les plus aisés 17,3 % de plus au lieu de 21,4 % : aucun signe ne change.
+- **À Brest, le coût du bâti est peut-être trop élevé.** Dans six communes de la métropole, le sol ne vaut plus que 24 à 39 % du total. À Guilers et à Bohars, 20 et 25 % des parcelles bâties atteignent la limite basse que le modèle fixe au sol (15 %). Avec le bas de la fourchette de coûts, les quartiers les plus modestes de Brest paient 10,5 % de moins au lieu de 13,7 %, et les plus aisés 16,8 % de plus au lieu de 20,9 % : aucun signe ne change.
 - **La dépréciation est un jugement.** Un logement perd sa valeur sur 80 ans, jusqu'à un plancher de 25 %. Là où les prix dépassent nettement le coût de reconstruction, son âge est plafonné à 30 ans. Sans ce plafond, 95,5 % des parcelles bâties de Paris atteignaient la limite haute du sol (85 %). La sensibilité à ce choix n'est pas encore publiée.
 - **Questions.** Le coût du logement social neuf est-il un bon indicateur du parc privé ancien ? Le plafond de 30 ans est-il défendable ?
 
 ### Choix 3. Le partage du sol entre parcelles d'un même quartier
 
-- **Ce que nous faisons.** Le poids d'une parcelle est sa surface multipliée par la racine carrée de la densité de sa zone. Dans les zones peu denses, la surface au-delà de deux fois la parcelle médiane compte pour un quart ; au-delà de 5 000 m², pour les trois quarts, comme un terrain à diviser.
+- **Ce que nous faisons.** Le poids d'une parcelle est sa surface multipliée par la racine carrée de la densité de sa zone. Dans les zones peu denses, la surface au-delà de deux fois la parcelle médiane compte pour un quart ; au-delà de 5 000 m², pour les trois quarts, comme un terrain à diviser. Les grands sites non résidentiels (au-delà du 99ᵉ centile des surfaces de la commune) sont évalués comme un terrain nu voisin de même taille, × 0,45 en zone d'activité (0,35 à Lyon).
 - **Points faibles.** La racine carrée est empruntée à des pratiques étrangères, pas estimée en France. La densité permise est approchée par la densité réalisée, faute de règles de PLU lisibles par machine. Les ventes de biens bâtis ne permettent pas de vérifier ce partage ; seules de rares ventes de terrains nus ou de biens à démolir le pourraient.
 - **L'enjeu.** Ce choix pèse surtout sur les maisons et les petits immeubles, peu sur les groupes de revenu. Avec un exposant de 0,3 ou 0,7 au lieu de 0,5, l'impôt de la maison type bougeait d'environ 15 points à Lyon et Villeurbanne (essais faits sur une version antérieure du modèle).
 - **Question.** Connaissez-vous des ventes de terrains, ou des bilans d'aménageurs, qui permettraient d'estimer ces paramètres ?
@@ -80,7 +80,7 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 - **Décomposition en deux étapes.** Le site sépare l'effet du passage aux valeurs de marché et celui du passage au sol. Ce partage suppose que les loyers montent moins vite que les prix (élasticité de 0,8), d'après une seule étude française qui compare des communes entre elles (Chapelle et Eyméoud, 2022). Il ne change aucun résultat total.
 - **Année fiscale.** Bourg-en-Bresse et Marboz utilisent les recettes de 2024, celles de 2025 n'étant pas publiées.
 - **Bâtiments non résidentiels.** Leurs coûts viennent d'un seul guide commercial, à ±25 %.
-- **Grandes parcelles bâties.** Leur surface est plafonnée, pas celle des terrains nus.
+- **Grandes parcelles d'habitation.** Leur surface est plafonnée, pas celle des terrains nus ni des grands sites non résidentiels.
 - **Alsace-Moselle et Mayotte** sont absentes des données de ventes.
 
 La liste complète est à la section 6 de la méthodologie.
@@ -91,13 +91,15 @@ La liste complète est à la section 6 de la méthodologie.
 - **Une commune.** `python run_commune.py villeurbanne`. Le programme télécharge la version du jour des sources publiques ; l'option `--cache-dir` permet de la conserver.
 - **Tests.** `python test_units.py`, `python test_synthetic.py`, puis `pytest` (installé par `requirements-ci.txt`).
 
+Les 221 communes ont été recalculées et republiées le 24 décembre 2026, avec la règle des grands sites non résidentiels et les aérodromes en foncier d'activité. Sans cette règle, 219 d'entre elles redonnent exactement les chiffres publiés auparavant ; les deux autres portent l'aéroport de Brest.
+
 **Ce que nous avons vérifié le 23 décembre 2026 :**
 
 | Territoires | Vérification | Résultat |
 |---|---|---|
 | Couronnes de Paris et de Lyon (179 communes) | Fichiers publiés reconstruits depuis les calculs conservés | Chiffres identiques |
 | Quinze communes de la couronne lyonnaise | Calcul refait | Identique à la parcelle près |
-| Onze communes présentées individuellement depuis l'origine | Recalculées le 23 décembre et republiées depuis ce calcul ; la copie des données de novembre n'a pas été conservée | Écart avec les chiffres de novembre : 1,7 point au plus pour un groupe de revenu (total et ménage type), 3,8 points pour une catégorie hors terrains nus, sans changement de signe |
+| Onze communes présentées individuellement depuis l'origine | Recalculées le 23 décembre ; la copie des données de novembre n'a pas été conservée | Écart avec les chiffres de novembre : 1,7 point au plus pour un groupe de revenu (total et ménage type), 3,8 points pour une catégorie hors terrains nus, sans changement de signe |
 | Dix territoires ajoutés en décembre | Recalculés le 23 décembre avec les coûts sourcés et republiés depuis ce calcul | Conclusions sur les revenus inchangées |
 
 Les résultats par parcelle ne sont pas publiés.

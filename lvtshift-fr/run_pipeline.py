@@ -380,7 +380,8 @@ def _unbuilt_record(p: pd.DataFrame, replaced: dict | None, cfg) -> dict:
 
 def _report_site_value(p: pd.DataFrame, cfg) -> None:
     """One log line on the site-value re-sharing (commune-level figures only)."""
-    s = p["lv_flag"].eq("built_site_value")
+    s = p["lv_flag"].isin(estimate.SITE_VALUED_FLAGS)
+    large = p["lv_flag"].eq("built_large_site")
     if not s.any():
         print(f"[{cfg.name}] site value: no parcel valued by the residual; nothing re-shared")
         return
@@ -388,7 +389,10 @@ def _report_site_value(p: pd.DataFrame, cfg) -> None:
     over = float((p.loc[s, "land_value"] > p.loc[s, "market_value_current"]).mean())
     print(f"[{cfg.name}] site value: {int(s.sum())} parcels re-shared, "
           f"{100 * moved / float(p.loc[s, 'land_value'].sum()):.1f}% of their land moved; "
-          f"{100 * over:.1f}% now have land above their old floor-based market value")
+          f"{100 * over:.1f}% now have land above their old floor-based market value; "
+          f"{int(large.sum())} large non-residential sites at the neighbourhood's rate "
+          f"({100 * float(p.loc[large, 'land_value'].sum()) / float(p.loc[s, 'land_value'].sum()):.1f}% "
+          f"of it, against {100 * float(p.loc[large, 'land_value_current'].sum()) / float(p.loc[s, 'land_value_current'].sum()):.1f}% as residual)")
 
 
 def _report_vacant_value(p: pd.DataFrame, cfg) -> None:
@@ -566,8 +570,9 @@ def _write_households(p: pd.DataFrame, buildings: pd.DataFrame, out_dir: str,
     side["residual_land"] = flag.isin(
         set(estimate.SITE_POOLED_FLAGS) | {"built_site_value"}).values
     # building-less land valued off its IRIS's residual land (estimate.
-    # vacant_site_value) follows that land under the band, without adding to it
-    side["site_vacant"] = flag.eq("vacant_site_value").values
+    # vacant_site_value) follows that land under the band, without adding to it;
+    # so does a large non-residential site (estimate._large_sites)
+    side["site_vacant"] = flag.isin(["vacant_site_value", "built_large_site"]).values
     # the decomposition's intermediate bill (METHODOLOGY §3.6)
     if "revalued_tax" in p.columns:
         side["revalued_tax"] = p["revalued_tax"].values

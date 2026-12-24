@@ -181,6 +181,7 @@ BDTOPO_LAND_USE_LAYERS = (
     "BDTOPO_V3:terrain_de_sport",
     "BDTOPO_V3:equipement_de_transport",
     "BDTOPO_V3:surface_hydrographique",
+    "BDTOPO_V3:aerodrome",
 )
 ZAI_OPEN_NATURES = {"espace public", "parc de loisirs", "jardin public"}
 ZAI_OPEN_CATEGORIES = {"sport"}
@@ -201,6 +202,10 @@ def bdtopo_feature_use(layer: str, props: dict) -> str | None:
     layer = layer.split(":")[-1]
     if layer in ("cimetiere", "terrain_de_sport", "surface_hydrographique"):
         return OPEN_SPACE
+    if layer == "aerodrome":        # runways and aprons: a commercial site
+        # a seaplane base is water; a closed airfield is no longer one
+        closed = "non exploite" in _norm(props.get("etat_de_l_objet"))
+        return None if closed or "hydrobase" in _norm(props.get("nature")) else ACTIVITY
     if layer == "equipement_de_transport":
         # a surface car park is under-used land, not business land
         nature = _norm(props.get("nature"))
