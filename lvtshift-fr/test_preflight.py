@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import pandas as pd
 import preflight as pf
 
@@ -198,3 +201,47 @@ def test_rei_fetch_paginates_past_one_page(monkeypatch):
     assert offsets == [0, 100]
     assert len(out["2025"]) == 150
 
+
+def test_parcel_counts_and_incomes_follow_the_published_filter(tmp_path):
+    # 6 parcels: 1 exempt and 1 excluded farmland stay out of the published figures
+    df = pd.DataFrame({
+        "property_category": ["Single Family Residential"] * 6,
+        "tax_change_pct": [0.0] * 6,
+        "current_tax": [100.0] * 4 + [0.0, 0.0], "new_tax": [100.0] * 4 + [0.0, 0.0],
+        "taxable_land_value": [50.0] * 4 + [0.0, 0.0],
+        "taxable_improvement_value": [50.0] * 4 + [0.0, 0.0],
+        "median_income": [20000.0, 20000.0, 30000.0, 30000.0, 40000.0, 50000.0],
+        "is_fully_exempt": [False] * 4 + [True, False],
+        "is_farmland_excluded": [False] * 5 + [True],
+    })
+    (tmp_path / "test.csv").write_text(df.to_csv(index=False), encoding="utf-8")
+    checks = {c["check"]: c for c in pf.analyze_run(_Cfg(), out_dir=str(tmp_path))}
+    assert checks["model_ran"]["detail"] == {"parcels_processed": 6, "parcels_published": 4}
+    assert checks["income_quintiles"]["detail"]["distinct_incomes"] == 2
+
+
+def test_register_matches_the_published_figures():
+    """The register must be regenerated whenever published results change (offline).
+
+    It had kept 12 communes of an older version while the site published 221."""
+    data = Path(__file__).resolve().parent / "site" / "public" / "data"
+    read = lambda name: json.loads((data / name).read_text(encoding="utf-8"))
+    reg = read("ingestion_register.json")
+    rows = {r["commune_key"]: {c["check"]: c["detail"] for c in r["checks"]}
+            for r in reg["communes"] + [m for ms in reg["territory_members"].values() for m in ms]}
+    published, charted = {}, {}
+    for c in read("index.json")["communes"]:
+        page = read(f"{c['commune_key']}.json")
+        if c["kind"] == "territory":
+            published.update({m["commune_key"]: m for m in page["members"]})
+        else:
+            published[c["commune_key"]] = page["headline"]
+            charted[c["commune_key"]] = bool(page["by_income_quintile"])
+    missing = set(published) - set(rows)
+    assert not missing, f"not in the register: {sorted(missing)}"
+    assert set(rows) - set(published) == {"mulhouse"}     # not modellable, no page
+    for key, chart in charted.items():
+        assert (rows[key]["income_quintiles"]["quintile_bins"] == 5) == chart, key
+    for key, p in published.items():
+        assert rows[key]["model_ran"]["parcels_published"] == p["parcels_modeled"], key
+        assert rows[key]["land_share_band"]["land_share_pct"] == p["land_share_pct"], key

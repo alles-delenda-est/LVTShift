@@ -18,6 +18,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -241,6 +242,15 @@ def check_rei_layers(cfg, layers=("Commune", "GFP"), fetch=_rei_fb_by_layer) -> 
                 "excluded_share_pct": round(share * 100, 2)})
 
 
+def _published_rows(df: pd.DataFrame, where: str) -> pd.DataFrame:
+    """The parcels behind the published figures: same filter as export_web.load_parcels."""
+    if "is_fully_exempt" in df.columns:
+        df = df[~df["is_fully_exempt"].fillna(False).astype(bool)]
+    if "is_farmland_excluded" in df.columns:
+        df = df[~ew._strict_flag(df["is_farmland_excluded"], where)]
+    return df
+
+
 def analyze_run(cfg, out_dir: str = "output") -> list:
     """Post-run validations read from the standard export, if it exists."""
     slug = slug_of(cfg)
@@ -249,7 +259,12 @@ def analyze_run(cfg, out_dir: str = "output") -> list:
         return [_chk("model_ran", "run", WARN,
                      "Modèle non exécuté (pas de sortie standard).")]
     df = pd.read_csv(path)
-    checks = [_chk("model_ran", "run", OK, f"Exécuté : {_fr(len(df))} parcelles.")]
+    kept = _published_rows(df, path.name)
+    checks = [_chk("model_ran", "run", OK,
+                   f"Exécuté : {_fr(len(df))} parcelles traitées, dont {_fr(len(kept))} "
+                   "dans les résultats publiés (hors parcelles exonérées et terres "
+                   "agricoles).",
+                   detail={"parcels_processed": len(df), "parcels_published": len(kept)})]
 
     cur = float(df["current_tax"].sum())
     new = float(df["new_tax"].sum())
@@ -264,9 +279,9 @@ def analyze_run(cfg, out_dir: str = "output") -> list:
     # Authoritative: ask the real exporter whether 5 quintile bins actually form
     # (≥5 distinct incomes is necessary but not sufficient — quantile boundaries
     # can collapse on tied IRIS values, as for Cahors).
-    ninc = int(df["median_income"].nunique()) if "median_income" in df.columns else 0
+    ninc = int(kept["median_income"].nunique()) if "median_income" in kept.columns else 0
     try:
-        q = ew.build_by_income_quintile(df)
+        q = ew.build_by_income_quintile(kept)
     except Exception:
         q = None
     nq = len(q) if q else 0
@@ -275,6 +290,8 @@ def analyze_run(cfg, out_dir: str = "output") -> list:
         OK if nq == 5 else WARN,
         (f"Quintiles de revenu : 5/5 groupes produits ({ninc} revenus IRIS distincts)."
          if nq == 5 else
+         "Quintiles de revenu : aucun revenu publié par quartier (IRIS) pour cette commune."
+         if ninc == 0 else
          f"Quintiles de revenu : {nq}/5 groupes — revenu IRIS trop peu varié "
          f"({ninc} valeurs distinctes, minimum {ew.MIN_IRIS_INCOMES})."),
         adaptation=(None if nq == 5 else
@@ -366,7 +383,7 @@ def diagnose_commune(commune_key: str, cfg, out_dir: str = "output", probe=_prob
     }
 
 
-def _register_markdown(reports: list) -> str:
+def _register_markdown(reports: list, generated: str) -> str:
     lines = [
         "# Registre d'ingestion & validations par commune",
         "",
@@ -374,6 +391,8 @@ def _register_markdown(reports: list) -> str:
         "sources ouvertes, cause analysée de tout échec, adaptation, et les "
         "validations clés du modèle. C'est un contrôle, jamais une cible de "
         "calibration.*",
+        "",
+        f"*État au {generated}.*",
         "",
         "## Synthèse",
         "",
@@ -404,7 +423,7 @@ def _register_markdown(reports: list) -> str:
 def diagnose_all(out_dir: str = "output", probe=_probe, rei_fetch=_rei_fb_by_layer,
                  md_path: str = "docs/INGESTION_REGISTER.md",
                  json_path: str = "site/public/data/ingestion_register.json",
-                 workers: int = 8) -> dict:
+                 workers: int = 8, today: date | None = None) -> dict:
     """Diagnose every configured commune and write the register (MD + JSON)."""
     from config import COMMUNES, SITE_COMMUNES, TERRITORIES
     from concurrent.futures import ThreadPoolExecutor
@@ -419,16 +438,17 @@ def diagnose_all(out_dir: str = "output", probe=_probe, rei_fetch=_rei_fb_by_lay
     reports = run(list(SITE_COMMUNES))
     members = {t: run([k for k in spec["members"] if k not in SITE_COMMUNES])
                for t, spec in TERRITORIES.items()}
-    md = _register_markdown(reports)
+    generated = (today or date.today()).isoformat()
+    md = _register_markdown(reports, generated)
     for t, reps in members.items():
-        md += "\n\n" + _register_markdown(reps).replace(
+        md += "\n\n" + _register_markdown(reps, generated).replace(
             "# Registre d'ingestion & validations par commune",
             f"# Territoire {TERRITORIES[t]['name']} — communes membres", 1)
     Path(md_path).parent.mkdir(parents=True, exist_ok=True)
     Path(md_path).write_text(md, encoding="utf-8")
     Path(json_path).parent.mkdir(parents=True, exist_ok=True)
     Path(json_path).write_text(
-        json.dumps({"communes": reports, "territory_members": members},
+        json.dumps({"generated": generated, "communes": reports, "territory_members": members},
                    ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
     everything = reports + [r for reps in members.values() for r in reps]

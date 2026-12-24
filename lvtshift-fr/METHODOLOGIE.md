@@ -1177,14 +1177,15 @@ la borne. La règle du bâti entretenu (§3.1) valorise ces immeubles à un âge
 effectif de 30 ans, ce qui ramenait Paris à 83,3 % avec 34,8 % des parcelles
 bâties encore à la borne. Avec les deux termes du résiduel en surface habitable et
 les coûts recalés et la valorisation du non-résidentiel par type (§3.1, §3.4,
-§4), Paris ressort à **75,8 %** avec 5,6 % des parcelles bâties à la borne : sa
+§4), Paris ressort à **75,4 %** avec 3,6 % des parcelles bâties à la borne : sa
 part foncière est mesurée, non fixée par la borne. Aucune commune n'a plus de la
 moitié de ses parcelles bâties au plafond ; Neuilly-sur-Seine en a le plus
 (19,0 %), et le contrôle `land_share_clip` du preflight ne signale aucune
-commune. Lyon est à 60,0 %, la couronne parisienne à 63,5 % et la couronne
-lyonnaise à 55,2 %. Sur les 188 communes modélisées, 37 dépassent 65 % et 2 sont
-sous 40 % (Cahors 36,5 %, Limeil-Brévannes 39,2 %). Chiffres du calcul en valeur
-du site de novembre 2026 ; la borne n'encadre plus que le résiduel qui fixe le
+commune. Lyon est à 60,4 %, la couronne parisienne à 63,8 % et la couronne
+lyonnaise à 54,5 %. Sur les 221 communes modélisées, 34 dépassent 65 % et 8 sont
+sous 40 % : cinq autour de Brest (de 25,2 % à Guilers à 34,9 % à Gouesnou),
+Capinghem 35,0 %, Cahors 38,1 % et Limeil-Brévannes 39,2 %. Chiffres du registre
+d'ingestion du 24 décembre 2026 (`docs/INGESTION_REGISTER.md`) ; la borne n'encadre plus que le résiduel qui fixe le
 total de terrain de chaque IRIS, et la part d'une parcelle peut la dépasser.
 Le champ `headline.built_at_cap_pct` enregistre la part des parcelles bâties à
 la borne, et le site qualifie la part foncière de « plafonnée » quand elle
@@ -1195,10 +1196,10 @@ métropole (le patrimoine national de l'INSEE place les terrains bâtis à 51 % 
 la valeur terrains + logements fin 2023, 44 % pour les seuls ménages), non un test que
 chaque commune devrait passer. Les communes limitrophes de Paris (elle-même à
 75 %) se situent naturellement entre 65 et 75 %, et le terrain fait 65 à 75 %
-de la valeur dans les quartiers de bureaux de premier rang (revue Gemini). La
-plupart des 37 communes au-dessus de 65 % sont des communes de petite couronne
-limitrophes de Paris (Puteaux 69,5 %, Saint-Cloud 75,3 %, Clichy 73,6 %,
-Courbevoie, Nanterre, Montreuil, Pantin…) ; le WARN du registre hors de la
+de la valeur dans les quartiers de bureaux de premier rang (revue Gemini). Sur
+les 34 communes au-dessus de 65 %, 29 sont dans la petite couronne
+parisienne (Puteaux 72,3 %, Saint-Cloud 74,5 %, Clichy 72,4 %,
+Courbevoie, Pantin…) ; le WARN du registre hors de la
 fourchette invite à regarder, il ne signale pas un échec.
 
 *Coût des maisons.* Le coût propre aux maisons déplace les parts foncières dans
@@ -1662,7 +1663,7 @@ ces règles à l'export et sur chaque fichier publié (test CI).
   contrôle `rei_layers` du preflight indique, par commune, les strates FB
   existantes et la part laissée de côté : dans le 92/93/94 il n'y a pas de strate
   GFP (ni les EPT ni la MGP ne lèvent de FB) ; dans la Métropole de Lyon une
-  strate *Syndicat* est significative dans 45 communes (5 à 23 % du produit FB).
+  strate *Syndicat* est significative dans 44 communes (5 à 23 % du produit FB).
   Les taux syndicaux portent sur la même base VLC : les exclure réduit les montants
   en euros mais pas les variations en %.
 
