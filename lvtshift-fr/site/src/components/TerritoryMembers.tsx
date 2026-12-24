@@ -11,6 +11,7 @@
 import type { Coverage, MemberRow } from "@/lib/types";
 import { euros, pct } from "@/lib/format";
 import { shiftedPct } from "@/lib/shift";
+import { fewSales } from "@/lib/fewSales";
 
 export interface TerritoryMembersProps {
   members: MemberRow[];
@@ -18,6 +19,10 @@ export interface TerritoryMembersProps {
 }
 
 export default function TerritoryMembers({ members, coverage }: TerritoryMembersProps) {
+  const few = members.flatMap((m) => {
+    const n = fewSales(m.commune_key);
+    return n == null ? [] : [{ name: m.name, n }];
+  });
   return (
     <div>
       <p className="text-sm text-encre font-body mb-4 max-w-3xl leading-relaxed">
@@ -57,6 +62,7 @@ export default function TerritoryMembers({ members, coverage }: TerritoryMembers
               <tr key={m.commune_key} className="border-t border-lisere">
                 <th scope="row" className="px-3 py-1.5 text-left font-normal text-encre">
                   {m.name}
+                  {fewSales(m.commune_key) != null && " *"}
                 </th>
                 <td className="px-3 py-1.5 text-right tabular-nums">{euros(m.neutral_levy_eur)}</td>
                 <td className="px-3 py-1.5 text-right tabular-nums">{pct(m.land_share_pct)}</td>
@@ -72,6 +78,12 @@ export default function TerritoryMembers({ members, coverage }: TerritoryMembers
         (à recettes constantes, les baisses font le même montant). « Paient
         davantage » : part des parcelles dont la cotisation augmenterait.
       </p>
+      {few.length > 0 && (
+        <p className="text-xs text-encre mt-2 font-body">
+          * À lire avec prudence : les prix reposent sur peu de ventes de
+          logements en cinq ans ({few.map((f) => `${f.name} : ${f.n}`).join(" ; ")}).
+        </p>
+      )}
     </div>
   );
 }

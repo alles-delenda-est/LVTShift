@@ -75,7 +75,8 @@ The pipeline is a value-decomposition chain, and the decisive discipline is that
   commune's official proportions (rebuilt from REI aggregates: the State's
   compensation for the 2021 industrial halving, and the CFE professional base
   scaled to the national total), then by floor area within each group; shops
-  below flats count as professional. Public property obviously exempt under
+  below flats count as professional. One commune, Englos, is shared by floor
+  area alone: its estimated professional share would exceed 100 %. Public property obviously exempt under
   CGI 1382-1° (DGFiP *personnes morales* files, conservative ownership rule) and
   farm buildings under CGI 1382 6° (BD TOPO agricultural use, greenhouses, sheds
   in farmland zones) bear nothing today and nothing under the LVT. Social

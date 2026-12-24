@@ -17,11 +17,11 @@ export interface RangeRow {
 }
 
 export const QUINTILE_LABELS: Record<number, string> = {
-  1: "20 % les plus modestes",
+  1: "Quartiers les plus modestes",
   2: "2ᵉ quintile",
   3: "3ᵉ quintile",
   4: "4ᵉ quintile",
-  5: "20 % les plus aisés",
+  5: "Quartiers les plus aisés",
 };
 
 function totals(rows: BandQuintileRow[] | null | undefined): Map<number, number | null> {
@@ -64,7 +64,9 @@ export function baselineRangeRows(
     if (!c.has(q) && !l.has(q)) continue;
     rows.push({
       label: QUINTILE_LABELS[q],
-      sublabel: "variation totale du groupe",
+      sublabel: withinCommune
+        ? "variation totale, revenus classés dans chaque commune"
+        : "variation totale du groupe",
       central: c.get(q) ?? null,
       low: l.get(q) ?? null,
       format: "signed",

@@ -129,8 +129,8 @@ export default function Home() {
                 {
                   value: `${impact.poorestBelowRichestBoth} sur ${impact.poorestAnalysable}`,
                   label: impact.alt
-                    ? "territoires où les 20 % de ménages les plus modestes s’en sortent mieux que les 20 % les plus aisés, dans les deux hypothèses"
-                    : "territoires où les 20 % de ménages les plus modestes s’en sortent mieux que les 20 % les plus aisés",
+                    ? "territoires où les logements des quartiers les plus modestes s’en sortent mieux que ceux des quartiers les plus aisés, dans les deux hypothèses"
+                    : "territoires où les logements des quartiers les plus modestes s’en sortent mieux que ceux des quartiers les plus aisés",
                   note: exceptionNote(impact.poorestExceptions),
                 },
                 {
@@ -298,8 +298,8 @@ export default function Home() {
             {variant.above.length} des {variant.comparable} communes présentées, dont Paris, Lyon et
             Lille : les ménages y paieraient alors aujourd&apos;hui moins, et la
             réforme leur serait moins favorable. Le classement, lui, change
-            peu : les plus modestes s&apos;en sortent mieux que les plus aisés
-            dans {impact.poorestBelowRichestBoth} des {impact.poorestAnalysable}{" "}
+            peu : les logements des quartiers les plus modestes s&apos;en
+            sortent mieux que ceux des quartiers les plus aisés dans {impact.poorestBelowRichestBoth} des {impact.poorestAnalysable}{" "}
             territoires, dans les deux cas. Les résultats présentent les deux
             hypothèses côte à côte.
           </p>
