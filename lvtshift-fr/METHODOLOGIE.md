@@ -629,14 +629,18 @@ le facteur 2,5 en découle.
   les parts industrielle et professionnelle dépassent ensemble 75 %, elles sont
   ramenées à 75 %, le facteur national pouvant déborder dans les communes très
   tertiaires ou industrielles (Rungis 77 %, Marcy-l'Étoile 84 %, Vaujours 93 %).
-- **Repli.** Si les données REI manquent ou sont malformées, la répartition
-  revient à la seule surface plancher, avec une note. Les 188 communes
-  modélisées sont toutes calées.
+- **Repli.** Si les données REI manquent, sont malformées ou donnent une
+  répartition impossible, la répartition revient à la seule surface plancher,
+  avec une note. Au 24 décembre 2026, 220 des 221 communes publiées sont calées.
+  L'exception est Englos (première couronne de Lille) : après le facteur
+  national de 2,5, notre estimation des locaux professionnels y atteindrait
+  131 % de la base (environ 52 % avant ce facteur). Une part supérieure à 100 %
+  est rejetée, non plafonnée.
 - **Publication.** La méthode, les parts cibles et les parts obtenues figurent
   dans la provenance de chaque fichier publié (`current_tax_baseline`).
   `run_commune.py --baseline floor` reproduit l'ancienne base à la surface
   plancher, en sensibilité.
-- **Variante calculée en parallèle.** Chaque calcul répartit une seconde fois
+- **Variante calculée en parallèle.** Chaque calcul calé répartit une seconde fois
   la taxe actuelle avec la cible professionnelle à la part locale qu'implique la
   taxe d'habitation de 2017, 1 − 0,5 × `J11`/`E11` (REI 2017) − 2 × la part
   industrielle (`ingest.fetch_th2017_housing_share` ; l'indicateur brut, × 1,0,
@@ -993,7 +997,9 @@ maisons révélait ; avec le produit publié, ce facteur donnait en euros
 l'impôt sur le logement social exonéré, celui d'un seul bailleur ou d'une
 seule parcelle dans certaines communes (revue de sécurité du 11 novembre
 2026). Les étapes ne sont publiées que là où les groupes de locaux ont été
-conservés (la base calibrée, toutes les communes publiées) ; sur la base de
+conservés (la base calibrée, toutes les communes publiées sauf Englos : dans la
+couronne de Lille, les catégories de bien présentes à Englos n'ont donc pas
+d'étapes, ce que le site signale) ; sur la base de
 la seule surface, elle déplacerait aussi l'impôt des commerces et de
 l'industrie. L'exposant figure dans la provenance de chaque fichier publié
 (`rent_price_elasticity`).
@@ -1043,8 +1049,11 @@ membre est résolue sur son propre produit REI et reste à recettes constantes
 (`run_territory.py`, un processus par commune) ; `export_web.build_territory_payload`
 agrège ensuite les résultats par parcelle. La bande de sensibilité est
 recalculée commune par commune, chacune sur son propre produit, avant
-agrégation ; les quintiles de revenu sont classés sur toute la
-couronne. Une commune en échec figure dans le champ `coverage`, jamais imputée.
+agrégation. Les quintiles de revenu sont publiés selon deux classements : sur
+toute la couronne (`by_income_quintile`) et au sein de chaque commune
+(`by_income_quintile_within`, communes trop petites exclues). La page de
+résultats indique lequel à chaque tableau et graphique ; l'accueil, la page sur les
+exonérations et protections et le tableau sur la taxe actuelle utilisent le second. Une commune en échec figure dans le champ `coverage`, jamais imputée.
 Montreuil, Villeurbanne, Lille et Brest apparaissent seules et dans leur couronne ; les totaux du
 panel sur le site ne les comptent qu'une fois.
 
@@ -1102,8 +1111,8 @@ un immeuble de 200 logements compte 200 fois) et, pour mémoire, la simple
 **médiane par parcelle**. Le site trace le total en barre et le ménage type en
 losange. La médiane par parcelle trompe là où les quartiers modestes mêlent
 beaucoup de petites maisons et quelques grands immeubles : à Villeurbanne, la
-parcelle médiane du quintile le plus pauvre paie +17,9 % et le groupe +0,2 %,
-alors que son ménage type paie −24,0 % (base centrale), car les grands
+parcelle médiane du quintile le plus pauvre paie +17,7 % et le groupe +0,1 %,
+alors que son ménage type paie −23,9 % (base centrale), car les grands
 immeubles, où vivent la plupart de ses ménages, sont les plus gagnants. Les logements viennent de BD TOPO
 (`nombre_de_logements`, réparti entre parcelles au prorata de l'emprise) ; les
 parcelles résidentielles sans décompte sont imputées (maison = 1 ; appartements =
@@ -1413,34 +1422,40 @@ foncier d'activité (§3.4, *Foncier urbain non bâti*), avec le contrôle crois
 BD TOPO ; le terrain AU évalué sur le tissu de même vocation de son IRIS, net de
 voirie (PR #84) ; les parcelles pavillonnaires de plus de 5 000 m², bâties ou
 nues, évaluées comme terrains à diviser (PR #85, 25 novembre : tous les
-territoires recalculés).
+territoires recalculés). Les onze communes d'origine présentées individuellement
+(de Grenoble à Lyon dans le tableau) ont été recalculées le 23 décembre 2026 avec
+le même modèle, la copie des données sources utilisée en novembre n'ayant pas été
+conservée : écarts d'au plus 1,7 point pour un groupe de revenu (total et ménage type) et
+3,8 points pour une catégorie hors terrain nu, sans changement de signe. Les dix
+territoires ajoutés en décembre (de Lille à Équennes-Éramecourt) ont été recalculés
+le même jour avec des coûts de construction sourcés (§4).
 Mêmes colonnes que ci-dessus, données publiées depuis :
 
 | | Part déplacée, % du produit | Maisons | 2–4 | 5+ | Commerce | Totaux Q1 / Q5 |
 |---|---|---|---|---|---|---|
-| Grenoble | 40,2 | +71,4 | +25,7 | −29,9 | +24,5 | −49,2 / −0,4 |
-| Annemasse | 36,3 | +104,1 | +13,5 | −34,5 | +13,2 | −19,6 / −14,3 |
-| Villeurbanne | 32,6 | +62,1 | +27,6 | −26,3 | +58,9 | +0,2 / −4,6 |
-| Roubaix | 39,5 | −23,0 | −28,4 | −41,9 | −22,6 | −32,7 / +49,1 |
-| Cahors | 38,5 | +5,4 | −16,7 | −39,3 | −37,9 | — / — |
+| Grenoble | 40,2 | +71,4 | +25,7 | −29,9 | +24,8 | −49,1 / −0,4 |
+| Annemasse | 36,3 | +103,9 | +13,5 | −34,5 | +13,2 | −19,6 / −14,4 |
+| Villeurbanne | 32,6 | +61,7 | +27,5 | −26,4 | +57,9 | +0,1 / −4,8 |
+| Roubaix | 39,6 | −23,8 | −29,2 | −42,5 | −20,9 | −33,3 / +48,5 |
+| Cahors | 38,6 | +5,4 | −16,6 | −39,5 | −38,1 | — / — |
 | Montreuil | 33,6 | +49,9 | +22,5 | −31,3 | +33,1 | −10,5 / +11,4 |
-| Figeac | 38,2 | −5,6 | −28,7 | −54,6 | −31,2 | — / — |
-| Sète | 33,8 | +37,7 | +0,1 | −37,6 | +34,4 | −22,1 / +4,9 |
-| La Rochelle | 36,4 | −2,2 | −16,6 | −37,2 | −1,3 | −9,3 / −0,6 |
-| Paris | 23,2 | +117,0 | +35,7 | −14,7 | +67,3 | −25,3 / +6,3 |
-| Lyon | 28,3 | +74,3 | +22,7 | −16,0 | +11,8 | −17,1 / +9,1 |
+| Figeac | 38,2 | −5,4 | −28,4 | −54,3 | −31,1 | — / — |
+| Sète | 33,7 | +38,0 | +0,4 | −37,5 | +33,3 | −21,9 / +5,1 |
+| La Rochelle | 36,4 | −2,2 | −16,5 | −37,2 | −1,7 | −9,3 / −0,6 |
+| Paris | 23,3 | +117,9 | +35,8 | −14,8 | +67,1 | −25,3 / +6,3 |
+| Lyon | 28,3 | +74,2 | +22,7 | −16,2 | +11,6 | −17,1 / +9,1 |
 | Paris extra-muros (petite couronne) | 35,1 | +40,2 | +12,8 | −35,5 | +28,4 | −7,9 / +2,1 |
 | Lyon extra-muros (Métropole hors Lyon) | 38,3 | +39,9 | 0,0 | −39,8 | −27,8 | −5,5 / −1,1 |
-| Lille | 37,2 | −7,6 | −20,8 | −20,7 | −75,8 | −2,7 / +6,7 |
-| Lille et première couronne (19 communes) | 38,0 | +11,7 | −12,9 | −27,5 | −63,0 | +2,6 / +8,9 |
-| Brest | 36,9 | +23,2 | −1,2 | −31,9 | −16,6 | −11,5 / +16,4 |
-| Brest et Brest métropole (8 communes) | 38,7 | −2,3 | −14,5 | −36,4 | −38,9 | −11,5 / +16,4 |
-| Bourg-en-Bresse *(REI 2024)* | 37,9 | +71,3 | +8,3 | −34,4 | +12,3 | +14,1 / +2,3 |
-| Angoulême | 38,9 | +7,2 | −21,2 | −53,2 | +2,9 | −12,1 / +11,6 |
-| Épernay | 39,2 | +43,4 | +0,5 | −44,2 | −20,7 | +12,1 / +25,9 |
-| Marboz *(REI 2024)* | 36,9 | +29,4 | −3,8 | −16,9 | −75,3 | — / — |
-| Gimont | 53,7 | −35,8 | −59,3 | −56,7 | −69,8 | — / — |
-| Équennes-Éramecourt *(8 ventes DVF)* | 38,0 | −17,0 | — | — | — | — / — |
+| Lille | 37,2 | −8,6 | −21,1 | −20,0 | −75,4 | −3,2 / +7,6 |
+| Lille et première couronne (19 communes) | 38,0 | +10,9 | −13,2 | −27,1 | −62,3 | +2,2 / +9,4 |
+| Brest | 37,2 | +21,6 | −1,4 | −28,7 | −14,3 | −15,8 / +21,4 |
+| Brest et Brest métropole (8 communes) | 39,1 | −4,9 | −15,6 | −35,4 | −33,8 | −15,8 / +21,4 |
+| Bourg-en-Bresse *(REI 2024)* | 37,4 | +62,7 | +9,5 | −33,2 | +12,5 | +14,0 / +0,7 |
+| Angoulême | 38,9 | +6,9 | −21,3 | −52,8 | +4,1 | −11,8 / +11,3 |
+| Épernay | 39,2 | +41,5 | −0,3 | −44,5 | −19,5 | +11,6 / +21,9 |
+| Marboz *(REI 2024)* | 36,8 | +29,7 | −3,5 | −16,7 | −75,2 | — / — |
+| Gimont | 53,8 | −35,9 | −59,3 | −54,8 | −69,9 | — / — |
+| Équennes-Éramecourt *(8 ventes DVF)* | 37,9 | −17,5 | — | — | — | — / — |
 
 - **La correction joue dans les deux sens.** La part du terrain nu dans le
   produit baisse là où les ventes de terrains à bâtir le plaçaient au-dessus du
@@ -1451,9 +1466,10 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   2026) :** les grands immeubles paient moins dans les 22 territoires qui en
   comptent (Équennes-Éramecourt n'en a pas) ; les maisons paient davantage dans
   16 territoires sur 23 en cas central (18 en variante locale) ; le cinquième
-  le plus modeste s'en sort mieux que le plus aisé dans 16 des 18 territoires
-  découpés par revenu (exceptions : Villeurbanne +0,2 % contre −4,6 %, et
-  Bourg-en-Bresse +14,1 % contre +2,3 %). Pour les communes de l'Ain sans
+  le plus modeste s'en sort mieux que le plus aisé dans 15 des 17 territoires
+  découpés par revenu (Brest compté une seule fois, le découpage de sa métropole
+  étant le sien ; exceptions : Villeurbanne +0,1 % contre −4,8 %, et
+  Bourg-en-Bresse +14,0 % contre +0,7 %). Pour les communes de l'Ain sans
   exercice REI 2025 publié sur OFGL (Bourg-en-Bresse, Marboz), le modèle se
   replie automatiquement sur l'exercice 2024.
 - **Ce qui bouge le plus :** le cinquième le plus aisé de Grenoble (−9,0 →
@@ -1463,8 +1479,7 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   lyonnaise +44,0 → +39,9 %), les grands terrains nus prenant une plus grande
   part de l'impôt ; les petits immeubles de 2 à 4 logements de la couronne
   lyonnaise reviennent à l'équilibre (0,0 % en cas central, −1,1 % en variante
-  locale), soit strictement moins dans 4 territoires en cas central (5 en
-  variante locale).
+  locale).
 
 **Constat de politique publique.** Dans le couloir chimique et industriel
 lyonnais, la LVT déplace l'impôt de l'industrie vers les ménages dans le cas
@@ -1522,7 +1537,11 @@ ces règles à l'export et sur chaque fichier publié (test CI).
   l'INSEE (`docs/research/construction-costs-2025.md`) : **Paris 2650**
   (fourchette plausible 2350–3100), **petite couronne 2400** (Montreuil et tout le
   92/93/94 ; 2150–2700), **Lyon et Villeurbanne 2000** (1750–2300), **couronne
-  métropolitaine 1850** (1600–2100). Les autres communes du panel gardent leurs
+  métropolitaine 1850** (1600–2100). Les dix territoires ajoutés en décembre 2026
+  suivent la même méthode (`docs/research/new-territory-costs-2026-12.md`) :
+  **Lille 1950**, sa première couronne 1850, **Brest 2100**, le reste de sa
+  métropole 2000, Bourg-en-Bresse, Angoulême, Épernay et Marboz 1650, Gimont 1600,
+  Équennes-Éramecourt 1750. Les autres communes du panel gardent leurs
   valeurs pilotes sur le gradient de l'enquête EPTB du SDES : Grenoble/Annemasse
   1900, Sète/La Rochelle 1850, Roubaix 1750, Cahors 1650, Figeac 1600. (Anciennes
   valeurs pilotes : Paris 2300, petite couronne 2150, Lyon et les deux
@@ -1547,7 +1566,10 @@ ces règles à l'export et sur chaque fichier publié (test CI).
   de grande couronne, alors que les maisons neuves du Rhône sont probablement plus
   sur mesure (non vérifié). Les chiffres lyonnais appellent donc plus de
   prudence ; une variante prudente pour la couronne lyonnaise serait d'environ
-  2080. Les autres communes du panel gardent un coût unique (`house_cost_eur_m2`
+  2080. Pour les dix territoires de décembre, les mêmes étapes partent du chiffre
+  EPTB de leur département : Lille 2100, sa couronne 1950, Brest 2400, sa couronne
+  2250, Bourg-en-Bresse et Marboz 2050, Angoulême 1750, Épernay 1900, Gimont 1850,
+  Équennes-Éramecourt 1800. Les autres communes du panel gardent un coût unique (`house_cost_eur_m2`
   = None), leurs valeurs pilotes reposant déjà sur le gradient EPTB. Le
   déclencheur q du bâti entretenu garde le coût communal (§3.1).
 - **Ratios de surface** (par `type_local` ; les autres types prennent le ratio
@@ -1651,7 +1673,7 @@ ces règles à l'export et sur chaque fichier publié (test CI).
 - **Part foncière descendante** — terrain total ÷ valeur immobilière bâtie totale
   doit avoisiner le patrimoine national de l'INSEE (44–51 % de terrain fin 2023). Cahors
   atteignait ~53 % après la correction d'année de construction par DPE (contre
-  85 % dégénéré auparavant — voir §6) et se situe à 38,0 % avec la valorisation
+  85 % dégénéré auparavant — voir §6) et se situe à 38,1 % avec la valorisation
   du non-résidentiel par type. La fourchette 40–65 % est un repère
   métropolitain, non un test par commune (§3.7).
 - **Cohérence de signe** — le foncier agricole/naturel, hors de la réforme, ne
@@ -1680,8 +1702,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      22 % pour la Cour des comptes). La variante publiée est locale : la part
      des entreprises qu'implique la taxe d'habitation de 2017 (§3.5). Elle
      dépasse le cas central dans les villes, et les ménages y paient donc plus :
-     le premier quintile parisien passe de −21,4 à −10,6 %, le lyonnais de −16,6
-     à −5,8 %, et les cotisations commerciales de Paris de +58,0 % à +7,2 %
+     le premier quintile parisien passe de −25,3 à −15,2 %, le lyonnais de −17,1
+     à −6,5 %, et les cotisations commerciales de Paris de +67,1 % à +13,0 %
      (variation médiane ; §3.7). Les nouvelles cotisations sont identiques dans
      les deux cas ; seul le point de départ bouge. Le sous-comptage n'est pas
      uniforme : il est plus fort là où beaucoup de locaux sont vacants ou
@@ -1763,7 +1785,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    dépréciation). Nette amélioration sur la base dégénérée antérieure, mais
    généralisation à documenter.
 4. **Coûts de construction et base de surface.** Les coûts de Paris, de la petite
-   couronne et des territoires lyonnais sont calés, avec des fourchettes
+   couronne, des territoires lyonnais et des dix territoires ajoutés en décembre
+   2026 sont calés, avec des fourchettes
    plausibles publiées (§4) ; le logement social est un indicateur du parc privé
    et sous-estimera le bâti de prestige ou protégé. Les maisons y ont leur propre
    coût fondé sur l'EPTB, dont l'étape la moins sourcée est la majoration de
@@ -1772,7 +1795,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    restante est `cost_net_to_gross` (habitable ÷ vraie surface brute), le maillon
    le moins sourcé : ±0,05 déplace la valeur bâti d'environ ±7 %, qui se reporte
    sur le résiduel foncier. Le `net_to_gross` mesuré ne fixe que les niveaux en
-   euros. Les autres communes du panel gardent des coûts pilotes non calés. Les
+   euros. Grenoble, Annemasse, Roubaix, Cahors, Figeac, Sète et La Rochelle gardent
+   des coûts pilotes non calés. Les
    coûts du non-résidentiel sont des ratios au coût du logement tirés d'un seul
    guide commercial (point 7). Les
    erreurs de nombre de niveaux BD TOPO sont la principale source de dispersion de
@@ -1784,7 +1808,7 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    bâti entre parcelles disparaît. Avant la règle du bâti entretenu, c'était le cas
    de Paris (95,5 % à la borne), de Lyon et de 53 autres communes. Aucune commune
    n'a désormais plus de la moitié de ses parcelles bâties à une borne ;
-   Neuilly-sur-Seine en a le plus au plafond (25,3 %), Paris 5,6 % (§3.7). Le
+   Neuilly-sur-Seine en a le plus au plafond (19,0 %), Paris 3,6 % (§3.7). Le
    contrôle `land_share_clip` du preflight le signale. Le plafond d'âge effectif (30 ans) et
    la rampe (q 1,2–2,5) sont des choix raisonnés ; publier une sensibilité sur ces
    paramètres reste à faire (THEORY.md).

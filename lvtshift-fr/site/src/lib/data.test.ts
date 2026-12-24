@@ -39,7 +39,7 @@ describe("data loaders", () => {
     const paris = loadCommune("paris");
     const winners = computePrivateHouseholdWinners(paris.by_category);
     expect(winners).not.toBeNull();
-    expect(winners?.totalDwellings).toBe(1026838);
+    expect(winners?.totalDwellings).toBe(1026625);
     expect(winners?.pctPayingLess).toBe(71.9);
     expect(winners?.pctPayingMore).toBe(28.1);
 
@@ -48,7 +48,7 @@ describe("data loaders", () => {
       paris.baseline_sensitivity?.low?.by_category,
     );
     expect(alt).toEqual({
-      totalDwellings: 1026838,
+      totalDwellings: 1026625,
       pctPayingMore: 40.6,
       pctPayingLess: 59.4,
     });

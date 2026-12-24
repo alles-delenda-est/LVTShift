@@ -66,7 +66,8 @@ test_synthetic.py  test bout-en-bout sur données synthétiques (passe ✅)
    logement social neuf (DHUP/SISAL, indice BT01) ; les maisons y ont leur
    propre coût, tiré de l'enquête EPTB du SDES sur les maisons neuves (Paris
    2 300, petite couronne 2 100, Lyon et Villeurbanne 2 400, couronne lyonnaise
-   2 250). Ces coûts sont divisés par 0,71 (appartements) ou 0,82 (maisons)
+   2 250). Les dix territoires ajoutés en décembre 2026 suivent la même méthode
+   (`docs/research/new-territory-costs-2026-12.md`). Ces coûts sont divisés par 0,71 (appartements) ou 0,82 (maisons)
    pour passer au m² habitable. Les bâtiments non résidentiels sont typés
    d'après l'usage et la nature BD TOPO (hangar, atelier, grande surface,
    bureaux, hangar agricole, serre, salle de sport, annexe, culte) ; chaque
@@ -97,7 +98,7 @@ test_synthetic.py  test bout-en-bout sur données synthétiques (passe ✅)
    annexes ; hors zone urbaine, seule une cour de 3 × la surface plancher prend
    ce prix. Les bureaux restent au résiduel, à leur propre coût.
 4. **Taxe actuelle** : produit TFPB communal réel (REI), calé commune par
-   commune sur sa répartition REI 2025 entre établissements industriels
+   commune (sauf Englos, répartie à la seule surface plancher) sur sa répartition REI 2025 entre établissements industriels
    (compensation WC75 ÷ taux 2020), locaux professionnels (base brute de CFE
    × 0,5 × 2,5) et logement, puis réparti à la surface plancher au sein de
    chaque groupe (usage BD TOPO). `--baseline floor` garde l'ancienne
@@ -233,9 +234,9 @@ export CSV seul : `run(..., make_report=False)`.
   reconstruction) : sans cela, 95,5 % des parcelles bâties parisiennes étaient
   à la borne de 85 %. Avec cette règle, les deux termes du résiduel en surface
   habitable, les coûts recalés et la valorisation du non-résidentiel, Paris
-  ressort à 75,8 % (5,6 % des parcelles bâties à la borne) ; aucune commune
+  ressort à 75,4 % (3,6 % des parcelles bâties à la borne) ; aucune commune
   n'a plus de la moitié de ses parcelles bâties au plafond (Neuilly-sur-Seine
-  en a le plus, 25,3 %). La fourchette 40–65 % est un repère métropolitain,
+  en a le plus, 19,0 %). La fourchette 40–65 % est un repère métropolitain,
   pas un test par commune : les communes limitrophes de Paris se situent
   naturellement entre 65 et 75 %.
   La part avant bornage est conservée (colonne `land_share_raw`) pour publier
@@ -252,9 +253,9 @@ export CSV seul : `run(..., make_report=False)`.
   associatifs et les autres exonérations temporaires (deux ans du neuf privé,
   délibérations locales) absorbent encore une part du produit actuel **et**
   paient la LVT simulée.
-- **Coûts de construction et ratio habitable ÷ brut.** Hors Paris, petite
-  couronne et territoires lyonnais, les coûts restent des valeurs pilotes non
-  calées. Le maillon le moins sourcé est le rapport surface habitable ÷ vraie
+- **Coûts de construction et ratio habitable ÷ brut.** Grenoble, Annemasse,
+  Roubaix, Cahors, Figeac, Sète et La Rochelle gardent des valeurs pilotes non
+  calées, et un seul coût pour les maisons et les appartements. Le maillon le moins sourcé est le rapport surface habitable ÷ vraie
   surface brute sous-jacent aux coûts (0,71 / 0,82) : ±0,05 déplace la valeur
   bâti d'environ ±7 %. Le coût des maisons est plus incertain autour de Lyon,
   où les maisons neuves de l'échantillon EPTB sont probablement plus sur
@@ -269,7 +270,7 @@ export CSV seul : `run(..., make_report=False)`.
   Sur une parcelle mixte, le plus grand bâtiment décide de la méthode.
 - Même agrégés (catégorie, quintile), les montants de la taxe *actuelle*
   restent indicatifs : seules les parts industrielle et professionnelle de
-  chaque commune sont calées sur le REI. La robustesse des agrégats vaut
+  chaque commune (sauf Englos) sont calées sur le REI. La robustesse des agrégats vaut
   d'abord pour le volet LVT, pas pour la base de départ.
 - DVF exclut Alsace-Moselle et Mayotte ; les bâtiments viennent de BD TOPO V3
   (emprise + attributs dérivés MAJIC, flag d'appariement fichiers fonciers

@@ -276,9 +276,10 @@ export default function SourcesPage() {
           <strong>EPTB du SDES</strong> (prix des terrains et du bâti des
           maisons individuelles), pour le repli national 2023
           (99&nbsp;€/m²) des terrains à bâtir sans comparables locaux DVF
-          suffisants et, dans son édition 2024 (Île-de-France, Rhône), pour
-          le coût de reconstruction des maisons à Paris, à Lyon et dans
-          leurs couronnes ; le <strong>bilan des logements aidés
+          suffisants et, dans son édition 2024 (Île-de-France, Rhône, Nord,
+          Finistère, Ain, Charente, Marne, Gers, Somme), pour le coût de
+          reconstruction des maisons à Paris, à Lyon, dans leurs couronnes
+          et dans les dix territoires ajoutés en décembre 2026 ; le <strong>bilan des logements aidés
           DHUP/SISAL</strong> pour le coût des autres bâtiments sur ces
           mêmes territoires. Ces valeurs sont des paramètres de
           configuration explicites, documentés dans{" "}

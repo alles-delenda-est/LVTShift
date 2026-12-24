@@ -1,4 +1,4 @@
-import type { BandCategoryRow, BandQuintileRow, Commune, SensitivityLeg } from "@/lib/types";
+import type { BandCategoryRow, BandQuintileRow, Commune, QuintileRow, SensitivityLeg } from "@/lib/types";
 import { shiftedPct } from "@/lib/shift";
 import { listFr, signedPct } from "@/lib/format";
 
@@ -24,6 +24,8 @@ export interface LegCounts {
   blocksAnalysable: number;
   /** Large blocks of 5+ dwellings, where most flats are, paying less. */
   blocksPayLess: number;
+  /** Territories with an income split, each split counted once
+   *  (see repeatedIncomeSplits). */
   poorestAnalysable: number;
   poorestPayLess: number;
   /** Territories where the poorest fifth's total change is below the richest fifth's. */
@@ -65,6 +67,9 @@ export interface ImpactSummary extends LegCounts {
   /** The territories behind the gap between `poorestAnalysable` and
    *  `poorestBelowRichestBoth`. */
   poorestExceptions: PoorestException[];
+  /** Names of the territories left out of the income counts because their
+   *  split repeats that of a commune already counted. */
+  repeatedIncomeSplits: string[];
 }
 
 interface Inputs {
@@ -113,6 +118,40 @@ function legInputs(c: Commune, leg: SensitivityLeg): Inputs {
   };
 }
 
+function incomeRows(c: Commune): QuintileRow[] | null | undefined {
+  return c.kind === "territory" ? c.by_income_quintile_within : c.by_income_quintile;
+}
+
+/**
+ * Territories whose income split is the very split of one of their published
+ * members: only that member has enough neighbourhoods to be split by income
+ * (Brest in Brest métropole), so counting both would count the same homes
+ * twice. Partial overlaps (Lille and its first ring) are different splits and
+ * both count. Keys of the territories to leave out of the income counts.
+ */
+export function repeatedIncomeSplits(communes: Commune[]): Set<string> {
+  const byKey = new Map(communes.map((c) => [c.commune_key, c]));
+  const repeated = new Set<string>();
+  for (const t of communes) {
+    if (t.kind !== "territory" || !incomeRows(t)?.length) continue;
+    const same = (t.members ?? []).some((m) => {
+      const member = byKey.get(m.commune_key);
+      const rows = member && member !== t ? incomeRows(member) : null;
+      return (
+        !!rows?.length &&
+        incomeRows(t)!.every((r) => {
+          const o = rows.find((x) => x.quintile === r.quintile);
+          return o != null && o.parcels === r.parcels && o.total_change_pct === r.total_change_pct;
+        })
+      );
+    });
+    if (same) repeated.add(t.commune_key);
+  }
+  return repeated;
+}
+
+const withoutIncome = (i: Inputs): Inputs => ({ ...i, q1: null, q5: null, q1Household: null });
+
 function count(inputs: Inputs[]): LegCounts {
   const analysable = inputs.filter((i) => i.q1 != null && i.q5 != null);
   const withSmall = inputs.filter((i) => i.small != null);
@@ -140,14 +179,16 @@ export function impactSummary(communes: Commune[]): ImpactSummary {
     const s = shiftedPct(c.headline.net_pct_of_levy, c.headline.gross_pct_of_levy);
     if (s != null) shifts.push(s);
   }
-  const central = communes.map(centralInputs);
+  const repeated = repeatedIncomeSplits(communes);
+  const once = (c: Commune, i: Inputs) => (repeated.has(c.commune_key) ? withoutIncome(i) : i);
+  const central = communes.map((c) => once(c, centralInputs(c)));
   const houses = central.map((i) => i.house).filter((v): v is number => v != null);
 
   // A territory without the variant, or whose variant lacks quintiles the
   // central case has, would give the two counts different denominators.
   const legs = communes.map((c) => c.baseline_sensitivity?.low ?? null);
   const alt = legs.every((l) => l != null)
-    ? communes.map((c, k) => legInputs(c, legs[k]!))
+    ? communes.map((c, k) => once(c, legInputs(c, legs[k]!)))
     : null;
   const comparable =
     alt != null &&
@@ -176,11 +217,12 @@ export function impactSummary(communes: Commune[]): ImpactSummary {
       ? central.filter((i, k) => below(i) && below(alt![k])).length
       : central.filter(below).length,
     poorestExceptions: exceptions,
+    repeatedIncomeSplits: communes.filter((c) => repeated.has(c.commune_key)).map((c) => c.name),
   };
 }
 
 const fifths = (p: FifthsPair) =>
-  `les plus modestes ${signedPct(p.poorest)}, les plus aisés ${signedPct(p.richest)}`;
+  `quartiers les plus modestes ${signedPct(p.poorest)}, les plus aisés ${signedPct(p.richest)}`;
 const doesWorse = (p: FifthsPair) => !(p.poorest < p.richest);
 
 /** The protections page's sentences on the poorest fifth, or "" when no
@@ -192,8 +234,8 @@ export function poorestSentence(s: ImpactSummary): string {
   const both = s.alt != null;
   const names = s.poorestExceptions.map((e) => e.name);
   const out = [
-    `Pris dans leur ensemble, les ménages les plus modestes s'en sortent mieux que les plus ` +
-      `aisés dans ${s.poorestBelowRichestBoth} des ${n} territoires où le modèle peut le mesurer` +
+    `Pris dans leur ensemble, les logements des quartiers les plus modestes s'en sortent mieux ` +
+      `que ceux des quartiers les plus aisés dans ${s.poorestBelowRichestBoth} des ${n} territoires où le modèle peut le mesurer` +
       (both ? ", dans le cas central comme dans la variante locale sur la taxe actuelle" : "") +
       (names.length ? ` (${names.length > 1 ? "exceptions" : "exception"} : ${listFr(names)})` : "") +
       ".",
@@ -205,7 +247,7 @@ export function poorestSentence(s: ImpactSummary): string {
   if (rises > 0 && s.poorestRiseHouseholdFalls === rises) {
     out.push(
       `${rises > 1 ? `Dans les ${rises} territoires où il ne baisse pas` : "Là où il ne baisse pas"} ` +
-        `dans le cas central, le ménage type du cinquième le plus modeste paie tout de même moins : ` +
+        `dans le cas central, le ménage type des quartiers les plus modestes paie tout de même moins : ` +
         `l'impôt augmente pour moins de la moitié de ces logements.`,
     );
   }
@@ -223,7 +265,7 @@ export function exceptionNote(exceptions: PoorestException[]): string[] | null {
   if (exceptions.length > 1) {
     return [
       `Exceptions : ${exceptions.map((e) => e.name).join(", ")}.`,
-      "Dans ces territoires, les plus modestes ne s’en sortent pas mieux que les plus aisés dans au moins une hypothèse.",
+      "Dans ces territoires, les quartiers les plus modestes ne s’en sortent pas mieux que les plus aisés dans au moins une hypothèse.",
     ];
   }
   const e = exceptions[0];
@@ -243,7 +285,7 @@ export function exceptionNote(exceptions: PoorestException[]): string[] | null {
   });
   return [
     `Exception : ${e.name}, ${failLabel} : ${fifths(failing)}.`,
-    `${okLabel}, l’écart y est de ${gap} point${Number(gap.replace(",", ".")) >= 2 ? "s" : ""} en faveur des plus modestes.`,
+    `${okLabel}, l’écart y est de ${gap} point${Number(gap.replace(",", ".")) >= 2 ? "s" : ""} en faveur des quartiers les plus modestes.`,
   ];
 }
 
@@ -265,7 +307,9 @@ export interface QuintileGap {
  */
 export function quintileGaps(communes: Commune[]): QuintileGap[] {
   const rows: QuintileGap[] = [];
+  const repeated = repeatedIncomeSplits(communes);
   for (const c of communes) {
+    if (repeated.has(c.commune_key)) continue;
     const { q1, q5 } = centralInputs(c);
     if (q1 != null && q5 != null) {
       rows.push({ commune_key: c.commune_key, name: c.name, poorest: q1, richest: q5 });
@@ -316,9 +360,14 @@ export function bothPayLessNote(communes: Commune[], gaps: QuintileGap[]): strin
   const housesRise = both.some((g) => (total(byKey.get(g.commune_key), "Single Family Residential") ?? 0) > 0);
   const list = (xs: string[], conj: string) =>
     xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${conj} ${xs[xs.length - 1]}`;
-  const where = list(both.map((g) => place(g.name)), "et");
+  // a ring's groups cover only the communes large enough to be split by income
+  const scope = (g: QuintileGap) =>
+    byKey.get(g.commune_key)?.kind === "territory"
+      ? " (pour les communes assez grandes pour être découpées par revenu)"
+      : "";
+  const where = list(both.map((g) => place(g.name) + scope(g)), "et");
   return (
-    `${where.charAt(0).toUpperCase()}${where.slice(1)}, les ménages modestes comme aisés ` +
+    `${where.charAt(0).toUpperCase()}${where.slice(1)}, les logements des quartiers les plus modestes comme des plus aisés ` +
     `paient moins au total. À recettes égales, ` +
     `la hausse porte hors des ménages sur le terrain constructible laissé vide` +
     (multiples.length ? ` (impôt ${multiples.join(", ")})` : "") +

@@ -558,12 +558,16 @@ claims were wrong. Its point that the CFE proxy undercounts was right, and the
   professional shares together exceed 75 %, both are scaled down to 75 %, because
   the national scale can overshoot in business-heavy communes (Rungis 77 %,
   Marcy-l'Étoile 84 %, Vaujours 93 %).
-- **Fallback.** Missing or malformed REI data fall back to plain floor area,
-  with a note. All 188 modelled communes are calibrated.
+- **Fallback.** Missing or malformed REI data, or an impossible split, fall back
+  to plain floor area, with a note. As of 24 December 2026, 220 of the 221
+  published communes are calibrated. The exception is Englos (Lille's inner
+  ring): after the national factor of 2.5, our estimate for business premises
+  would reach 131 % of the base (about 52 % before it). A share above 100 % is
+  rejected, not capped.
 - **Published.** The method, the targets and the achieved shares are in each
   payload's provenance (`current_tax_baseline`). `run_commune.py --baseline
   floor` reproduces the old floor-area baseline as a sensitivity.
-- **Alternative computed alongside.** Every run also shares today's tax a
+- **Alternative computed alongside.** Every calibrated run also shares today's tax a
   second time with the professional target at the local share implied by the
   2017 taxe d'habitation, 1 − 0.5 × `J11`/`E11` (REI 2017) − 2 × the industrial
   share (`ingest.fetch_th2017_housing_share`; the raw proxy, × 1.0, where the
@@ -882,7 +886,9 @@ reform every unexempt parcel's bill scales by one factor, which any row of
 houses gave away, and with the published levy that factor yielded the euro
 tax on exempt social housing, one landlord's or one parcel's in some
 communes (security review, 2026-11-11). The steps are published only where the
-run kept the tax groups (the calibrated baseline, every published commune);
+run kept the tax groups (the calibrated baseline, every published commune except
+Englos: in the Lille ring, the property categories found in Englos therefore have
+no steps, which the site says);
 on the plain floor-area baseline it would re-weight shops and industry too.
 The exponent is in each payload's provenance (`rent_price_elasticity`).
 
@@ -927,8 +933,11 @@ frozen in `territories.py`) — are **not** a metropolitan tax. Each member is r
 its own REI produit and held revenue-neutral on its own (`run_territory.py`, one
 process per commune); `export_web.build_territory_payload` then pools the
 per-parcel results into aggregates. The sensitivity band is re-solved commune by
-commune, each on its own levy, before pooling; income quintiles
-are ranked across the whole ring. A member that fails is listed in the payload's
+commune, each on its own levy, before pooling. Income quintiles
+are published under two rankings: across the whole ring (`by_income_quintile`) and
+within each commune (`by_income_quintile_within`, communes too small left out). The
+results page names the ranking on each table and chart; the home page, the
+exemptions page and the table on today's tax use the second. A member that fails is listed in the payload's
 `coverage`, never imputed. Montreuil, Villeurbanne, Lille and Brest appear both alone and in
 their ring; the site's panel totals count them once.
 
@@ -978,8 +987,8 @@ dwellings, so a 200-flat block counts 200 times) and, for reference, the plain
 **parcel median**. The site draws the total as the bar and the household as a
 marker. The parcel median misleads where poorer areas mix many small houses
 with a few large blocks: in Villeurbanne the poorest fifth's median parcel pays
-+17.9 % and the group as a whole +0.2 %, while its typical household pays
-−24.0 % (central baseline), because the large blocks, where most of its
++17.7 % and the group as a whole +0.1 %, while its typical household pays
+−23.9 % (central baseline), because the large blocks, where most of its
 households live, gain the most.
 Dwellings come from BD TOPO `nombre_de_logements` (area-shared across parcels);
 residential parcels without a count are imputed (a house = 1; flats = gross floor
@@ -1264,34 +1273,40 @@ valued like built land of its IRIS and zone, open space as natural land,
 business land at the business-land ratio (§3.4, *Building-less urban land*),
 with the BD TOPO cross-check; AU land valued against its IRIS's same-use fabric
 net of roads (PR #84); house-scale plots beyond 5,000 m², built or vacant,
-valued as subdivision sites (PR #85, 25 November: every territory re-run).
+valued as subdivision sites (PR #85, 25 November: every territory re-run). The eleven original communes shown individually
+(Grenoble to Lyon in the table) were run again on 23 December 2026 with the same
+model, because the copy of the source data used in November was not kept:
+differences of at most 1.7 points for an income group (group total and typical
+household) and 3.8 points for a category other than vacant land, with no change
+of sign. The ten territories added in December (Lille to Équennes-Éramecourt)
+were run again the same day with sourced construction costs (§4).
 Same columns as above, payloads published since:
 
 | | Shift, % of levy | Houses | 2–4 | 5+ | Commercial | Q1 / Q5 totals |
 |---|---|---|---|---|---|---|
-| Grenoble | 40.2 | +71.4 | +25.7 | −29.9 | +24.5 | −49.2 / −0.4 |
-| Annemasse | 36.3 | +104.1 | +13.5 | −34.5 | +13.2 | −19.6 / −14.3 |
-| Villeurbanne | 32.6 | +62.1 | +27.6 | −26.3 | +58.9 | +0.2 / −4.6 |
-| Roubaix | 39.5 | −23.0 | −28.4 | −41.9 | −22.6 | −32.7 / +49.1 |
-| Cahors | 38.5 | +5.4 | −16.7 | −39.3 | −37.9 | — / — |
+| Grenoble | 40.2 | +71.4 | +25.7 | −29.9 | +24.8 | −49.1 / −0.4 |
+| Annemasse | 36.3 | +103.9 | +13.5 | −34.5 | +13.2 | −19.6 / −14.4 |
+| Villeurbanne | 32.6 | +61.7 | +27.5 | −26.4 | +57.9 | +0.1 / −4.8 |
+| Roubaix | 39.6 | −23.8 | −29.2 | −42.5 | −20.9 | −33.3 / +48.5 |
+| Cahors | 38.6 | +5.4 | −16.6 | −39.5 | −38.1 | — / — |
 | Montreuil | 33.6 | +49.9 | +22.5 | −31.3 | +33.1 | −10.5 / +11.4 |
-| Figeac | 38.2 | −5.6 | −28.7 | −54.6 | −31.2 | — / — |
-| Sète | 33.8 | +37.7 | +0.1 | −37.6 | +34.4 | −22.1 / +4.9 |
-| La Rochelle | 36.4 | −2.2 | −16.6 | −37.2 | −1.3 | −9.3 / −0.6 |
-| Paris | 23.2 | +117.0 | +35.7 | −14.7 | +67.3 | −25.3 / +6.3 |
-| Lyon | 28.3 | +74.3 | +22.7 | −16.0 | +11.8 | −17.1 / +9.1 |
+| Figeac | 38.2 | −5.4 | −28.4 | −54.3 | −31.1 | — / — |
+| Sète | 33.7 | +38.0 | +0.4 | −37.5 | +33.3 | −21.9 / +5.1 |
+| La Rochelle | 36.4 | −2.2 | −16.5 | −37.2 | −1.7 | −9.3 / −0.6 |
+| Paris | 23.3 | +117.9 | +35.8 | −14.8 | +67.1 | −25.3 / +6.3 |
+| Lyon | 28.3 | +74.2 | +22.7 | −16.2 | +11.6 | −17.1 / +9.1 |
 | Paris extra-muros (petite couronne) | 35.1 | +40.2 | +12.8 | −35.5 | +28.4 | −7.9 / +2.1 |
 | Lyon extra-muros (Métropole hors Lyon) | 38.3 | +39.9 | 0.0 | −39.8 | −27.8 | −5.5 / −1.1 |
-| Lille | 37.2 | −7.6 | −20.8 | −20.7 | −75.8 | −2.7 / +6.7 |
-| Lille et première couronne (19 communes) | 38.0 | +11.7 | −12.9 | −27.5 | −63.0 | +2.6 / +8.9 |
-| Brest | 36.9 | +23.2 | −1.2 | −31.9 | −16.6 | −11.5 / +16.4 |
-| Brest et Brest métropole (8 communes) | 38.7 | −2.3 | −14.5 | −36.4 | −38.9 | −11.5 / +16.4 |
-| Bourg-en-Bresse *(2024 REI)* | 37.9 | +71.3 | +8.3 | −34.4 | +12.3 | +14.1 / +2.3 |
-| Angoulême | 38.9 | +7.2 | −21.2 | −53.2 | +2.9 | −12.1 / +11.6 |
-| Épernay | 39.2 | +43.4 | +0.5 | −44.2 | −20.7 | +12.1 / +25.9 |
-| Marboz *(2024 REI)* | 36.9 | +29.4 | −3.8 | −16.9 | −75.3 | — / — |
-| Gimont | 53.7 | −35.8 | −59.3 | −56.7 | −69.8 | — / — |
-| Équennes-Éramecourt *(8 DVF sales)* | 38.0 | −17.0 | — | — | — | — / — |
+| Lille | 37.2 | −8.6 | −21.1 | −20.0 | −75.4 | −3.2 / +7.6 |
+| Lille et première couronne (19 communes) | 38.0 | +10.9 | −13.2 | −27.1 | −62.3 | +2.2 / +9.4 |
+| Brest | 37.2 | +21.6 | −1.4 | −28.7 | −14.3 | −15.8 / +21.4 |
+| Brest et Brest métropole (8 communes) | 39.1 | −4.9 | −15.6 | −35.4 | −33.8 | −15.8 / +21.4 |
+| Bourg-en-Bresse *(2024 REI)* | 37.4 | +62.7 | +9.5 | −33.2 | +12.5 | +14.0 / +0.7 |
+| Angoulême | 38.9 | +6.9 | −21.3 | −52.8 | +4.1 | −11.8 / +11.3 |
+| Épernay | 39.2 | +41.5 | −0.3 | −44.5 | −19.5 | +11.6 / +21.9 |
+| Marboz *(2024 REI)* | 36.8 | +29.7 | −3.5 | −16.7 | −75.2 | — / — |
+| Gimont | 53.8 | −35.9 | −59.3 | −54.8 | −69.9 | — / — |
+| Équennes-Éramecourt *(8 DVF sales)* | 37.9 | −17.5 | — | — | — | — / — |
 
 - **The correction runs both ways.** Vacant land's share of the levy falls
   where building-plot sales had priced it above built land (Grenoble
@@ -1302,8 +1317,9 @@ Same columns as above, payloads published since:
   2026):** large blocks pay less in all 22 territories that have them
   (Équennes-Éramecourt has none); houses pay more in 16 of 23 territories under
   the central case (18 under the local variant); the poorest fifth fares better
-  than the richest in 16 of the 18 with income groups (exceptions: Villeurbanne
-  +0.2 % vs −4.6 %, and Bourg-en-Bresse +14.1 % vs +2.3 %). For Ain communes
+  than the richest in 15 of the 17 with income groups (Brest
+  counted once, its métropole's split being the city's own; exceptions: Villeurbanne
+  +0.1 % vs −4.8 %, and Bourg-en-Bresse +14.0 % vs +0.7 %). For Ain communes
   whose 2025 REI is not yet published on OFGL (Bourg-en-Bresse, Marboz), the
   baseline and unbuilt-tax loaders fall back to 2024.
 - **Moved most:** Grenoble's richest fifth (−9.0 → −0.4 %) and La Rochelle's
@@ -1311,8 +1327,7 @@ Same columns as above, payloads published since:
   ring (Cahors +7.3 → +5.4 %, Figeac −3.5 → −5.6 %, La Rochelle
   −0.7 → −2.2 %, Lyon ring +44.0 → +39.9 %) as large vacant sites take more of
   the levy; small 2–4-dwelling buildings in the Lyon ring return to break-even
-  (0.0 % central, −1.1 % local variant), so they pay strictly less in 4
-  territories under the central case (5 under the local variant).
+  (0.0 % central, −1.1 % local variant).
 
 **Policy finding.** In the Lyon chemical and industrial corridor, the LVT
 shifts tax from industry to households under the central baseline (industrial
@@ -1363,7 +1378,11 @@ published file (CI test).
   BT01 (`docs/research/construction-costs-2025.md`): **Paris 2650** (plausible
   range 2350–3100), **inner ring 2400** (Montreuil and all of 92/93/94;
   2150–2700), **Lyon and Villeurbanne 2000** (1750–2300), **Métropole ring 1850**
-  (1600–2100). The other panel communes keep pilot values on the SDES house-cost
+  (1600–2100). The ten territories added in December 2026 follow the same method
+  (`docs/research/new-territory-costs-2026-12.md`): **Lille 1950**, its first ring
+  1850, **Brest 2100**, the rest of its métropole 2000, Bourg-en-Bresse,
+  Angoulême, Épernay and Marboz 1650, Gimont 1600, Équennes-Éramecourt 1750.
+  The other panel communes keep pilot values on the SDES house-cost
   (EPTB) gradient: Grenoble/Annemasse 1900, Sète/La Rochelle 1850, Roubaix 1750,
   Cahors 1650, Figeac 1600. (Earlier pilots: Paris 2300, inner ring 2150, Lyon
   and both Lyon areas 1950.)
@@ -1383,7 +1402,10 @@ published file (CI test).
   Lyon, the opposite of the collective-housing gradient: EPTB's Île-de-France
   sample is mostly outer-département catalogue houses, while Rhône new builds
   are probably more bespoke (unverified). The Lyon figures deserve more caution;
-  a cautious alternative for the Lyon ring is about 2080. The other panel
+  a cautious alternative for the Lyon ring is about 2080. For the ten December territories the
+  same steps start from their département's EPTB figure: Lille 2100, its ring
+  1950, Brest 2400, its ring 2250, Bourg-en-Bresse and Marboz 2050, Angoulême
+  1750, Épernay 1900, Gimont 1850, Équennes-Éramecourt 1800. The other panel
   communes keep their one cost (`house_cost_eur_m2` = None), as their pilots are
   already on the EPTB gradient. The maintained-stock trigger q keeps the commune
   cost (§3.1).
@@ -1479,7 +1501,7 @@ published file (CI test).
 - **Top-down land share** — total land ÷ total built real-estate value should sit
   near INSEE's national balance sheet (44–51 % land at end-2023). Cahors came to ~53 % after
   the DPE construction-year fix (it was a degenerate 85 % before — see §6) and
-  is at 38.0 % with the per-type non-residential valuation. The 40–65 % range
+  is at 38.1 % with the per-type non-residential valuation. The 40–65 % range
   is a metro-wide reference, not a per-commune test (§3.7).
 - **Sign checks** — agricultural/natural land, outside the reform, bears none of
   the levy (1.1 % in Cahors before it was excluded); under-used constructible land pays *more* (the LVT
@@ -1505,9 +1527,9 @@ Ranked by how much they move published (category/quintile) results.
      of the professional base nationally (8.6 % against the Cour des comptes'
      22 %). The published alternative is local: the business share implied by
      the 2017 taxe d'habitation (§3.5). It is higher than the central case in
-     the cities, so households pay more: Paris's poorest fifth goes from −21.4
-     to −10.6 %, Lyon's from −16.6 to −5.8 %, and Paris commercial bills from
-     +58.0 % to +7.2 % (median change; §3.7). The reform's new bills are the
+     the cities, so households pay more: Paris's poorest fifth goes from −25.3
+     to −15.2 %, Lyon's from −17.1 to −6.5 %, and Paris commercial bills from
+     +67.1 % to +13.0 % (median change; §3.7). The reform's new bills are the
      same in both cases; only the starting point moves. The undercount is
      not uniform: it is larger where many premises are vacant or occupied by
      public bodies and associations, as in Paris.
@@ -1579,8 +1601,8 @@ Ranked by how much they move published (category/quintile) results.
    (mitigated for pre-1948 stock, which hits the depreciation floor regardless).
    A clear improvement over the prior degenerate baseline, but a documented
    generalisation.
-4. **Construction costs and the area basis.** Costs for Paris, the inner ring and
-   the Lyon areas are calibrated, with published plausible ranges (§4); social
+4. **Construction costs and the area basis.** Costs for Paris, the inner ring,
+   the Lyon areas and the ten territories added in December 2026 are calibrated, with published plausible ranges (§4); social
    housing is a proxy for the private stock and will understate prime or
    listed buildings. Houses there have their own EPTB-based cost, whose
    least-sourced step is the finishing uplift (each ±4 points moves it ±4 %) and
@@ -1588,8 +1610,8 @@ Ranked by how much they move published (category/quintile) results.
    stock. The main remaining uncertainty is `cost_net_to_gross`
    (habitable ÷ true gross area), the least-sourced link: ±0.05 moves building
    value by about ±7 %, and that flows into the land residual. The measured
-   `net_to_gross` sets euro levels only. The other panel communes keep
-   uncalibrated pilot costs. Non-residential costs are ratios to the housing
+   `net_to_gross` sets euro levels only. Grenoble, Annemasse, Roubaix, Cahors,
+   Figeac, Sète and La Rochelle keep uncalibrated pilot costs. Non-residential costs are ratios to the housing
    cost from one commercial guide (item 7). BD TOPO storey miscounts are the main source of
    parcel-level scatter in floor area; where the count is missing it is imputed
    by building type (§3.1), a judgement tested on six communes, and the 3.5 m
@@ -1598,7 +1620,7 @@ Ranked by how much they move published (category/quintile) results.
    an assumption, not a result, and the parcel-level variation in building value is
    erased. Before the maintained-stock rule this was Paris (95.5 % at the bound),
    Lyon and 53 other communes. No commune now has more than half its built parcels
-   at a bound; Neuilly-sur-Seine has the most at the cap (25.3 %), Paris 5.6 %
+   at a bound; Neuilly-sur-Seine has the most at the cap (19.0 %), Paris 3.6 %
    (§3.7). The preflight `land_share_clip` check flags it. The effective-age cap
    (30 years) and ramp (q 1.2–2.5) are judgement calls; publishing a sensitivity
    on them is open (THEORY.md).

@@ -300,7 +300,7 @@ export default function MethodologiePage() {
             l&apos;on ne peut guère construire au-delà de l&apos;existant, seule
             une cour autour du bâtiment compte. Le sol passe ainsi des
             immeubles denses aux parcelles peu bâties : à Villeurbanne, les
-            maisons paient au total +129&nbsp;%, les grands immeubles
+            maisons paient au total +128&nbsp;%, les grands immeubles
             &minus;23&nbsp;%. Deux éléments reflètent encore l&apos;usage
             actuel : le total foncier de chaque quartier, tiré des prix de
             marché de ce qui y est bâti, et le prix du sol des entrepôts et
@@ -955,7 +955,12 @@ export default function MethodologiePage() {
               déplace donc davantage la charge des entreprises vers les
               ménages. Dans le couloir chimique et industriel lyonnais, dans le
               cas central, elle fait baisser l&apos;impôt de l&apos;industrie
-              et monter celui des ménages.
+              et monter celui des ménages. Une seule commune fait exception à
+              ce calage : Englos, dans la couronne de Lille. Après la
+              multiplication par 2,5, les locaux professionnels y
+              représenteraient plus de 100&nbsp;% de la taxe ; elle y est donc
+              répartie selon la seule surface de plancher, sans distinguer les
+              groupes.
             </p>
             <p className="font-body text-sm text-encre leading-relaxed mb-3">
               <strong>
@@ -969,12 +974,12 @@ export default function MethodologiePage() {
               commune, la taxe d&apos;habitation de 2017, qui portait encore sur
               tous les logements occupés. Dans les grandes villes, elle est le
               plus souvent plus élevée que dans le cas central, et les ménages
-              paient donc davantage. Pour le cinquième le plus modeste, l&apos;effet
+              paient donc davantage. Pour les quartiers les plus modestes, l&apos;effet
               de la réforme est de {signedPct(parisPoorest.central)} à Paris dans
               le cas central et de {signedPct(parisPoorest.local)} dans la
               variante locale ; à Lyon, de {signedPct(lyonPoorest.central)} et de{" "}
               {signedPct(lyonPoorest.local)}. Dans les deux cas,
-              le cinquième le plus aisé paie le plus. Les nouvelles cotisations
+              les quartiers les plus aisés paient le plus. Les nouvelles cotisations
               sont les mêmes : seul le point de départ change. Seuls les
               Fichiers fonciers, qui donnent la valeur réelle de chaque local,
               trancheraient. La page de résultats présente les deux colonnes
@@ -1035,8 +1040,18 @@ export default function MethodologiePage() {
               Chaque commune est résolue séparément, à recettes constantes sur son
               propre produit, puis les résultats sont agrégés ; la bande de
               sensibilité est elle aussi recalculée commune par commune. Les
-              quintiles de revenu y sont classés à l&apos;échelle de toute la
-              couronne. Montreuil, Villeurbanne, Lille et Brest figurent à la
+              quintiles de revenu y sont présentés selon deux classements. Le
+              premier range les quartiers de toute la couronne ensemble : il
+              mêle l&apos;effet de la réforme et les écarts entre communes
+              riches et pauvres, puisque chacune garde son propre produit. Le
+              second les range à l&apos;intérieur de chaque commune, là où
+              l&apos;impôt est réparti, puis regroupe les résultats ; il laisse
+              de côté les communes trop petites pour former cinq groupes. Les
+              deux peuvent donner des résultats différents, voire de signe
+              contraire : sur la page de résultats, chaque tableau et graphique
+              indique le sien. La page d&apos;accueil, la page sur les
+              exonérations et protections et le tableau sur l&apos;incertitude de
+              la taxe actuelle utilisent le second. Montreuil, Villeurbanne, Lille et Brest figurent à la
               fois seules et dans leur couronne ; les totaux du panel ne les comptent qu&apos;une
               fois.
             </p>
@@ -1078,11 +1093,11 @@ export default function MethodologiePage() {
               le losange celle du ménage type : chaque parcelle y compte autant
               de fois qu&apos;elle a de logements. Une simple médiane par
               parcelle compterait un immeuble de 200 logements une seule fois,
-              comme une maison. À Villeurbanne, elle montrerait le quintile le
-              plus pauvre en forte hausse (+17,9&nbsp;%), alors que son ménage
-              type paie 24,0&nbsp;% de moins : les grands immeubles, où vivent la
-              plupart de ses ménages, sont les plus gagnants. Le groupe paie
-              pourtant 0,2&nbsp;% de plus au total, la hausse se concentrant sur
+              comme une maison. À Villeurbanne, elle montrerait les quartiers
+              les plus modestes en forte hausse (+17,7&nbsp;%), alors que leur ménage
+              type paie 23,9&nbsp;% de moins : les grands immeubles, où vivent la
+              plupart de leurs ménages, sont les plus gagnants. Le groupe paie
+              pourtant 0,1&nbsp;% de plus au total, la hausse se concentrant sur
               ses maisons et petits immeubles. Le nombre de logements vient
               de la BD TOPO de l&apos;IGN ; il est estimé pour 5 à 11&nbsp;% des
               parcelles résidentielles qui n&apos;en ont pas.
@@ -1129,7 +1144,11 @@ export default function MethodologiePage() {
               moins cher à reconstruire qu&apos;un appartement autour de
               Paris, mais plus cher autour de Lyon, où les maisons neuves de
               l&apos;enquête sont probablement plus souvent construites sur
-              mesure : les chiffres lyonnais sont les plus fragiles. Les
+              mesure : les chiffres lyonnais sont les plus fragiles. Les dix
+              territoires ajoutés en décembre 2026 (de Lille à
+              Équennes-Éramecourt) suivent la même méthode : par exemple
+              1&thinsp;950&thinsp;€/m² pour un appartement et 2&thinsp;100
+              pour une maison à Lille, 2&thinsp;100 et 2&thinsp;400 à Brest. Les
               autres communes du panel gardent un coût unique, aux valeurs
               pilotes (de 1&thinsp;600&thinsp;€/m² à Figeac à
               1&thinsp;900&thinsp;€/m² à Grenoble et Annemasse). Les prix

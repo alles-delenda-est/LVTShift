@@ -27,6 +27,8 @@ social_housing.py  social landlords' parcels, RPLS dwellings' exemption or QPV
 run_pipeline.py  orchestration; calls upstream model_full_building_abatement
                  (land only; model_split_rate_tax when a ratio is set) + export
 run_commune.py   live-data driver for one commune (python run_commune.py <key>)
+sales_counts.py  usable DVF sales per commune, from the run logs, for the site's
+                 "few sales" warning; rerun after new published runs
 charts_fr.py     euro-localised wrapper over the upstream report
 make_infographic.py  one-page comparison infographic across communes (FR labels)
 test_synthetic.py  end-to-end test through the real solver (offline)

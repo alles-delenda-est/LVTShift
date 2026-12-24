@@ -75,7 +75,8 @@ The pipeline is a value-decomposition chain, and the decisive discipline is that
   commune's official proportions (rebuilt from REI aggregates: the State's
   compensation for the 2021 industrial halving, and the CFE professional base
   scaled to the national total), then by floor area within each group; shops
-  below flats count as professional. Public property obviously exempt under
+  below flats count as professional. One commune, Englos, is shared by floor
+  area alone: its estimated professional share would exceed 100 %. Public property obviously exempt under
   CGI 1382-1° (DGFiP *personnes morales* files, conservative ownership rule) and
   farm buildings under CGI 1382 6° (BD TOPO agricultural use, greenhouses, sheds
   in farmland zones) bear nothing today and nothing under the LVT. Social
@@ -287,10 +288,12 @@ band, so error propagates visibly rather than silently.
 - **The house cost rests on a survey of new catalogue houses.** The finishing-work
   uplift is a judgement, and Lyon coming out dearer than the Paris ring is
   probably a sample effect (bespoke Rhône houses vs outer-IdF catalogue houses).
-  Panel communes outside the Paris and Lyon areas keep their single pilot costs.
-- **The 40–65 % band is a metro-wide reference, not a per-commune test.** 37
+  The ten territories added in December 2026 follow the same method; Grenoble,
+  Annemasse, Roubaix, Cahors, Figeac, Sète and La Rochelle keep single pilot costs.
+- **The 40–65 % band is a metro-wide reference, not a per-commune test.** 34
   communes now sit above it, nearly all contiguous to Paris (itself 75 %), where
-  Gemini judges 65–75 % normal; Cahors and Limeil-Brévannes are below. Neuilly (78 %) and
+  Gemini judges 65–75 % normal; 8 are below, five of them in the Brest métropole
+  (sourced costs of December 2026). Neuilly (78 %) and
   Fleurieu-sur-Saône (72 %) remain the ones to check.
 - **Maintained-stock parameters are judgement calls** (30-year cap, 1.2–2.5 ramp),
   informed by the literature but not estimated; a DPE condition signal would ground
