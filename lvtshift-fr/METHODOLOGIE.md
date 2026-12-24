@@ -629,14 +629,18 @@ le facteur 2,5 en découle.
   les parts industrielle et professionnelle dépassent ensemble 75 %, elles sont
   ramenées à 75 %, le facteur national pouvant déborder dans les communes très
   tertiaires ou industrielles (Rungis 77 %, Marcy-l'Étoile 84 %, Vaujours 93 %).
-- **Repli.** Si les données REI manquent ou sont malformées, la répartition
-  revient à la seule surface plancher, avec une note. Les 188 communes
-  modélisées sont toutes calées.
+- **Repli.** Si les données REI manquent, sont malformées ou donnent une
+  répartition impossible, la répartition revient à la seule surface plancher,
+  avec une note. Au 24 décembre 2026, 220 des 221 communes publiées sont calées.
+  L'exception est Englos (première couronne de Lille) : après le facteur
+  national de 2,5, notre estimation des locaux professionnels y atteindrait
+  131 % de la base (environ 52 % avant ce facteur). Une part supérieure à 100 %
+  est rejetée, non plafonnée.
 - **Publication.** La méthode, les parts cibles et les parts obtenues figurent
   dans la provenance de chaque fichier publié (`current_tax_baseline`).
   `run_commune.py --baseline floor` reproduit l'ancienne base à la surface
   plancher, en sensibilité.
-- **Variante calculée en parallèle.** Chaque calcul répartit une seconde fois
+- **Variante calculée en parallèle.** Chaque calcul calé répartit une seconde fois
   la taxe actuelle avec la cible professionnelle à la part locale qu'implique la
   taxe d'habitation de 2017, 1 − 0,5 × `J11`/`E11` (REI 2017) − 2 × la part
   industrielle (`ingest.fetch_th2017_housing_share` ; l'indicateur brut, × 1,0,
@@ -993,7 +997,9 @@ maisons révélait ; avec le produit publié, ce facteur donnait en euros
 l'impôt sur le logement social exonéré, celui d'un seul bailleur ou d'une
 seule parcelle dans certaines communes (revue de sécurité du 11 novembre
 2026). Les étapes ne sont publiées que là où les groupes de locaux ont été
-conservés (la base calibrée, toutes les communes publiées) ; sur la base de
+conservés (la base calibrée, toutes les communes publiées sauf Englos : dans la
+couronne de Lille, les catégories de bien présentes à Englos n'ont donc pas
+d'étapes, ce que le site signale) ; sur la base de
 la seule surface, elle déplacerait aussi l'impôt des commerces et de
 l'industrie. L'exposant figure dans la provenance de chaque fichier publié
 (`rent_price_elasticity`).
@@ -1043,8 +1049,11 @@ membre est résolue sur son propre produit REI et reste à recettes constantes
 (`run_territory.py`, un processus par commune) ; `export_web.build_territory_payload`
 agrège ensuite les résultats par parcelle. La bande de sensibilité est
 recalculée commune par commune, chacune sur son propre produit, avant
-agrégation ; les quintiles de revenu sont classés sur toute la
-couronne. Une commune en échec figure dans le champ `coverage`, jamais imputée.
+agrégation. Les quintiles de revenu sont publiés selon deux classements : sur
+toute la couronne (`by_income_quintile`) et au sein de chaque commune
+(`by_income_quintile_within`, communes trop petites exclues). La page de
+résultats indique lequel à chaque tableau et graphique ; l'accueil, la page sur les
+exonérations et protections et le tableau sur la taxe actuelle utilisent le second. Une commune en échec figure dans le champ `coverage`, jamais imputée.
 Montreuil, Villeurbanne, Lille et Brest apparaissent seules et dans leur couronne ; les totaux du
 panel sur le site ne les comptent qu'une fois.
 
@@ -1468,8 +1477,7 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   lyonnaise +44,0 → +39,9 %), les grands terrains nus prenant une plus grande
   part de l'impôt ; les petits immeubles de 2 à 4 logements de la couronne
   lyonnaise reviennent à l'équilibre (0,0 % en cas central, −1,1 % en variante
-  locale), soit strictement moins dans 4 territoires en cas central (5 en
-  variante locale).
+  locale).
 
 **Constat de politique publique.** Dans le couloir chimique et industriel
 lyonnais, la LVT déplace l'impôt de l'industrie vers les ménages dans le cas
@@ -1685,8 +1693,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      22 % pour la Cour des comptes). La variante publiée est locale : la part
      des entreprises qu'implique la taxe d'habitation de 2017 (§3.5). Elle
      dépasse le cas central dans les villes, et les ménages y paient donc plus :
-     le premier quintile parisien passe de −21,4 à −10,6 %, le lyonnais de −16,6
-     à −5,8 %, et les cotisations commerciales de Paris de +58,0 % à +7,2 %
+     le premier quintile parisien passe de −25,3 à −15,2 %, le lyonnais de −17,1
+     à −6,5 %, et les cotisations commerciales de Paris de +67,1 % à +13,0 %
      (variation médiane ; §3.7). Les nouvelles cotisations sont identiques dans
      les deux cas ; seul le point de départ bouge. Le sous-comptage n'est pas
      uniforme : il est plus fort là où beaucoup de locaux sont vacants ou
@@ -1789,7 +1797,7 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    bâti entre parcelles disparaît. Avant la règle du bâti entretenu, c'était le cas
    de Paris (95,5 % à la borne), de Lyon et de 53 autres communes. Aucune commune
    n'a désormais plus de la moitié de ses parcelles bâties à une borne ;
-   Neuilly-sur-Seine en a le plus au plafond (25,3 %), Paris 5,6 % (§3.7). Le
+   Neuilly-sur-Seine en a le plus au plafond (19,0 %), Paris 3,6 % (§3.7). Le
    contrôle `land_share_clip` du preflight le signale. Le plafond d'âge effectif (30 ans) et
    la rampe (q 1,2–2,5) sont des choix raisonnés ; publier une sensibilité sur ces
    paramètres reste à faire (THEORY.md).

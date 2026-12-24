@@ -235,11 +235,14 @@ export interface IncomeQuintileChartProps {
     low?: BandQuintileRow[] | null;
     high?: BandQuintileRow[] | null;
   };
+  /** Territories: how incomes are ranked, to tell the two charts apart. */
+  ranking?: string;
 }
 
 export default function IncomeQuintileChart({
   quintiles,
   band,
+  ranking,
 }: IncomeQuintileChartProps) {
   const [requestedMode, setRequestedMode] = useState<QuintileMode>("total");
   if (!quintiles) return <NullQuintileNote />;
@@ -270,7 +273,9 @@ export default function IncomeQuintileChart({
       : null;
 
   return (
-    <figure aria-label="Variation de l'impôt par quintile de revenu">
+    <figure
+      aria-label={`Variation de l'impôt par quintile de revenu${ranking ? `, ${ranking}` : ""}`}
+    >
       {hasHousehold && (
         <div
           role="group"
