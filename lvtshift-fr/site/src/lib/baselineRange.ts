@@ -64,7 +64,9 @@ export function baselineRangeRows(
     if (!c.has(q) && !l.has(q)) continue;
     rows.push({
       label: QUINTILE_LABELS[q],
-      sublabel: "variation totale du groupe",
+      sublabel: withinCommune
+        ? "variation totale, revenus classés dans chaque commune"
+        : "variation totale du groupe",
       central: c.get(q) ?? null,
       low: l.get(q) ?? null,
       format: "signed",

@@ -8,7 +8,7 @@
  * older payloads) are left out.
  */
 
-import type { CategoryRow, QuintileRow } from "./types";
+import type { CategoryRow, Commune, QuintileRow } from "./types";
 import { QUINTILE_LABELS } from "./baselineRange";
 
 export interface StepRow {
@@ -54,4 +54,35 @@ export function stepTable(
       });
   }
   return { categories, quintiles };
+}
+
+/**
+ * Ring pages: why property categories with a published total are absent from
+ * the table. A member whose tax split could not be estimated (its open tax
+ * data fail the model's plausibility check, so its tax is shared by floor
+ * area) blanks the steps of every category it has (export_web). Null when
+ * every member is calibrated, no category is missing, or a withheld category
+ * could be the reason instead.
+ */
+export function missingStepsNote(
+  c: Pick<Commune, "kind" | "by_category" | "coverage" | "provenance">,
+): string | null {
+  if (c.kind !== "territory") return null;
+  const members = c.coverage?.members_modeled;
+  const calibrated = c.provenance.current_tax_baseline?.members_calibrated;
+  if (members == null || calibrated == null || calibrated >= members) return null;
+  // a withheld row can blank every category for another reason (_steps_disclosable)
+  if (c.by_category.some((r) => r.total_change_pct == null && r.total_change_eur == null)) return null;
+  const published = c.by_category.filter((r) => r.total_change_pct != null);
+  const missing = published.filter((r) => steps(r) == null).length;
+  if (missing === 0) return null;
+  const n = members - calibrated;
+  const where = n > 1 ? `${n} des ${members} communes` : `une des ${members} communes`;
+  return (
+    `${missing > 1 ? `${missing} catégories de bien ne figurent` : "Une catégorie de bien ne figure"} pas dans ce tableau. ` +
+    `Dans ${where} de la couronne, les données fiscales ouvertes ne permettent pas d’estimer de façon fiable ` +
+    `la part des logements, des locaux professionnels et de l’industrie dans l’impôt actuel, dont ce calcul a besoin. ` +
+    `Les catégories présentes dans ${n > 1 ? "ces communes" : "cette commune"} ne sont donc pas décomposées ; ` +
+    `leur variation totale figure plus haut, dans « Impact par catégorie de bien ».`
+  );
 }

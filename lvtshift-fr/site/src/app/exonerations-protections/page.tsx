@@ -14,7 +14,10 @@ export default function ExonerationsProtectionsPage() {
   // computed from the published payloads, so the sentences follow the model
   const communes = loadIndex().communes.map((c) => loadCommune(c.commune_key));
   const landlords = socialSummarySentence(socialSummary(communes));
-  const poorest = poorestSentence(impactSummary(communes));
+  const sentence = poorestSentence(impactSummary(communes));
+  // rings publish two income rankings: say which one these counts use
+  const poorest =
+    sentence && `${sentence} Pour les couronnes, les revenus sont classés au sein de chaque commune.`;
   return (
     <PagerLayout
       eyebrow="Exonérations et protections"

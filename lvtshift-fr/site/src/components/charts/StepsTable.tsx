@@ -33,9 +33,11 @@ const value = (n: number, isTotal = false): React.CSSProperties => ({
 export interface StepsTableProps {
   byCategory: CategoryRow[];
   byQuintile: QuintileRow[] | null | undefined;
+  /** territories: byQuintile ranks incomes across the whole ring */
+  ringRanking?: boolean;
 }
 
-export default function StepsTable({ byCategory, byQuintile }: StepsTableProps) {
+export default function StepsTable({ byCategory, byQuintile, ringRanking = false }: StepsTableProps) {
   const t = stepTable(byCategory, byQuintile);
   if (!t.categories.length && !t.quintiles.length) {
     return (
@@ -148,7 +150,12 @@ export default function StepsTable({ byCategory, byQuintile }: StepsTableProps) 
         </thead>
         <tbody>
           {body(t.categories, "Par catégorie de bien")}
-          {body(t.quintiles, "Logements, par quintile de revenu")}
+          {body(
+            t.quintiles,
+            ringRanking
+              ? "Logements, par quintile de revenu — classement sur l’ensemble de la couronne"
+              : "Logements, par quintile de revenu",
+          )}
         </tbody>
       </table>
     </div>

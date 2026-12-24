@@ -97,7 +97,7 @@ test_synthetic.py  test bout-en-bout sur données synthétiques (passe ✅)
    annexes ; hors zone urbaine, seule une cour de 3 × la surface plancher prend
    ce prix. Les bureaux restent au résiduel, à leur propre coût.
 4. **Taxe actuelle** : produit TFPB communal réel (REI), calé commune par
-   commune sur sa répartition REI 2025 entre établissements industriels
+   commune (sauf Englos, répartie à la seule surface plancher) sur sa répartition REI 2025 entre établissements industriels
    (compensation WC75 ÷ taux 2020), locaux professionnels (base brute de CFE
    × 0,5 × 2,5) et logement, puis réparti à la surface plancher au sein de
    chaque groupe (usage BD TOPO). `--baseline floor` garde l'ancienne
@@ -233,9 +233,9 @@ export CSV seul : `run(..., make_report=False)`.
   reconstruction) : sans cela, 95,5 % des parcelles bâties parisiennes étaient
   à la borne de 85 %. Avec cette règle, les deux termes du résiduel en surface
   habitable, les coûts recalés et la valorisation du non-résidentiel, Paris
-  ressort à 75,8 % (5,6 % des parcelles bâties à la borne) ; aucune commune
+  ressort à 75,4 % (3,6 % des parcelles bâties à la borne) ; aucune commune
   n'a plus de la moitié de ses parcelles bâties au plafond (Neuilly-sur-Seine
-  en a le plus, 25,3 %). La fourchette 40–65 % est un repère métropolitain,
+  en a le plus, 19,0 %). La fourchette 40–65 % est un repère métropolitain,
   pas un test par commune : les communes limitrophes de Paris se situent
   naturellement entre 65 et 75 %.
   La part avant bornage est conservée (colonne `land_share_raw`) pour publier
@@ -269,7 +269,7 @@ export CSV seul : `run(..., make_report=False)`.
   Sur une parcelle mixte, le plus grand bâtiment décide de la méthode.
 - Même agrégés (catégorie, quintile), les montants de la taxe *actuelle*
   restent indicatifs : seules les parts industrielle et professionnelle de
-  chaque commune sont calées sur le REI. La robustesse des agrégats vaut
+  chaque commune (sauf Englos) sont calées sur le REI. La robustesse des agrégats vaut
   d'abord pour le volet LVT, pas pour la base de départ.
 - DVF exclut Alsace-Moselle et Mayotte ; les bâtiments viennent de BD TOPO V3
   (emprise + attributs dérivés MAJIC, flag d'appariement fichiers fonciers
