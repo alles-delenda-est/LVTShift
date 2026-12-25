@@ -1436,11 +1436,16 @@ cheap industrial land set against today's capital-heavy tax base.
 group of fewer than 11 parcels (`export_web.MIN_GROUP_PARCELS`) is merged with a
 neighbour: a building-share band with its smaller adjacent band, a property
 category with "Other". Blanking alone would not do, since the commune total
-minus the other groups would rebuild it. A group still too small (an income
+minus the other groups would rebuild it. A building-share band is also merged
+when one parcel carries more than a tenth of its value, of its change or of its
+tax, today or under the reform, and the band of building-less parcels when the
+Vacant Land total is withheld, since the two hold almost the same parcels: it
+must then hold at least 11 others (December 2026). A group still too small (an income
 fifth, "Other", a very small commune) keeps its count but none of its figures; a fifth in which one building holds more than a tenth of the dwellings,
 or with fewer than 11 parcels holding dwellings, publishes no household figures. Bucket values in euros are rounded to the
 thousand. `assert_aggregate_only` enforces these rules on export and on every
-published file (CI test).
+published file (CI test), except the one-tenth rules, which need the parcels
+and apply on export only.
 
 ## 4. Key parameters and assumptions
 

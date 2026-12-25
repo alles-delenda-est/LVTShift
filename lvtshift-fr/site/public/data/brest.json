@@ -572,20 +572,12 @@
       "share_of_gross_change_pct": 9.3
     },
     {
-      "bucket": "lt10",
-      "label": "Très sous-bâti (<10 %)",
-      "parcels": 438,
-      "value_eur": 377414000.0,
-      "value_pct_of_base": 2.0,
-      "share_of_gross_change_pct": 6.0
-    },
-    {
-      "bucket": "r10_25",
-      "label": "Sous-bâti (10–25 %)",
-      "parcels": 2218,
-      "value_eur": 1142572000.0,
-      "value_pct_of_base": 6.1,
-      "share_of_gross_change_pct": 12.9
+      "bucket": "lt10+r10_25",
+      "label": "Sous-bâti (<25 %)",
+      "parcels": 2656,
+      "value_eur": 1519986000.0,
+      "value_pct_of_base": 8.2,
+      "share_of_gross_change_pct": 18.8
     },
     {
       "bucket": "r25_50",

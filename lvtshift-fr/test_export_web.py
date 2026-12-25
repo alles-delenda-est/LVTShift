@@ -484,6 +484,117 @@ def test_small_groups_are_merged_not_left_to_subtraction():
     assert all(r["value_eur"] is None for r in ew.build_buckets(df.head(8)))
 
 
+def _band_df(n=40):
+    """n parcels in each building-share band, all alike within a band."""
+    imp = np.repeat([0.0, 5.0, 20.0, 60.0, 300.0], n)
+    d = pd.DataFrame({"taxable_land_value": 100.0, "taxable_improvement_value": imp})
+    d["property_category"] = np.where(imp == 0, "Vacant Land", "Condominium")
+    d["current_tax"] = 1.0 + imp / 100
+    d["new_tax"] = 2.0
+    d["tax_change"] = d["new_tax"] - d["current_tax"]
+    d["tax_change_pct"] = 100 * d["tax_change"] / d["current_tax"]
+    return d
+
+
+def _bands(df):
+    return {r["bucket"]: r["parcels"] for r in ew.build_buckets(df)}
+
+
+ALL_BANDS = {"vacant": 40, "lt10": 40, "r10_25": 40, "r25_50": 40, "ge50": 40}
+
+
+def test_even_bands_are_published_apart():
+    assert _bands(_band_df()) == ALL_BANDS
+
+
+@pytest.mark.parametrize("col, big", [
+    ("taxable_land_value", 600.0),      # value (its 5 € of building keep it under 10 %)
+    ("tax_change", -8.0),               # the size of a change counts, not its sign
+    ("current_tax", 20.0),
+    ("new_tax", 20.0),
+])
+def test_a_band_dominated_by_one_parcel_is_merged(col, big):
+    df = _band_df()
+    df.loc[df.index[df["taxable_improvement_value"] == 5.0][0], col] = big
+    # one merge is not always enough: whatever is left must comply
+    bands = _bands(df)
+    assert "lt10" not in bands and sum(bands.values()) == 200
+    base = df["taxable_land_value"] + df["taxable_improvement_value"]
+    ratio = df["taxable_improvement_value"] / base
+    groups = ew._bucket_groups(ratio, ew._bucket_amounts(df))
+    assert len(groups) > 1
+    for _, _, mask in groups:
+        for a in ew._bucket_amounts(df):
+            assert a[mask].max() <= ew.MAX_PARCEL_TAX_SHARE * a[mask].sum()
+
+
+def test_a_parcel_at_exactly_a_tenth_stays():
+    df = _band_df()
+    i = df.index[df["taxable_improvement_value"] == 0.0]
+    df.loc[i, "new_tax"] = 9.0
+    df.loc[i[0], "new_tax"] = 39.0       # 39 of 390
+    assert _bands(df) == ALL_BANDS
+    df.loc[i[0], "new_tax"] = 39.1
+    assert "vacant" not in _bands(df)
+
+
+def test_withheld_vacant_total_hides_the_vacant_band():
+    # the category is dominated (one parcel, 11 % of its tax today), but two
+    # building-less parcels of another category dilute the band below a tenth
+    df = _band_df()
+    v = df.index[df["taxable_improvement_value"] == 0.0]
+    df.loc[v[:8], "property_category"] = "Other"
+    df.loc[v[-1], "current_tax"] = 4.0   # 4 of 35 in the category, 4 of 43 in the band
+    row = {r["category"]: r for r in ew.build_by_category(df)}["Vacant Land"]
+    assert row["total_change_pct"] is None and row["total_change_eur"] is None
+    bands = _bands(df)
+    assert "vacant" not in bands and bands["vacant+lt10"] == 80
+
+
+@pytest.mark.parametrize("lt10", [0, 1, 10, 11])
+def test_a_merge_with_a_near_empty_band_hides_nothing(lt10):
+    # with few parcels in the next band, "vacant+lt10" is the vacant band renamed
+    df = _band_df()
+    v = df.index[df["taxable_improvement_value"] == 0.0]
+    df.loc[v[-1], "current_tax"] = 4.5   # 10.3 % of the category, 8 % once merged
+    df = df.drop(df.index[df["taxable_improvement_value"] == 5.0][lt10:])
+    bands = _bands(df)
+    first = "vacant+lt10" if lt10 == 11 else "vacant+lt10+r10_25"
+    assert bands[first] == (51 if lt10 == 11 else 80 + lt10)
+    ew._check_small_groups({"by_category": ew.build_by_category(df),
+                            "by_improvement_ratio": ew.build_buckets(df)})
+
+
+def test_guard_refuses_the_vacant_band_beside_a_withheld_total():
+    cat = {"category": "Vacant Land", "parcels": 53, "total_change_pct": None,
+           "total_change_eur": None}
+    band = {"bucket": "vacant", "parcels": 55, "value_eur": 1000.0}
+    rest = {"bucket": "ge50", "parcels": 100, "value_eur": 1000.0}
+    bad = {"by_category": [cat], "by_improvement_ratio": [band, rest]}
+    with pytest.raises(AssertionError, match="withheld vacant-land total"):
+        ew._check_small_groups(bad)
+    renamed = {**band, "bucket": "vacant+lt10", "parcels": 63}      # 10 others
+    with pytest.raises(AssertionError, match="withheld vacant-land total"):
+        ew._check_small_groups({**bad, "by_improvement_ratio": [renamed, rest]})
+    ew._check_small_groups({**bad, "by_improvement_ratio": [{**renamed, "parcels": 64}, rest]})
+    # a lone band is fine only when it is the whole commune
+    alone = {**bad, "by_improvement_ratio": [band]}
+    ew._check_small_groups({**alone, "headline": {"parcels_modeled": 55}})
+    with pytest.raises(AssertionError, match="withheld vacant-land total"):
+        ew._check_small_groups({**alone, "headline": {"parcels_modeled": 292}})
+    ew._check_small_groups({**bad, "by_improvement_ratio": [{**band, "parcels": 0, "value_eur": 0.0}, rest]})
+    ew._check_small_groups({**bad, "by_category": [{**cat, "total_change_eur": 5000.0}]})
+
+
+@pytest.mark.parametrize("names", [
+    ["Vacant"], ["vacant+r10_25"], ["lt10+vacant"], ["vacant+vacant"], ["vacant", "vacant+lt10"], [""],
+])
+def test_guard_refuses_a_relabelled_band(names):
+    rows = [{"bucket": b, "parcels": 100, "value_eur": 1000.0} for b in names]
+    with pytest.raises(AssertionError, match="known bands"):
+        ew._check_small_groups({"by_improvement_ratio": rows})
+
+
 def test_small_group_guard():
     ew._check_small_groups({"by_improvement_ratio": [
         {"bucket": "ge50", "parcels": 500, "value_eur": 1000.0}]})

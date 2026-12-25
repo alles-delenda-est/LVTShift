@@ -609,20 +609,12 @@
   ],
   "by_improvement_ratio": [
     {
-      "bucket": "vacant",
-      "label": "Terrain nu (0 %)",
-      "parcels": 2025,
-      "value_eur": 550860000.0,
-      "value_pct_of_base": 2.0,
-      "share_of_gross_change_pct": 3.9
-    },
-    {
-      "bucket": "lt10",
-      "label": "Très sous-bâti (<10 %)",
-      "parcels": 1202,
-      "value_eur": 4872673000.0,
-      "value_pct_of_base": 17.4,
-      "share_of_gross_change_pct": 29.5
+      "bucket": "vacant+lt10",
+      "label": "Nu ou sous-bâti (<10 %)",
+      "parcels": 3227,
+      "value_eur": 5423534000.0,
+      "value_pct_of_base": 19.3,
+      "share_of_gross_change_pct": 33.4
     },
     {
       "bucket": "r10_25",
