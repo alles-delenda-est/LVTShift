@@ -577,7 +577,12 @@ def test_guard_refuses_the_vacant_band_beside_a_withheld_total():
     with pytest.raises(AssertionError, match="withheld vacant-land total"):
         ew._check_small_groups({**bad, "by_improvement_ratio": [renamed, rest]})
     ew._check_small_groups({**bad, "by_improvement_ratio": [{**renamed, "parcels": 64}, rest]})
-    ew._check_small_groups({**bad, "by_improvement_ratio": [band]})   # the whole commune
+    # a lone band is fine only when it is the whole commune
+    alone = {**bad, "by_improvement_ratio": [band]}
+    ew._check_small_groups({**alone, "headline": {"parcels_modeled": 55}})
+    with pytest.raises(AssertionError, match="withheld vacant-land total"):
+        ew._check_small_groups({**alone, "headline": {"parcels_modeled": 292}})
+    ew._check_small_groups({**bad, "by_improvement_ratio": [{**band, "parcels": 0, "value_eur": 0.0}, rest]})
     ew._check_small_groups({**bad, "by_category": [{**cat, "total_change_eur": 5000.0}]})
 
 

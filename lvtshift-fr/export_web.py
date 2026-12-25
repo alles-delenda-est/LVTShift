@@ -381,7 +381,8 @@ def _reveals_vacant(keys: list, parcels: int, withheld: int) -> bool:
     category of `withheld` parcels (0: published)? Yes when it holds the
     building-less parcels and fewer than MIN_GROUP_PARCELS others: a merge
     with an empty or tiny band changes the name, not the figures."""
-    return withheld > 0 and "vacant" in keys and parcels - withheld < MIN_GROUP_PARCELS
+    return (withheld > 0 and parcels > 0 and "vacant" in keys
+            and parcels - withheld < MIN_GROUP_PARCELS)
 
 
 def _bucket_groups(ratio: pd.Series, amounts: list = (), withheld_vacant: int = 0) -> list:
@@ -1043,7 +1044,7 @@ def _check_small_groups(payload: dict) -> None:
                     filled = [f for f in BAND_QUINTILE_KEYS[1:] if r.get(f) is not None]
                     assert not filled, f"sensitivity leg: small fifth {r['quintile']} publishes {filled}"
     # the band of building-less parcels would give back a withheld vacant-land
-    # total; a single band is the commune's own totals
+    # total; a band of every parcel is the commune's own totals
     withheld = sum(r["parcels"] for r in payload.get("by_category") or []
                    if r.get("category") == "Vacant Land" and r.get("total_change_pct") is None
                    and r.get("total_change_eur") is None)
@@ -1055,8 +1056,9 @@ def _check_small_groups(payload: dict) -> None:
     assert -1 not in pos and pos == sorted(set(pos)) and all(
         r["bucket"] in "+".join(order) for r in bands), \
         f"by_improvement_ratio: not joins of known bands: {[r['bucket'] for r in bands]}"
+    whole = (payload.get("headline") or {}).get("parcels_modeled")
     for r in bands:
-        assert len(bands) == 1 or not _reveals_vacant(
+        assert r["parcels"] == whole or not _reveals_vacant(
             r["bucket"].split("+"), r["parcels"], withheld), (
             f"by_improvement_ratio: band {r['bucket']} gives back the withheld vacant-land total")
     # euro totals sum to zero across categories: one hidden would be recoverable
