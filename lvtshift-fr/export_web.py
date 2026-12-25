@@ -337,9 +337,9 @@ def build_headline(df: pd.DataFrame) -> dict:
 
 
 # Building-share bands: (key, label, lower, upper) on improvement / value;
-# "vacant" is exactly 0. Bands too small to publish are merged with a
-# neighbour (blanking alone would leave them recoverable by subtraction from
-# the commune totals).
+# "vacant" is exactly 0. Bands too small to publish, or dominated by one
+# parcel, are merged with a neighbour (blanking alone would leave them
+# recoverable by subtraction from the commune totals).
 BUCKETS_SPEC = [
     ("vacant", "Terrain nu (0 %)", 0.0, 0.0),
     ("lt10", "Très sous-bâti (<10 %)", 0.0, 0.10),
@@ -357,19 +357,53 @@ def _merged_label(lo: float, hi: float, has_vacant: bool) -> str:
     return f"Sous-bâti ({lo * 100:.0f}–{hi * 100:.0f} %)"
 
 
-def _bucket_groups(ratio: pd.Series) -> list:
-    """[(key, label, mask)] after merging every band under MIN_GROUP_PARCELS
-    into its smaller neighbour, until none is left or one band remains."""
+def _bucket_amounts(df: pd.DataFrame) -> list:
+    """The amounts a band's figures are built from: value, change and both
+    bills (the change in a band untaxed today is its bill under the reform)."""
+    value = df["taxable_land_value"] + df["taxable_improvement_value"]
+    return [value.astype(float), df["tax_change"].astype(float).abs()] + [
+        df[c].astype(float) for c in ("current_tax", "new_tax") if c in df.columns]
+
+
+def _vacant_total_withheld(df: pd.DataFrame) -> bool:
+    """Is the Vacant Land category's total withheld (_category_total)? The
+    band of building-less parcels holds almost the same parcels, so its
+    figures would give that total back."""
+    if not {"property_category", "current_tax", "new_tax"} <= set(df.columns):
+        return False
+    sub = df[df["property_category"] == "Vacant Land"]
+    if not len(sub):
+        return False
+    r = _category_total(sub)
+    return r["total_change_pct"] is None and r["total_change_eur"] is None
+
+
+def _bucket_groups(ratio: pd.Series, amounts: list = (), hide_vacant: bool = False) -> list:
+    """[(key, label, mask)] after merging into its smaller neighbour every band
+    that may not be published alone, until none is left or one band remains
+    (the commune's own totals). A band may not when it holds fewer than
+    MIN_GROUP_PARCELS parcels, when one parcel carries more than
+    MAX_PARCEL_TAX_SHARE of any of its `amounts`, or, with `hide_vacant`, when
+    it is the band of building-less parcels."""
+    def unfit(g) -> bool:
+        n = int(g["mask"].sum())
+        if n == 0:                     # empty reveals nothing
+            return False
+        if n < MIN_GROUP_PARCELS or (hide_vacant and g["keys"] == ["vacant"]):
+            return True
+        return any(float(a[g["mask"]].max()) > MAX_PARCEL_TAX_SHARE * float(a[g["mask"]].sum())
+                   for a in amounts)
+
     groups = []
     for key, label, lo, hi in BUCKETS_SPEC:
         mask = (ratio == 0) if key == "vacant" else (ratio > 0) & (ratio >= lo) & (ratio < hi)
         groups.append({"keys": [key], "label": label, "lo": lo, "hi": hi, "mask": mask})
     while len(groups) > 1:
         sizes = [int(g["mask"].sum()) for g in groups]
-        small = [i for i, n in enumerate(sizes) if 0 < n < MIN_GROUP_PARCELS]   # empty reveals nothing
-        if not small:
+        alone = [i for i, g in enumerate(groups) if unfit(g)]
+        if not alone:
             break
-        i = min(small, key=lambda k: sizes[k])
+        i = min(alone, key=lambda k: sizes[k])
         nbrs = [j for j in (i - 1, i + 1) if 0 <= j < len(groups)]
         j = min(nbrs, key=lambda k: sizes[k])
         a, b = sorted((i, j))
@@ -387,7 +421,7 @@ def build_buckets(df: pd.DataFrame) -> list:
     total_gross = float(df["tax_change"].abs().sum())
     ratio = (df["taxable_improvement_value"] / base_series.replace(0, np.nan)).fillna(0.0)
     out = []
-    for key, label, mask in _bucket_groups(ratio):
+    for key, label, mask in _bucket_groups(ratio, _bucket_amounts(df), _vacant_total_withheld(df)):
         sub = df[mask]
         n = int(mask.sum())
         val = float((sub["taxable_land_value"] + sub["taxable_improvement_value"]).sum())
@@ -1001,6 +1035,13 @@ def _check_small_groups(payload: dict) -> None:
                 if r.get("quintile") in qs:
                     filled = [f for f in BAND_QUINTILE_KEYS[1:] if r.get(f) is not None]
                     assert not filled, f"sensitivity leg: small fifth {r['quintile']} publishes {filled}"
+    # the band of building-less parcels would give back a withheld vacant-land total
+    hidden = any(r.get("category") == "Vacant Land" and r.get("total_change_pct") is None
+                 and r.get("total_change_eur") is None for r in payload.get("by_category") or [])
+    assert not hidden or not any(
+        r.get("bucket") == "vacant" and r.get("parcels") for r in
+        payload.get("by_improvement_ratio") or []), \
+        "by_improvement_ratio: the vacant band is published but the vacant-land total is withheld"
     # euro totals sum to zero across categories: one hidden would be recoverable
     for r in payload.get("by_category") or []:
         assert r.get("total_change_pct") is None or r.get("total_change_eur") is None, \

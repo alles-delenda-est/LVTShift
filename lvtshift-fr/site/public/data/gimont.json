@@ -375,36 +375,12 @@
   "by_income_quintile": null,
   "by_improvement_ratio": [
     {
-      "bucket": "vacant",
-      "label": "Terrain nu (0 %)",
-      "parcels": 648,
-      "value_eur": 89037000.0,
-      "value_pct_of_base": 15.4,
-      "share_of_gross_change_pct": 26.3
-    },
-    {
-      "bucket": "lt10",
-      "label": "Très sous-bâti (<10 %)",
-      "parcels": 55,
-      "value_eur": 51192000.0,
-      "value_pct_of_base": 8.9,
-      "share_of_gross_change_pct": 14.5
-    },
-    {
-      "bucket": "r10_25",
-      "label": "Sous-bâti (10–25 %)",
-      "parcels": 67,
-      "value_eur": 14939000.0,
-      "value_pct_of_base": 2.6,
-      "share_of_gross_change_pct": 3.0
-    },
-    {
-      "bucket": "r25_50",
-      "label": "Sous-bâti (25–50 %)",
-      "parcels": 218,
-      "value_eur": 59047000.0,
-      "value_pct_of_base": 10.2,
-      "share_of_gross_change_pct": 5.9
+      "bucket": "vacant+lt10+r10_25+r25_50",
+      "label": "Nu ou sous-bâti (<50 %)",
+      "parcels": 988,
+      "value_eur": 214215000.0,
+      "value_pct_of_base": 37.1,
+      "share_of_gross_change_pct": 49.8
     },
     {
       "bucket": "ge50",
