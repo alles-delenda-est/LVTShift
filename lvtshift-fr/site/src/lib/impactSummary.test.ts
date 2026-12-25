@@ -17,23 +17,23 @@ describe("impactSummary on the published data", () => {
   // Brest Métropole, 3 medium towns (Bourg-en-Bresse, Angoulême, Épernay) and
   // 3 villages (Marboz, Gimont, Équennes-Éramecourt).
   it("matches the central-case figures in the published payloads", () => {
-    expect(s.housesPayMore).toBe(16);
+    expect(s.housesPayMore).toBe(17); // 16 until large sites left the sharing: Brest métropole
     expect(s.smallBuildingsAnalysable).toBe(22); // Équennes-Éramecourt has no 2–4 blocks
     expect(s.smallBuildingsPayLess).toBe(12);
     expect(s.blocksAnalysable).toBe(22); // Équennes-Éramecourt has no 5+ blocks
     expect(s.blocksPayLess).toBe(22);
     expect(s.poorestAnalysable).toBe(17); // 5 small communes: no quintiles; Brest counted once
-    expect(s.poorestPayLess).toBe(13);
+    expect(s.poorestPayLess).toBe(14);
     expect(s.poorestBelowRichest).toBe(15); // Villeurbanne & Bourg-en-Bresse
     expect(s.houseMedianMin).toBe(-35.9); // Gimont
-    expect(s.houseMedianMax).toBe(117.9); // Paris
-    expect(s.shiftMin).toBe(23.3); // Paris
+    expect(s.houseMedianMax).toBe(117.2); // Paris
+    expect(s.shiftMin).toBe(23); // Paris
     expect(s.shiftMax).toBe(53.8); // Gimont
   });
 
   it("matches the local-variant figures in the published payloads", () => {
     expect(s.alt).toEqual({
-      housesPayMore: 18,
+      housesPayMore: 19,
       smallBuildingsAnalysable: 22,
       smallBuildingsPayLess: 12,
       blocksAnalysable: 22,
@@ -64,13 +64,13 @@ describe("the exceptions to the « sur 17 » headline", () => {
     expect(s.poorestExceptions).toEqual([
       {
         name: "Villeurbanne",
-        central: { poorest: 0.1, richest: -4.8 },
-        local: { poorest: 12.8, richest: 6.3 },
+        central: { poorest: 1.5, richest: -1.3 },
+        local: { poorest: 14.4, richest: 10.2 },
       },
       {
         name: "Bourg-en-Bresse",
-        central: { poorest: 14, richest: 0.7 },
-        local: { poorest: 19.8, richest: 5.8 },
+        central: { poorest: 10, richest: 0.1 },
+        local: { poorest: 15.6, richest: 5.2 },
       },
     ]);
     expect(s.poorestAnalysable - s.poorestExceptions.length).toBe(s.poorestBelowRichestBoth);
@@ -112,9 +112,9 @@ describe("quintileGaps on the published data", () => {
   });
 
   it("orders the widest advantage for the poorest first", () => {
-    expect(gaps[0].commune_key).toBe("roubaix"); // −33,3 % vs +48,5 %
-    expect(gaps[0]).toMatchObject({ poorest: -33.3, richest: 48.5 });
-    expect(gaps.at(-1)!.commune_key).toBe("bourg-en-bresse"); // +14,0 % vs +0,7 %
+    expect(gaps[0].commune_key).toBe("roubaix"); // −35,5 % vs +39,2 %
+    expect(gaps[0]).toMatchObject({ poorest: -35.5, richest: 39.2 });
+    expect(gaps.at(-1)!.commune_key).toBe("bourg-en-bresse"); // +10,0 % vs +0,1 %
     const diffs = gaps.map((g) => g.poorest - g.richest);
     expect(diffs).toEqual([...diffs].sort((a, b) => a - b));
   });
@@ -166,12 +166,11 @@ describe("bothPayLessNote", () => {
   const gaps = quintileGaps(communes);
   it("names the territories where both groups pay less and who pays more in total", () => {
     const note = bothPayLessNote(communes, gaps)!;
-    // November 2026 (PR #85): Grenoble, La Rochelle, Annemasse and the Lyon ring
-    expect(note).toMatch(/^À Grenoble, à La Rochelle, à Annemasse et dans la couronne lyonnaise \(pour les communes assez grandes pour être découpées par revenu\), les logements des quartiers les plus modestes/);
+    // La Rochelle and the Lyon ring left in December 2026 (large sites): their richest now pay slightly more
+    expect(note).toMatch(/^À Grenoble et à Annemasse, les logements des quartiers les plus modestes/);
     expect(note).toContain("×5 à Grenoble");
-    expect(note).toContain("×20 à La Rochelle");
-    expect(note).toContain("dans la couronne lyonnaise");
-    // Commercial pays more in total in La Rochelle only, though its median falls
+    expect(note).toContain("×47 à Annemasse");
+    expect(note).not.toContain("La Rochelle");
     expect(note).toContain("les commerces");
     expect(note).toContain("les bailleurs sociaux");
     expect(note).toContain("les autres bâtiments");
@@ -189,8 +188,8 @@ describe("poorestSentence", () => {
     const t = poorestSentence(impactSummary(all));
     expect(t).toContain("dans 15 des 17 territoires");
     expect(t).toMatch(/exceptions : (Villeurbanne et Bourg-en-Bresse|Bourg-en-Bresse et Villeurbanne)/);
-    expect(t).toContain("baisse dans 13 de ces 17 territoires dans le cas central et dans 10 dans la variante locale");
-    expect(t).toContain("Dans les 4 territoires où il ne baisse pas dans le cas central, le ménage type des quartiers les plus modestes paie tout de même moins");
+    expect(t).toContain("baisse dans 14 de ces 17 territoires dans le cas central et dans 10 dans la variante locale");
+    expect(t).toContain("Dans les 3 territoires où il ne baisse pas dans le cas central, le ménage type des quartiers les plus modestes paie tout de même moins");
   });
 
   it("claims nothing about the typical household unless it pays less in every rise", () => {

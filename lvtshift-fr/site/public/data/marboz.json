@@ -14,7 +14,7 @@
     "land_share_pct": 46.7,
     "built_at_cap_pct": 0.0,
     "neutral_levy_eur": 795242.5533560918,
-    "gross_shifted_eur": 585887.0757193253,
+    "gross_shifted_eur": 585887.0757193252,
     "net_shifted_eur": 292943.5378596626,
     "gross_pct_of_levy": 73.7,
     "net_pct_of_levy": 36.8,
@@ -590,6 +590,7 @@
     "land_value": {
       "concept": "site",
       "density_rule": "zone",
+      "large_sites": "rate",
       "density_elasticity": 0.5,
       "development_net_share": 0.75,
       "min_zone_parcels": 20.0,

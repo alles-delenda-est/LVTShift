@@ -81,7 +81,7 @@ both, giving ranges where they differ.
   without any test failing, because tests pinned counts, not sentences.
 - Under both baselines the poorest fifth fares better than the richest in 15 of 17
   territories with an income split (not in Villeurbanne and Bourg-en-Bresse).
-  Absolute claims are weaker: its total falls in 13 of 17 (10 in the variant).
+  Absolute claims are weaker: its total falls in 14 of 17 (10 in the variant).
   Brest counts once: the métropole's split is the commune's own. The 17 are still
   not independent: Lille, Montreuil and Villeurbanne are inside their rings.
 - Hand-written counts go stale when the panel grows (Dec 2026). Adding ten
@@ -91,10 +91,10 @@ both, giving ranges where they differ.
 - Site value moved the category story (Nov 2026). Valuing built land as if vacant
   at its zone's density moves tax within each neighbourhood from dense blocks to
   low-rise plots: the median block of 5+ pays less in all 22 territories that have
-  any, though 8–37 % of such parcels pay more; houses more in 16 of 23 (18 in the
+  any, though 8–37 % of such parcels pay more; houses more in 17 of 23 (19 in the
   variant), small 2–4 buildings less in 12 of 22. The
   home page's old « appartement type » was the 2–4 category, so it now names the
-  collective block. The richest fifth's total falls in Grenoble and Annemasse, so
+  collective block. The richest fifth's total falls in Grenoble, Annemasse and Villeurbanne, so
   "the richest fifth pays more" is no longer a panel-wide claim. Income-fifth
   totals barely move, as IRIS land totals are kept.
 - Who bears a change decides which chart shows it (Nov 2026). Social landlords

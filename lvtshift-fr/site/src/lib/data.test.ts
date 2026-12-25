@@ -40,8 +40,8 @@ describe("data loaders", () => {
     const winners = computePrivateHouseholdWinners(paris.by_category);
     expect(winners).not.toBeNull();
     expect(winners?.totalDwellings).toBe(1026625);
-    expect(winners?.pctPayingLess).toBe(71.9);
-    expect(winners?.pctPayingMore).toBe(28.1);
+    expect(winners?.pctPayingLess).toBe(71.6);
+    expect(winners?.pctPayingMore).toBe(28.4);
 
     const alt = computePrivateHouseholdWinnersForLeg(
       paris.by_category,
@@ -49,8 +49,8 @@ describe("data loaders", () => {
     );
     expect(alt).toEqual({
       totalDwellings: 1026625,
-      pctPayingMore: 40.6,
-      pctPayingLess: 59.4,
+      pctPayingMore: 41.1,
+      pctPayingLess: 58.9,
     });
   });
 });

@@ -310,12 +310,16 @@ export default function MethodologiePage() {
             l&apos;on ne peut guère construire au-delà de l&apos;existant, seule
             une cour autour du bâtiment compte. Le sol passe ainsi des
             immeubles denses aux parcelles peu bâties : à Villeurbanne, les
-            maisons paient au total +128&nbsp;%, les grands immeubles
-            &minus;23&nbsp;%. Deux éléments reflètent encore l&apos;usage
+            maisons paient au total +130&nbsp;%, les grands immeubles
+            &minus;21&nbsp;%. Deux éléments reflètent encore l&apos;usage
             actuel : le total foncier de chaque quartier, tiré des prix de
             marché de ce qui y est bâti, et le prix du sol des entrepôts et
             hangars, plus bas que celui des terrains à bâtir, qui suit le type
-            de bâtiment plutôt que le zonage.{" "}
+            de bâtiment plutôt que le zonage. Les très grands sites non
+            résidentiels (aérogare, centre commercial, campus de bureaux) sont
+            évalués comme un terrain nu voisin de même taille, au tarif réduit
+            du foncier d&apos;activité là où la zone y est dédiée : les répartir
+            avec le reste du quartier reportait leur valeur sur leurs voisins.{" "}
             <strong>Limite :</strong> la valeur du site ne peut pas se vérifier
             sur les ventes de biens bâtis, qui reflètent ce qui est construit.
             Les seules preuves directes sont les rares ventes de terrains à
@@ -1097,7 +1101,7 @@ export default function MethodologiePage() {
               marché et une valeur du bâti calculées toutes deux sur la surface
               habitable, des coûts de construction recalés et une
               valorisation propre aux locaux d&apos;activité, la part
-              foncière de Paris ressort à 75,4&nbsp;%, avec 3,6&nbsp;% des
+              foncière de Paris ressort à 75,3&nbsp;%, avec 3,6&nbsp;% des
               parcelles bâties dont le résiduel atteint le plafond : elle est
               désormais mesurée. Aucune commune n&apos;a plus de la moitié de
               ses parcelles bâties au plafond (Neuilly-sur-Seine en a le plus,
@@ -1123,10 +1127,10 @@ export default function MethodologiePage() {
               de fois qu&apos;elle a de logements. Une simple médiane par
               parcelle compterait un immeuble de 200 logements une seule fois,
               comme une maison. À Villeurbanne, elle montrerait les quartiers
-              les plus modestes en forte hausse (+17,7&nbsp;%), alors que leur ménage
-              type paie 23,9&nbsp;% de moins : les grands immeubles, où vivent la
+              les plus modestes en forte hausse (+23,4&nbsp;%), alors que leur ménage
+              type paie 21,8&nbsp;% de moins : les grands immeubles, où vivent la
               plupart de leurs ménages, sont les plus gagnants. Le groupe paie
-              pourtant 0,1&nbsp;% de plus au total, la hausse se concentrant sur
+              pourtant 1,5&nbsp;% de plus au total, la hausse se concentrant sur
               ses maisons et petits immeubles. Le nombre de logements vient
               de la BD TOPO de l&apos;IGN ; il est estimé pour 5 à 11&nbsp;% des
               parcelles résidentielles qui n&apos;en ont pas.

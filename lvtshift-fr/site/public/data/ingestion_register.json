@@ -90,10 +90,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 57,8 % (bande 40–65 %).",
+          "message": "Part foncière 58,3 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 57.8
+            "land_share_pct": 58.3
           }
         },
         {
@@ -198,10 +198,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 54,3 % (bande 40–65 %).",
+          "message": "Part foncière 53,9 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 54.3
+            "land_share_pct": 53.9
           }
         },
         {
@@ -309,10 +309,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 53,2 % (bande 40–65 %).",
+          "message": "Part foncière 52,7 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 53.2
+            "land_share_pct": 52.7
           }
         },
         {
@@ -419,10 +419,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 40,9 % (bande 40–65 %).",
+          "message": "Part foncière 41,6 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 40.9
+            "land_share_pct": 41.6
           }
         },
         {
@@ -527,10 +527,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "WARN",
-          "message": "Part foncière 38,1 % (bande 40–65 %).",
+          "message": "Part foncière 38,0 % (bande 40–65 %).",
           "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
           "detail": {
-            "land_share_pct": 38.1
+            "land_share_pct": 38.0
           }
         },
         {
@@ -634,10 +634,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 64,5 % (bande 40–65 %).",
+          "message": "Part foncière 64,6 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 64.5
+            "land_share_pct": 64.6
           }
         },
         {
@@ -742,10 +742,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 44,8 % (bande 40–65 %).",
+          "message": "Part foncière 45,1 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 44.8
+            "land_share_pct": 45.1
           }
         },
         {
@@ -850,10 +850,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 56,0 % (bande 40–65 %).",
+          "message": "Part foncière 55,9 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 56.0
+            "land_share_pct": 55.9
           }
         },
         {
@@ -958,10 +958,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "WARN",
-          "message": "Part foncière 68,5 % (bande 40–65 %).",
+          "message": "Part foncière 68,4 % (bande 40–65 %).",
           "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
           "detail": {
-            "land_share_pct": 68.5
+            "land_share_pct": 68.4
           }
         },
         {
@@ -1130,10 +1130,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "WARN",
-          "message": "Part foncière 75,4 % (bande 40–65 %).",
+          "message": "Part foncière 75,3 % (bande 40–65 %).",
           "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
           "detail": {
-            "land_share_pct": 75.4
+            "land_share_pct": 75.3
           }
         },
         {
@@ -1348,10 +1348,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 62,4 % (bande 40–65 %).",
+          "message": "Part foncière 62,9 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 62.4
+            "land_share_pct": 62.9
           }
         },
         {
@@ -1456,10 +1456,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 44,9 % (bande 40–65 %).",
+          "message": "Part foncière 44,6 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 44.9
+            "land_share_pct": 44.6
           }
         },
         {
@@ -1564,10 +1564,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 47,0 % (bande 40–65 %).",
+          "message": "Part foncière 46,9 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 47.0
+            "land_share_pct": 46.9
           }
         },
         {
@@ -1672,10 +1672,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 45,5 % (bande 40–65 %).",
+          "message": "Part foncière 46,0 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 45.5
+            "land_share_pct": 46.0
           }
         },
         {
@@ -1780,10 +1780,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 49,6 % (bande 40–65 %).",
+          "message": "Part foncière 50,1 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 49.6
+            "land_share_pct": 50.1
           }
         },
         {
@@ -1996,10 +1996,10 @@
           "check": "land_share_band",
           "category": "validation",
           "severity": "OK",
-          "message": "Part foncière 60,5 % (bande 40–65 %).",
+          "message": "Part foncière 60,4 % (bande 40–65 %).",
           "adaptation": null,
           "detail": {
-            "land_share_pct": 60.5
+            "land_share_pct": 60.4
           }
         },
         {
@@ -2321,10 +2321,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 64,0 % (bande 40–65 %).",
+            "message": "Part foncière 63,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 64.0
+              "land_share_pct": 63.9
             }
           },
           {
@@ -2428,10 +2428,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,5 % (bande 40–65 %).",
+            "message": "Part foncière 58,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.5
+              "land_share_pct": 58.3
             }
           },
           {
@@ -2535,10 +2535,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 68,1 % (bande 40–65 %).",
+            "message": "Part foncière 66,4 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 68.1
+              "land_share_pct": 66.4
             }
           },
           {
@@ -2749,10 +2749,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,9 % (bande 40–65 %).",
+            "message": "Part foncière 61,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.9
+              "land_share_pct": 61.4
             }
           },
           {
@@ -2856,10 +2856,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,8 % (bande 40–65 %).",
+            "message": "Part foncière 59,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.8
+              "land_share_pct": 59.0
             }
           },
           {
@@ -2963,10 +2963,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 66,5 % (bande 40–65 %).",
+            "message": "Part foncière 65,8 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 66.5
+              "land_share_pct": 65.8
             }
           },
           {
@@ -3070,10 +3070,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 63,5 % (bande 40–65 %).",
+            "message": "Part foncière 63,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 63.5
+              "land_share_pct": 63.6
             }
           },
           {
@@ -3095,9 +3095,9 @@
         "name": "Clamart",
         "departement": "92",
         "modellable": true,
-        "verdict": "WARN",
+        "verdict": "OK",
         "n_fail": 0,
-        "n_warn": 1,
+        "n_warn": 0,
         "checks": [
           {
             "check": "dvf_coverage",
@@ -3176,11 +3176,11 @@
           {
             "check": "land_share_band",
             "category": "validation",
-            "severity": "WARN",
-            "message": "Part foncière 65,2 % (bande 40–65 %).",
-            "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
+            "severity": "OK",
+            "message": "Part foncière 64,7 % (bande 40–65 %).",
+            "adaptation": null,
             "detail": {
-              "land_share_pct": 65.2
+              "land_share_pct": 64.7
             }
           },
           {
@@ -3284,10 +3284,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 72,4 % (bande 40–65 %).",
+            "message": "Part foncière 72,3 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 72.4
+              "land_share_pct": 72.3
             }
           },
           {
@@ -3391,10 +3391,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 62,9 % (bande 40–65 %).",
+            "message": "Part foncière 62,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 62.9
+              "land_share_pct": 62.3
             }
           },
           {
@@ -3632,7 +3632,7 @@
         "modellable": true,
         "verdict": "WARN",
         "n_fail": 0,
-        "n_warn": 1,
+        "n_warn": 2,
         "checks": [
           {
             "check": "dvf_coverage",
@@ -3711,11 +3711,11 @@
           {
             "check": "land_share_band",
             "category": "validation",
-            "severity": "OK",
-            "message": "Part foncière 65,0 % (bande 40–65 %).",
-            "adaptation": null,
+            "severity": "WARN",
+            "message": "Part foncière 65,2 % (bande 40–65 %).",
+            "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 65.0
+              "land_share_pct": 65.2
             }
           },
           {
@@ -3819,10 +3819,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 67,0 % (bande 40–65 %).",
+            "message": "Part foncière 67,2 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 67.0
+              "land_share_pct": 67.2
             }
           },
           {
@@ -3926,10 +3926,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 62,9 % (bande 40–65 %).",
+            "message": "Part foncière 64,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 62.9
+              "land_share_pct": 64.8
             }
           },
           {
@@ -4033,10 +4033,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 72,2 % (bande 40–65 %).",
+            "message": "Part foncière 72,7 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 72.2
+              "land_share_pct": 72.7
             }
           },
           {
@@ -4140,10 +4140,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 75,2 % (bande 40–65 %).",
+            "message": "Part foncière 75,8 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 75.2
+              "land_share_pct": 75.8
             }
           },
           {
@@ -4247,10 +4247,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 65,4 % (bande 40–65 %).",
+            "message": "Part foncière 66,1 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 65.4
+              "land_share_pct": 66.1
             }
           },
           {
@@ -4354,10 +4354,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 68,0 % (bande 40–65 %).",
+            "message": "Part foncière 68,5 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 68.0
+              "land_share_pct": 68.5
             }
           },
           {
@@ -4461,10 +4461,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 67,6 % (bande 40–65 %).",
+            "message": "Part foncière 67,9 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 67.6
+              "land_share_pct": 67.9
             }
           },
           {
@@ -4571,10 +4571,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 69,0 % (bande 40–65 %).",
+            "message": "Part foncière 68,7 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 69.0
+              "land_share_pct": 68.7
             }
           },
           {
@@ -4678,10 +4678,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 64,3 % (bande 40–65 %).",
+            "message": "Part foncière 62,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 64.3
+              "land_share_pct": 62.8
             }
           },
           {
@@ -4785,10 +4785,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 77,9 % (bande 40–65 %).",
+            "message": "Part foncière 78,2 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 77.9
+              "land_share_pct": 78.2
             }
           },
           {
@@ -4892,10 +4892,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 59,4 % (bande 40–65 %).",
+            "message": "Part foncière 59,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 59.4
+              "land_share_pct": 59.3
             }
           },
           {
@@ -4999,10 +4999,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 72,3 % (bande 40–65 %).",
+            "message": "Part foncière 72,0 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 72.3
+              "land_share_pct": 72.0
             }
           },
           {
@@ -5024,9 +5024,9 @@
         "name": "Rueil-Malmaison",
         "departement": "92",
         "modellable": true,
-        "verdict": "OK",
+        "verdict": "WARN",
         "n_fail": 0,
-        "n_warn": 0,
+        "n_warn": 1,
         "checks": [
           {
             "check": "dvf_coverage",
@@ -5105,11 +5105,11 @@
           {
             "check": "land_share_band",
             "category": "validation",
-            "severity": "OK",
-            "message": "Part foncière 64,6 % (bande 40–65 %).",
-            "adaptation": null,
+            "severity": "WARN",
+            "message": "Part foncière 66,2 % (bande 40–65 %).",
+            "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 64.6
+              "land_share_pct": 66.2
             }
           },
           {
@@ -5213,10 +5213,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 74,5 % (bande 40–65 %).",
+            "message": "Part foncière 74,2 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 74.5
+              "land_share_pct": 74.2
             }
           },
           {
@@ -5323,10 +5323,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 66,0 % (bande 40–65 %).",
+            "message": "Part foncière 66,1 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 66.0
+              "land_share_pct": 66.1
             }
           },
           {
@@ -5537,10 +5537,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 69,0 % (bande 40–65 %).",
+            "message": "Part foncière 68,1 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 69.0
+              "land_share_pct": 68.1
             }
           },
           {
@@ -5644,10 +5644,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 66,3 % (bande 40–65 %).",
+            "message": "Part foncière 66,4 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 66.3
+              "land_share_pct": 66.4
             }
           },
           {
@@ -5751,10 +5751,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 62,6 % (bande 40–65 %).",
+            "message": "Part foncière 63,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 62.6
+              "land_share_pct": 63.0
             }
           },
           {
@@ -5965,10 +5965,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 49,0 % (bande 40–65 %).",
+            "message": "Part foncière 49,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 49.0
+              "land_share_pct": 49.9
             }
           },
           {
@@ -6072,10 +6072,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,2 % (bande 40–65 %).",
+            "message": "Part foncière 57,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.2
+              "land_share_pct": 57.2
             }
           },
           {
@@ -6182,10 +6182,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,6 % (bande 40–65 %).",
+            "message": "Part foncière 62,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.6
+              "land_share_pct": 62.1
             }
           },
           {
@@ -6289,10 +6289,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 59,0 % (bande 40–65 %).",
+            "message": "Part foncière 59,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 59.0
+              "land_share_pct": 59.2
             }
           },
           {
@@ -6396,10 +6396,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,5 % (bande 40–65 %).",
+            "message": "Part foncière 58,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.5
+              "land_share_pct": 58.6
             }
           },
           {
@@ -6503,10 +6503,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 49,3 % (bande 40–65 %).",
+            "message": "Part foncière 48,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 49.3
+              "land_share_pct": 48.7
             }
           },
           {
@@ -6610,10 +6610,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 52,0 % (bande 40–65 %).",
+            "message": "Part foncière 53,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 52.0
+              "land_share_pct": 53.1
             }
           },
           {
@@ -6717,10 +6717,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 54,8 % (bande 40–65 %).",
+            "message": "Part foncière 49,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 54.8
+              "land_share_pct": 49.6
             }
           },
           {
@@ -6824,10 +6824,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 42,8 % (bande 40–65 %).",
+            "message": "Part foncière 43,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 42.8
+              "land_share_pct": 43.0
             }
           },
           {
@@ -7038,10 +7038,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,6 % (bande 40–65 %).",
+            "message": "Part foncière 51,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.6
+              "land_share_pct": 51.2
             }
           },
           {
@@ -7145,10 +7145,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,6 % (bande 40–65 %).",
+            "message": "Part foncière 57,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.6
+              "land_share_pct": 57.7
             }
           },
           {
@@ -7252,10 +7252,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 48,8 % (bande 40–65 %).",
+            "message": "Part foncière 47,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 48.8
+              "land_share_pct": 47.1
             }
           },
           {
@@ -7359,10 +7359,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 49,6 % (bande 40–65 %).",
+            "message": "Part foncière 50,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 49.6
+              "land_share_pct": 50.0
             }
           },
           {
@@ -7466,10 +7466,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 55,2 % (bande 40–65 %).",
+            "message": "Part foncière 55,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 55.2
+              "land_share_pct": 55.4
             }
           },
           {
@@ -7573,10 +7573,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 54,4 % (bande 40–65 %).",
+            "message": "Part foncière 54,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 54.4
+              "land_share_pct": 54.0
             }
           },
           {
@@ -7680,10 +7680,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 48,5 % (bande 40–65 %).",
+            "message": "Part foncière 49,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 48.5
+              "land_share_pct": 49.1
             }
           },
           {
@@ -7787,10 +7787,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 66,3 % (bande 40–65 %).",
+            "message": "Part foncière 69,1 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 66.3
+              "land_share_pct": 69.1
             }
           },
           {
@@ -7894,10 +7894,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 46,2 % (bande 40–65 %).",
+            "message": "Part foncière 45,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 46.2
+              "land_share_pct": 45.9
             }
           },
           {
@@ -8001,10 +8001,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,8 % (bande 40–65 %).",
+            "message": "Part foncière 57,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.8
+              "land_share_pct": 57.6
             }
           },
           {
@@ -8215,10 +8215,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 51,0 % (bande 40–65 %).",
+            "message": "Part foncière 51,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 51.0
+              "land_share_pct": 51.1
             }
           },
           {
@@ -8322,10 +8322,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,2 % (bande 40–65 %).",
+            "message": "Part foncière 51,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.2
+              "land_share_pct": 51.1
             }
           },
           {
@@ -8429,10 +8429,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,8 % (bande 40–65 %).",
+            "message": "Part foncière 57,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.8
+              "land_share_pct": 57.2
             }
           },
           {
@@ -8643,10 +8643,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 55,7 % (bande 40–65 %).",
+            "message": "Part foncière 56,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 55.7
+              "land_share_pct": 56.0
             }
           },
           {
@@ -8857,10 +8857,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,2 % (bande 40–65 %).",
+            "message": "Part foncière 57,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.2
+              "land_share_pct": 57.8
             }
           },
           {
@@ -8964,10 +8964,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 63,7 % (bande 40–65 %).",
+            "message": "Part foncière 63,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 63.7
+              "land_share_pct": 63.3
             }
           },
           {
@@ -9178,10 +9178,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,9 % (bande 40–65 %).",
+            "message": "Part foncière 58,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.9
+              "land_share_pct": 58.5
             }
           },
           {
@@ -9285,10 +9285,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 66,1 % (bande 40–65 %).",
+            "message": "Part foncière 65,7 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 66.1
+              "land_share_pct": 65.7
             }
           },
           {
@@ -9392,10 +9392,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 48,9 % (bande 40–65 %).",
+            "message": "Part foncière 49,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 48.9
+              "land_share_pct": 49.6
             }
           },
           {
@@ -9499,10 +9499,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 53,1 % (bande 40–65 %).",
+            "message": "Part foncière 53,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 53.1
+              "land_share_pct": 53.0
             }
           },
           {
@@ -9606,10 +9606,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,2 % (bande 40–65 %).",
+            "message": "Part foncière 53,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.2
+              "land_share_pct": 53.7
             }
           },
           {
@@ -9713,10 +9713,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 45,1 % (bande 40–65 %).",
+            "message": "Part foncière 45,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 45.1
+              "land_share_pct": 45.5
             }
           },
           {
@@ -9820,10 +9820,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,3 % (bande 40–65 %).",
+            "message": "Part foncière 58,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.3
+              "land_share_pct": 58.5
             }
           },
           {
@@ -9927,10 +9927,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 44,1 % (bande 40–65 %).",
+            "message": "Part foncière 43,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 44.1
+              "land_share_pct": 43.3
             }
           },
           {
@@ -10034,10 +10034,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 44,4 % (bande 40–65 %).",
+            "message": "Part foncière 44,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 44.4
+              "land_share_pct": 44.2
             }
           },
           {
@@ -10141,10 +10141,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,2 % (bande 40–65 %).",
+            "message": "Part foncière 56,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.2
+              "land_share_pct": 56.5
             }
           },
           {
@@ -10248,10 +10248,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 59,7 % (bande 40–65 %).",
+            "message": "Part foncière 60,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 59.7
+              "land_share_pct": 60.1
             }
           },
           {
@@ -10355,10 +10355,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,7 % (bande 40–65 %).",
+            "message": "Part foncière 60,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.7
+              "land_share_pct": 60.1
             }
           },
           {
@@ -10465,10 +10465,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 45,7 % (bande 40–65 %).",
+            "message": "Part foncière 46,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 45.7
+              "land_share_pct": 46.5
             }
           },
           {
@@ -10575,10 +10575,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 64,8 % (bande 40–65 %).",
+            "message": "Part foncière 64,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 64.8
+              "land_share_pct": 64.9
             }
           },
           {
@@ -10682,10 +10682,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,4 % (bande 40–65 %).",
+            "message": "Part foncière 59,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.4
+              "land_share_pct": 59.1
             }
           },
           {
@@ -10792,10 +10792,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,8 % (bande 40–65 %).",
+            "message": "Part foncière 59,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.8
+              "land_share_pct": 59.2
             }
           },
           {
@@ -10899,10 +10899,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,3 % (bande 40–65 %).",
+            "message": "Part foncière 57,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.3
+              "land_share_pct": 57.4
             }
           },
           {
@@ -11006,10 +11006,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 69,5 % (bande 40–65 %).",
+            "message": "Part foncière 71,4 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 69.5
+              "land_share_pct": 71.4
             }
           },
           {
@@ -11116,10 +11116,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,8 % (bande 40–65 %).",
+            "message": "Part foncière 60,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.8
+              "land_share_pct": 60.6
             }
           },
           {
@@ -11226,10 +11226,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,9 % (bande 40–65 %).",
+            "message": "Part foncière 51,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.9
+              "land_share_pct": 51.7
             }
           },
           {
@@ -11446,10 +11446,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 53,7 % (bande 40–65 %).",
+            "message": "Part foncière 55,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 53.7
+              "land_share_pct": 55.6
             }
           },
           {
@@ -11553,10 +11553,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 66,9 % (bande 40–65 %).",
+            "message": "Part foncière 65,6 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 66.9
+              "land_share_pct": 65.6
             }
           },
           {
@@ -11663,10 +11663,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,1 % (bande 40–65 %).",
+            "message": "Part foncière 51,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.1
+              "land_share_pct": 51.5
             }
           },
           {
@@ -11770,10 +11770,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,7 % (bande 40–65 %).",
+            "message": "Part foncière 61,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.7
+              "land_share_pct": 61.0
             }
           },
           {
@@ -11880,10 +11880,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,5 % (bande 40–65 %).",
+            "message": "Part foncière 57,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.5
+              "land_share_pct": 57.8
             }
           },
           {
@@ -11987,10 +11987,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,9 % (bande 40–65 %).",
+            "message": "Part foncière 61,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.9
+              "land_share_pct": 61.2
             }
           },
           {
@@ -12094,10 +12094,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 66,3 % (bande 40–65 %).",
+            "message": "Part foncière 66,1 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 66.3
+              "land_share_pct": 66.1
             }
           },
           {
@@ -12201,10 +12201,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,0 % (bande 40–65 %).",
+            "message": "Part foncière 60,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.0
+              "land_share_pct": 60.2
             }
           },
           {
@@ -12311,10 +12311,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 39,2 % (bande 40–65 %).",
+            "message": "Part foncière 38,2 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 39.2
+              "land_share_pct": 38.2
             }
           },
           {
@@ -12421,10 +12421,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,8 % (bande 40–65 %).",
+            "message": "Part foncière 59,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.8
+              "land_share_pct": 59.8
             }
           },
           {
@@ -12531,10 +12531,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,9 % (bande 40–65 %).",
+            "message": "Part foncière 61,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.9
+              "land_share_pct": 61.2
             }
           },
           {
@@ -12641,10 +12641,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 48,9 % (bande 40–65 %).",
+            "message": "Part foncière 48,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 48.9
+              "land_share_pct": 48.3
             }
           },
           {
@@ -12751,10 +12751,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 64,6 % (bande 40–65 %).",
+            "message": "Part foncière 64,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 64.6
+              "land_share_pct": 64.9
             }
           },
           {
@@ -12971,10 +12971,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,1 % (bande 40–65 %).",
+            "message": "Part foncière 61,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.1
+              "land_share_pct": 61.4
             }
           },
           {
@@ -13081,10 +13081,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 64,0 % (bande 40–65 %).",
+            "message": "Part foncière 63,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 64.0
+              "land_share_pct": 63.4
             }
           },
           {
@@ -13298,10 +13298,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 62,9 % (bande 40–65 %).",
+            "message": "Part foncière 62,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 62.9
+              "land_share_pct": 62.7
             }
           },
           {
@@ -13405,10 +13405,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 45,2 % (bande 40–65 %).",
+            "message": "Part foncière 45,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 45.2
+              "land_share_pct": 45.1
             }
           },
           {
@@ -13515,10 +13515,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 48,9 % (bande 40–65 %).",
+            "message": "Part foncière 48,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 48.9
+              "land_share_pct": 48.4
             }
           },
           {
@@ -13625,10 +13625,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 45,4 % (bande 40–65 %).",
+            "message": "Part foncière 45,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 45.4
+              "land_share_pct": 45.5
             }
           },
           {
@@ -13732,10 +13732,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 74,3 % (bande 40–65 %).",
+            "message": "Part foncière 73,6 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 74.3
+              "land_share_pct": 73.6
             }
           },
           {
@@ -13839,10 +13839,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 64,9 % (bande 40–65 %).",
+            "message": "Part foncière 64,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 64.9
+              "land_share_pct": 64.7
             }
           },
           {
@@ -13946,10 +13946,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 64,9 % (bande 40–65 %).",
+            "message": "Part foncière 64,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 64.9
+              "land_share_pct": 64.2
             }
           },
           {
@@ -14056,10 +14056,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 46,3 % (bande 40–65 %).",
+            "message": "Part foncière 46,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 46.3
+              "land_share_pct": 46.0
             }
           },
           {
@@ -14166,10 +14166,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,6 % (bande 40–65 %).",
+            "message": "Part foncière 61,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.6
+              "land_share_pct": 61.5
             }
           },
           {
@@ -14386,10 +14386,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 62,8 % (bande 40–65 %).",
+            "message": "Part foncière 62,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 62.8
+              "land_share_pct": 62.7
             }
           },
           {
@@ -14496,10 +14496,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 51,1 % (bande 40–65 %).",
+            "message": "Part foncière 50,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 51.1
+              "land_share_pct": 50.7
             }
           },
           {
@@ -14603,10 +14603,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,6 % (bande 40–65 %).",
+            "message": "Part foncière 60,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.6
+              "land_share_pct": 60.1
             }
           },
           {
@@ -14713,10 +14713,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 69,3 % (bande 40–65 %).",
+            "message": "Part foncière 69,2 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 69.3
+              "land_share_pct": 69.2
             }
           },
           {
@@ -14820,10 +14820,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 52,0 % (bande 40–65 %).",
+            "message": "Part foncière 51,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 52.0
+              "land_share_pct": 51.3
             }
           },
           {
@@ -14930,10 +14930,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 55,0 % (bande 40–65 %).",
+            "message": "Part foncière 55,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 55.0
+              "land_share_pct": 55.1
             }
           },
           {
@@ -15037,10 +15037,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 73,8 % (bande 40–65 %).",
+            "message": "Part foncière 73,7 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 73.8
+              "land_share_pct": 73.7
             }
           },
           {
@@ -15144,10 +15144,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,9 % (bande 40–65 %).",
+            "message": "Part foncière 59,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.9
+              "land_share_pct": 59.0
             }
           },
           {
@@ -15257,10 +15257,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,9 % (bande 40–65 %).",
+            "message": "Part foncière 56,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.9
+              "land_share_pct": 56.7
             }
           },
           {
@@ -15368,10 +15368,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,3 % (bande 40–65 %).",
+            "message": "Part foncière 48,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.3
+              "land_share_pct": 48.3
             }
           },
           {
@@ -15479,10 +15479,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,3 % (bande 40–65 %).",
+            "message": "Part foncière 57,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.3
+              "land_share_pct": 57.4
             }
           },
           {
@@ -15590,10 +15590,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,4 % (bande 40–65 %).",
+            "message": "Part foncière 57,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.4
+              "land_share_pct": 57.3
             }
           },
           {
@@ -15812,10 +15812,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,9 % (bande 40–65 %).",
+            "message": "Part foncière 58,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.9
+              "land_share_pct": 58.8
             }
           },
           {
@@ -16475,10 +16475,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,2 % (bande 40–65 %).",
+            "message": "Part foncière 57,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.2
+              "land_share_pct": 57.5
             }
           },
           {
@@ -16586,10 +16586,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,2 % (bande 40–65 %).",
+            "message": "Part foncière 59,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.2
+              "land_share_pct": 59.6
             }
           },
           {
@@ -16808,10 +16808,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,9 % (bande 40–65 %).",
+            "message": "Part foncière 58,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.9
+              "land_share_pct": 58.0
             }
           },
           {
@@ -17030,10 +17030,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,4 % (bande 40–65 %).",
+            "message": "Part foncière 49,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.4
+              "land_share_pct": 49.9
             }
           },
           {
@@ -17141,10 +17141,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 42,1 % (bande 40–65 %).",
+            "message": "Part foncière 42,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 42.1
+              "land_share_pct": 42.2
             }
           },
           {
@@ -17252,10 +17252,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,3 % (bande 40–65 %).",
+            "message": "Part foncière 50,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.3
+              "land_share_pct": 50.5
             }
           },
           {
@@ -17363,10 +17363,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 59,2 % (bande 40–65 %).",
+            "message": "Part foncière 59,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 59.2
+              "land_share_pct": 59.1
             }
           },
           {
@@ -17474,10 +17474,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,2 % (bande 40–65 %).",
+            "message": "Part foncière 55,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.2
+              "land_share_pct": 55.2
             }
           },
           {
@@ -17585,10 +17585,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 48,9 % (bande 40–65 %).",
+            "message": "Part foncière 49,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 48.9
+              "land_share_pct": 49.0
             }
           },
           {
@@ -17696,10 +17696,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,3 % (bande 40–65 %).",
+            "message": "Part foncière 51,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.3
+              "land_share_pct": 51.7
             }
           },
           {
@@ -17807,10 +17807,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,2 % (bande 40–65 %).",
+            "message": "Part foncière 49,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.2
+              "land_share_pct": 49.4
             }
           },
           {
@@ -18029,10 +18029,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,6 % (bande 40–65 %).",
+            "message": "Part foncière 55,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.6
+              "land_share_pct": 55.5
             }
           },
           {
@@ -18362,10 +18362,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,2 % (bande 40–65 %).",
+            "message": "Part foncière 55,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.2
+              "land_share_pct": 55.7
             }
           },
           {
@@ -18473,10 +18473,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 63,7 % (bande 40–65 %).",
+            "message": "Part foncière 63,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 63.7
+              "land_share_pct": 63.3
             }
           },
           {
@@ -18584,10 +18584,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 63,2 % (bande 40–65 %).",
+            "message": "Part foncière 62,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 63.2
+              "land_share_pct": 62.2
             }
           },
           {
@@ -18695,10 +18695,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 49,2 % (bande 40–65 %).",
+            "message": "Part foncière 50,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 49.2
+              "land_share_pct": 50.7
             }
           },
           {
@@ -18806,10 +18806,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,7 % (bande 40–65 %).",
+            "message": "Part foncière 56,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.7
+              "land_share_pct": 56.8
             }
           },
           {
@@ -18917,10 +18917,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,6 % (bande 40–65 %).",
+            "message": "Part foncière 55,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.6
+              "land_share_pct": 55.5
             }
           },
           {
@@ -19028,10 +19028,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 59,1 % (bande 40–65 %).",
+            "message": "Part foncière 59,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 59.1
+              "land_share_pct": 59.0
             }
           },
           {
@@ -19250,10 +19250,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 62,2 % (bande 40–65 %).",
+            "message": "Part foncière 62,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 62.2
+              "land_share_pct": 62.8
             }
           },
           {
@@ -19361,10 +19361,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,7 % (bande 40–65 %).",
+            "message": "Part foncière 57,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.7
+              "land_share_pct": 57.4
             }
           },
           {
@@ -19472,10 +19472,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 54,4 % (bande 40–65 %).",
+            "message": "Part foncière 53,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 54.4
+              "land_share_pct": 53.9
             }
           },
           {
@@ -19694,10 +19694,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 47,8 % (bande 40–65 %).",
+            "message": "Part foncière 48,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 47.8
+              "land_share_pct": 48.6
             }
           },
           {
@@ -19805,10 +19805,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,7 % (bande 40–65 %).",
+            "message": "Part foncière 59,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.7
+              "land_share_pct": 59.0
             }
           },
           {
@@ -19916,10 +19916,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,2 % (bande 40–65 %).",
+            "message": "Part foncière 58,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.2
+              "land_share_pct": 58.0
             }
           },
           {
@@ -20027,10 +20027,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 54,3 % (bande 40–65 %).",
+            "message": "Part foncière 53,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 54.3
+              "land_share_pct": 53.7
             }
           },
           {
@@ -20138,10 +20138,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 52,1 % (bande 40–65 %).",
+            "message": "Part foncière 51,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 52.1
+              "land_share_pct": 51.6
             }
           },
           {
@@ -20249,10 +20249,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,1 % (bande 40–65 %).",
+            "message": "Part foncière 56,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.1
+              "land_share_pct": 56.7
             }
           },
           {
@@ -20360,10 +20360,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 53,9 % (bande 40–65 %).",
+            "message": "Part foncière 54,0 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 53.9
+              "land_share_pct": 54.0
             }
           },
           {
@@ -20471,10 +20471,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 57,2 % (bande 40–65 %).",
+            "message": "Part foncière 55,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 57.2
+              "land_share_pct": 55.6
             }
           },
           {
@@ -20582,10 +20582,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 54,2 % (bande 40–65 %).",
+            "message": "Part foncière 54,1 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 54.2
+              "land_share_pct": 54.1
             }
           },
           {
@@ -20693,10 +20693,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 51,9 % (bande 40–65 %).",
+            "message": "Part foncière 51,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 51.9
+              "land_share_pct": 51.8
             }
           },
           {
@@ -20804,10 +20804,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,6 % (bande 40–65 %).",
+            "message": "Part foncière 50,3 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.6
+              "land_share_pct": 50.3
             }
           },
           {
@@ -20915,10 +20915,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 51,2 % (bande 40–65 %).",
+            "message": "Part foncière 51,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 51.2
+              "land_share_pct": 51.6
             }
           },
           {
@@ -21026,10 +21026,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 50,1 % (bande 40–65 %).",
+            "message": "Part foncière 50,2 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 50.1
+              "land_share_pct": 50.2
             }
           },
           {
@@ -21359,10 +21359,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,5 % (bande 40–65 %).",
+            "message": "Part foncière 57,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.5
+              "land_share_pct": 57.5
             }
           },
           {
@@ -21468,10 +21468,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 54,3 % (bande 40–65 %).",
+            "message": "Part foncière 53,7 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 54.3
+              "land_share_pct": 53.7
             }
           },
           {
@@ -21575,10 +21575,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 35,0 % (bande 40–65 %).",
+            "message": "Part foncière 34,2 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 35.0
+              "land_share_pct": 34.2
             }
           },
           {
@@ -22006,10 +22006,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 61,5 % (bande 40–65 %).",
+            "message": "Part foncière 61,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 61.5
+              "land_share_pct": 61.6
             }
           },
           {
@@ -22113,10 +22113,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 56,7 % (bande 40–65 %).",
+            "message": "Part foncière 56,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 56.7
+              "land_share_pct": 56.6
             }
           },
           {
@@ -22333,10 +22333,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 43,6 % (bande 40–65 %).",
+            "message": "Part foncière 40,6 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 43.6
+              "land_share_pct": 40.6
             }
           },
           {
@@ -22440,10 +22440,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 63,3 % (bande 40–65 %).",
+            "message": "Part foncière 63,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 63.3
+              "land_share_pct": 63.8
             }
           },
           {
@@ -22657,10 +22657,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 53,7 % (bande 40–65 %).",
+            "message": "Part foncière 54,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 53.7
+              "land_share_pct": 54.5
             }
           },
           {
@@ -22767,10 +22767,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 62,9 % (bande 40–65 %).",
+            "message": "Part foncière 63,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 62.9
+              "land_share_pct": 63.4
             }
           },
           {
@@ -22981,10 +22981,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,6 % (bande 40–65 %).",
+            "message": "Part foncière 58,5 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.6
+              "land_share_pct": 58.5
             }
           },
           {
@@ -23091,10 +23091,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 60,7 % (bande 40–65 %).",
+            "message": "Part foncière 61,4 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 60.7
+              "land_share_pct": 61.4
             }
           },
           {
@@ -23198,10 +23198,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 58,9 % (bande 40–65 %).",
+            "message": "Part foncière 57,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 58.9
+              "land_share_pct": 57.9
             }
           },
           {
@@ -23305,10 +23305,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 49,5 % (bande 40–65 %).",
+            "message": "Part foncière 49,8 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 49.5
+              "land_share_pct": 49.8
             }
           },
           {
@@ -23415,10 +23415,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 25,9 % (bande 40–65 %).",
+            "message": "Part foncière 25,7 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 25.9
+              "land_share_pct": 25.7
             }
           },
           {
@@ -23523,10 +23523,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 34,9 % (bande 40–65 %).",
+            "message": "Part foncière 34,5 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 34.9
+              "land_share_pct": 34.5
             }
           },
           {
@@ -23631,10 +23631,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 25,2 % (bande 40–65 %).",
+            "message": "Part foncière 24,2 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 25.2
+              "land_share_pct": 24.2
             }
           },
           {
@@ -23739,10 +23739,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 67,3 % (bande 40–65 %).",
+            "message": "Part foncière 38,6 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 67.3
+              "land_share_pct": 38.6
             }
           },
           {
@@ -23847,10 +23847,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 31,1 % (bande 40–65 %).",
+            "message": "Part foncière 30,5 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 31.1
+              "land_share_pct": 30.5
             }
           },
           {
@@ -23955,10 +23955,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "WARN",
-            "message": "Part foncière 29,7 % (bande 40–65 %).",
+            "message": "Part foncière 28,0 % (bande 40–65 %).",
             "adaptation": "Hors bande : cœur très dense ou imputation à confronter au méthodo — signalé, jamais une cible à atteindre.",
             "detail": {
-              "land_share_pct": 29.7
+              "land_share_pct": 28.0
             }
           },
           {
@@ -24063,10 +24063,10 @@
             "check": "land_share_band",
             "category": "validation",
             "severity": "OK",
-            "message": "Part foncière 43,4 % (bande 40–65 %).",
+            "message": "Part foncière 42,9 % (bande 40–65 %).",
             "adaptation": null,
             "detail": {
-              "land_share_pct": 43.4
+              "land_share_pct": 42.9
             }
           },
           {

@@ -48,8 +48,10 @@ The pipeline is a value-decomposition chain, and the decisive discipline is that
   (beyond 5,000 m², a subdivision site: 0.75, net of roads) and only a yard
   in A/N zones. Building-less urban land takes its IRIS's rate and the same
   effective area as a built plot of its zone and size, so building does not
-  change a plot's land value below the commune's 99th-percentile plot (built
-  plots are capped there); an AU site is valued as U land × 0.75, roads
+  change a plot's land value below the commune's 99th-percentile plot
+  (residential plots are capped there; larger non-residential sites are valued
+  as the vacant land beside them, since Brest airport's terminal had priced its
+  whole neighbourhood, 2026-12-24); an AU site is valued as U land × 0.75, roads
   deducted once.
   An LVT taxes land as if vacant at its permitted use; the residual follows
   the floor area standing on the plot (current use). Built parcels dominated
@@ -292,9 +294,9 @@ band, so error propagates visibly rather than silently.
   Annemasse, Roubaix, Cahors, Figeac, Sète and La Rochelle keep single pilot costs.
 - **The 40–65 % band is a metro-wide reference, not a per-commune test.** 34
   communes now sit above it, nearly all contiguous to Paris (itself 75 %), where
-  Gemini judges 65–75 % normal; 8 are below, five of them in the Brest métropole
+  Gemini judges 65–75 % normal; 9 are below, six of them in the Brest métropole
   (sourced costs of December 2026). Neuilly (78 %) and
-  Fleurieu-sur-Saône (72 %) remain the ones to check.
+  Fleurieu-sur-Saône (71 %) remain the ones to check.
 - **Maintained-stock parameters are judgement calls** (30-year cap, 1.2–2.5 ramp),
   informed by the literature but not estimated; a DPE condition signal would ground
   effective age in the building rather than the neighbourhood price.

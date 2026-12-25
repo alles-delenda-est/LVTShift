@@ -307,7 +307,8 @@ each building-less urban parcel is now read twice:
   Open-space words count in U zones only.
 - **BD TOPO.** The share of the parcel under public open space (*espace
   public*: parks, squares, gardens), cemeteries, sports grounds and water, or
-  under business, transport (car parks excepted) and public-facility sites.
+  under business, transport (car parks excepted, airfields included since
+  2026-12-24) and public-facility sites.
 
 The plan decides where it states a use: the tax is on land at its permitted
 use, and BD TOPO maps current use, so a car park or a private sports ground in
@@ -323,8 +324,9 @@ has no built land in the pool) × effective plot area × its zone's reference
 density^0.5. The built plots' area cap does not apply (a large building-less
 site is development land); otherwise the effective area is a built plot's of
 the same zone and size (*Effective plot*, §3.7), so building on a plot does not
-change its land value, up to the commune's 99th-percentile plot, where built
-plots are capped (copropriété parks, estates) and vacant ones are not; strips,
+change its land value, up to the commune's 99th-percentile plot, where
+residential plots are capped (copropriété parks, estates) and vacant ones are
+not; strips,
 AU and business land have their own rules below. In a house-scale zone that
 means: in full up to twice
 the zone's median built plot; at the garden weight (0.25) up to
@@ -463,6 +465,26 @@ density = reference floor-area ratio of the zone      (permitted use)
     sells for 0.14–0.27 of a building-plot m². The rule does not apply in denser
     zones, where a large plot carries a large building; applied there, it moved
     land from blocks' plots to houses.
+- **Large non-residential sites** (`SITE_VALUE["large_sites"]`, 2026-12-24). A
+  terminal, hospital, shopping centre or office campus on a plot above the
+  99th-percentile cap stays out of its IRIS's sharing. It is valued as vacant
+  land of its size, zone and use beside it: the IRIS's rate × its whole
+  effective plot, × `activity_land_ratio` on business land (read as for vacant
+  land, §3.4). Until then it counted as a plot at the cap, and the rest of its
+  land value fell on its neighbours. In Guipavas, one terminal's land was
+  shared with 35 small plots: the vacant land around it, Brest airport, came
+  out at 1,300 €/m², ten times the commune's rate, and cut every other bill in
+  the commune. Keeping the site's own residual was tried and dropped: a
+  housing price per m² applied to such buildings gives 0.1 to 2.3 times the
+  IRIS's rate (10th–90th percentile, 251 sites in 14 communes); in business
+  zones those residuals add up to 0.49 of the full rate, close to the 0.45
+  ratio. Two limits: pooled business plots just below the cap do not take the
+  ratio, so there is a step at the cap on business land; and the commune's
+  built land total no longer equals the sum of residuals. A built site differs
+  from vacant land in two cases: in an AU zone it is already serviced, so no
+  roads are deducted; and in a U zone read as open space it keeps the building
+  rate, since a building stands there. Large residential estates stay pooled
+  and capped.
 - **Building and market value.** The building keeps its depreciated cost, and
   market value becomes land + building, with no land-share clip. The site can be
   worth more than the floor-based market value of what stands on it: 11 % of the
@@ -503,7 +525,7 @@ percentile, the surplus and yard rules) come from German tables and French
 plot-sale studies; none is estimated on French sales of built property.
 Sensitivity (Lyon, Villeurbanne, Cahors; runs of early November 2026 under
 the 4:1 split rate, not yet re-run for the land-only tax, which puts the
-typical house at +75 % in Lyon and +64 % in Villeurbanne):
+typical house at +70 % in Lyon and +67 % in Villeurbanne):
 - **Density elasticity.** At 0.3 or 0.7 instead of 0.5, the typical house goes
   from +85 to +53 % in Lyon (+69 % central) and from +72 to +39 % in
   Villeurbanne (+55 %).
@@ -958,8 +980,9 @@ by the same factor. Only those parcels move, pooled as the site value pools
 them (by IRIS, else the whole commune; both recorded in the households
 sidecar): parcels valued at replacement cost (sheds, retail boxes) and
 parcels floored at the farmland value do not. Building-less land valued at
-site value moves by its IRIS's factor (the commune's where it took the
-commune's rate) without entering the IRIS total (`export_web._cost_shocked_land`;
+site value, and large non-residential sites (§3.4), move by their IRIS's
+factor (the commune's where they took the commune's rate) without entering the
+IRIS total (`export_web._cost_shocked_land`;
 code review, 2026-11-12; sidecar flag `site_vacant`, 2026-11-24). Each
 leg re-shares each commune's levy and reports the land share it implies. The
 shock is applied to the exported land values, not by re-running the
@@ -990,8 +1013,8 @@ dwellings, so a 200-flat block counts 200 times) and, for reference, the plain
 **parcel median**. The site draws the total as the bar and the household as a
 marker. The parcel median misleads where poorer areas mix many small houses
 with a few large blocks: in Villeurbanne the poorest fifth's median parcel pays
-+17.7 % and the group as a whole +0.1 %, while its typical household pays
-−23.9 % (central baseline), because the large blocks, where most of its
++23.4 % and the group as a whole +1.5 %, while its typical household pays
+−21.8 % (central baseline), because the large blocks, where most of its
 households live, gain the most.
 Dwellings come from BD TOPO `nombre_de_logements` (area-shared across parcels);
 residential parcels without a count are imputed (a house = 1; flats = gross floor
@@ -1011,12 +1034,12 @@ house: in the October 2026 payloads, before site value, a Lyon block's median
 change was +800 € against +267 € for a house, which read as flats paying three
 times more when in percentage the block (+9.6 %) paid half what the house did
 (+20.6 %). Per dwelling the gap reversed: +34 € in a block against +287 € in a
-house. Under the current payloads, a Lyon block's median parcel pays −1,453 €
-and its typical dwelling −170 €, a house +873 € and +901 €. The site shows the
+house. Under the current payloads, a Lyon block's median parcel pays −1,504 €
+and its typical dwelling −175 €, a house +833 € and +856 €. The site shows the
 per-dwelling figure; without counts, it labels a building category's figure
 "par immeuble". The chart's percentage remains a parcel median, so the two
 figures can differ in sign, because large blocks weigh more in the
-per-dwelling median (Sète, flats in co-ownership: +0.3 % per parcel, −46 € per
+per-dwelling median (Sète, flats in co-ownership: +0.1 % per parcel, −44 € per
 dwelling).
 The disclosure rule is the income groups' rule: at least 11 parcels with
 dwellings, every parcel counted, no parcel holding more than a tenth of the
@@ -1029,7 +1052,7 @@ typical household's change in % (`share_dwellings_paying_more_pct`,
 `household_median_change_pct`), shown under the Résultats win/lose chart beside
 the share of parcels. Each category also publishes its **total change**
 (`total_change_pct`): medians can all fall while the levy is unchanged when a
-minority pays much more (La Rochelle, houses: −1.1 % at the median, +21.2 % in
+minority pays much more (La Rochelle, houses: −3.2 % at the median, +18.1 % in
 total). Vacant land, which pays no tax today and so has no %, publishes its total
 in euros instead (`total_change_eur`, to the thousand). No category publishes
 both: the reform is revenue-neutral, so the euro totals of a commune's
@@ -1053,13 +1076,13 @@ maintained-stock rule (§3.1) values such buildings at a 30-year effective age,
 which brought Paris to 83.3 % with 34.8 % of built parcels still at the bound.
 With both sides of the residual on habitable area, the calibrated costs and the
 per-type non-residential valuation (§3.1, §3.4, §4), Paris comes out at
-**75.4 %** with 3.6 % of built parcels whose residual sits at the bound: its
+**75.3 %** with 3.6 % of built parcels whose residual sits at the bound: its
 land share is measured, not set by the cap. No commune has more than half its
 built parcels at the cap; Neuilly-sur-Seine has the most (19.0 %), and the
 preflight `land_share_clip` check warns nowhere. Lyon is at 60.4 %, the Paris
-ring 63.8 % and the Lyon ring 54.5 %. Across the 221 modelled communes, 34 lie
-above 65 % and 8 below 40 %: five around Brest (25.2 % in Guilers to 34.9 % in
-Gouesnou), Capinghem 35.0 %, Cahors 38.1 % and Limeil-Brévannes 39.2 %. Figures
+ring 63.8 % and the Lyon ring 54.1 %. Across the 221 modelled communes, 34 lie
+above 65 % and 9 below 40 %: six around Brest (24.2 % in Guilers to 38.6 % in
+Guipavas), Capinghem 34.2 %, Cahors 38.0 % and Limeil-Brévannes 38.2 %. Figures
 are those of the ingestion register of 24 December 2026
 (`docs/INGESTION_REGISTER.md`); under site value the clip bounds
 only the residual that sets each IRIS's land total, so a parcel's own share can
@@ -1072,8 +1095,8 @@ balance sheet puts built land at 51 % of land + dwellings at end-2023, 44 % for
 households alone), not a
 test each commune must pass. Communes contiguous to Paris (itself 75 %)
 naturally sit at 65–75 %, and land is 65–75 % of value in prime office
-districts (Gemini review). Of the 34 communes above 65 %, 29 are in the
-inner ring around Paris (Puteaux 72.3 %, Saint-Cloud 74.5 %, Clichy 72.4 %,
+districts (Gemini review). Of the 34 communes above 65 %, 30 are in the
+inner ring around Paris (Puteaux 72.0 %, Saint-Cloud 74.2 %, Clichy 72.3 %,
 Courbevoie, Pantin…); the register's WARN outside the
 range is a prompt to look, not a failure.
 
@@ -1273,7 +1296,7 @@ density (§3.4, §3.6), on the payloads published since (same columns):
   groups.
 - **The levy that changes payer** rises again, to 23 % (Paris) – 43 % (Grenoble).
 
-*Building-less land at site value (run of 24 November 2026).* Vacant urban land
+*Building-less land at site value (rule of 24 November 2026).* Vacant urban land
 valued like built land of its IRIS and zone, open space as natural land,
 business land at the business-land ratio (§3.4, *Building-less urban land*),
 with the BD TOPO cross-check; AU land valued against its IRIS's same-use fabric
@@ -1284,33 +1307,37 @@ model, because the copy of the source data used in November was not kept:
 differences of at most 1.7 points for an income group (group total and typical
 household) and 3.8 points for a category other than vacant land, with no change
 of sign. The ten territories added in December (Lille to Équennes-Éramecourt)
-were run again the same day with sourced construction costs (§4).
+were run again the same day with sourced construction costs (§4). All 221
+communes were recomputed on 24 December 2026 with the rule for large
+non-residential sites and airfields as business land (§3.4). With that rule
+switched off, 219 of them reproduce the figures published before it exactly;
+the other two, Guipavas and Gouesnou, hold Brest airport.
 Same columns as above, payloads published since:
 
 | | Shift, % of levy | Houses | 2–4 | 5+ | Commercial | Q1 / Q5 totals |
 |---|---|---|---|---|---|---|
-| Grenoble | 40.2 | +71.4 | +25.7 | −29.9 | +24.8 | −49.1 / −0.4 |
-| Annemasse | 36.3 | +103.9 | +13.5 | −34.5 | +13.2 | −19.6 / −14.4 |
-| Villeurbanne | 32.6 | +61.7 | +27.5 | −26.4 | +57.9 | +0.1 / −4.8 |
-| Roubaix | 39.6 | −23.8 | −29.2 | −42.5 | −20.9 | −33.3 / +48.5 |
-| Cahors | 38.6 | +5.4 | −16.6 | −39.5 | −38.1 | — / — |
-| Montreuil | 33.6 | +49.9 | +22.5 | −31.3 | +33.1 | −10.5 / +11.4 |
-| Figeac | 38.2 | −5.4 | −28.4 | −54.3 | −31.1 | — / — |
-| Sète | 33.7 | +38.0 | +0.4 | −37.5 | +33.3 | −21.9 / +5.1 |
-| La Rochelle | 36.4 | −2.2 | −16.5 | −37.2 | −1.7 | −9.3 / −0.6 |
-| Paris | 23.3 | +117.9 | +35.8 | −14.8 | +67.1 | −25.3 / +6.3 |
-| Lyon | 28.3 | +74.2 | +22.7 | −16.2 | +11.6 | −17.1 / +9.1 |
-| Paris extra-muros (petite couronne) | 35.1 | +40.2 | +12.8 | −35.5 | +28.4 | −7.9 / +2.1 |
-| Lyon extra-muros (Métropole hors Lyon) | 38.3 | +39.9 | 0.0 | −39.8 | −27.8 | −5.5 / −1.1 |
-| Lille | 37.2 | −8.6 | −21.1 | −20.0 | −75.4 | −3.2 / +7.6 |
-| Lille et première couronne (19 communes) | 38.0 | +10.9 | −13.2 | −27.1 | −62.3 | +2.2 / +9.4 |
-| Brest | 37.2 | +21.6 | −1.4 | −28.7 | −14.3 | −15.8 / +21.4 |
-| Brest et Brest métropole (8 communes) | 39.1 | −4.9 | −15.6 | −35.4 | −33.8 | −15.8 / +21.4 |
-| Bourg-en-Bresse *(2024 REI)* | 37.4 | +62.7 | +9.5 | −33.2 | +12.5 | +14.0 / +0.7 |
-| Angoulême | 38.9 | +6.9 | −21.3 | −52.8 | +4.1 | −11.8 / +11.3 |
-| Épernay | 39.2 | +41.5 | −0.3 | −44.5 | −19.5 | +11.6 / +21.9 |
+| Grenoble | 40.3 | +68.0 | +22.8 | −31.1 | +23.2 | −49.6 / −1.5 |
+| Annemasse | 36.1 | +100.8 | +11.7 | −34.3 | +14.0 | −23.7 / −13.0 |
+| Villeurbanne | 31.2 | +66.7 | +31.2 | −24.5 | +53.4 | +1.5 / −1.3 |
+| Roubaix | 39.4 | −26.4 | −31.5 | −44.0 | −22.8 | −35.5 / +39.2 |
+| Cahors | 38.7 | +6.0 | −16.1 | −39.6 | −37.5 | — / — |
+| Montreuil | 33.8 | +48.1 | +20.6 | −33.4 | +30.9 | −10.5 / +10.7 |
+| Figeac | 38.3 | −5.2 | −29.1 | −54.8 | −31.7 | — / — |
+| Sète | 33.5 | +37.6 | +0.1 | −37.5 | +33.8 | −21.6 / +3.4 |
+| La Rochelle | 36.3 | −3.2 | −17.4 | −37.4 | −1.4 | −10.6 / +1.2 |
+| Paris | 23.0 | +117.2 | +36.5 | −14.4 | +65.5 | −25.6 / +7.1 |
+| Lyon | 29.2 | +69.7 | +20.2 | −16.6 | +10.4 | −19.5 / +9.2 |
+| Paris extra-muros (petite couronne) | 34.9 | +38.5 | +11.5 | −36.5 | +25.9 | −10.2 / +0.7 |
+| Lyon extra-muros (Métropole hors Lyon) | 37.8 | +39.7 | +0.3 | −39.2 | −27.8 | −4.1 / +1.7 |
+| Lille | 36.3 | −11.2 | −23.4 | −22.4 | −75.7 | −8.1 / +4.6 |
+| Lille et première couronne (19 communes) | 36.9 | +9.1 | −14.8 | −29.1 | −61.4 | −0.5 / +6.9 |
+| Brest | 36.2 | +22.1 | −0.8 | −29.7 | −14.9 | −13.7 / +20.9 |
+| Brest et Brest métropole (8 communes) | 35.1 | +1.2 | −12.6 | −35.3 | −29.1 | −13.7 / +20.9 |
+| Bourg-en-Bresse *(2024 REI)* | 37.3 | +57.4 | +6.9 | −34.4 | +10.4 | +10.0 / +0.1 |
+| Angoulême | 38.3 | +3.0 | −23.7 | −53.4 | +2.6 | −13.1 / +9.8 |
+| Épernay | 39.6 | +36.9 | −3.9 | −45.8 | −21.5 | +7.9 / +19.3 |
 | Marboz *(2024 REI)* | 36.8 | +29.7 | −3.5 | −16.7 | −75.2 | — / — |
-| Gimont | 53.8 | −35.9 | −59.3 | −54.8 | −69.9 | — / — |
+| Gimont | 53.8 | −35.9 | −59.3 | −54.7 | −69.9 | — / — |
 | Équennes-Éramecourt *(8 DVF sales)* | 37.9 | −17.5 | — | — | — | — / — |
 
 - **The correction runs both ways.** Vacant land's share of the levy falls
@@ -1320,14 +1347,24 @@ Same columns as above, payloads published since:
   was €141/m² against €1,229 now).
 - **Robust (expanded to 23 territories / 221 unique communes in December
   2026):** large blocks pay less in all 22 territories that have them
-  (Équennes-Éramecourt has none); houses pay more in 16 of 23 territories under
-  the central case (18 under the local variant); the poorest fifth fares better
+  (Équennes-Éramecourt has none); houses pay more in 17 of 23 territories under
+  the central case (19 under the local variant); the poorest fifth fares better
   than the richest in 15 of the 17 with income groups (Brest
   counted once, its métropole's split being the city's own; exceptions: Villeurbanne
-  +0.1 % vs −4.8 %, and Bourg-en-Bresse +14.0 % vs +0.7 %). For Ain communes
+  +1.5 % vs −1.3 %, and Bourg-en-Bresse +10.0 % vs +0.1 %). For Ain communes
   whose 2025 REI is not yet published on OFGL (Bourg-en-Bresse, Marboz), the
   baseline and unbuilt-tax loaders fall back to 2024.
-- **Moved most:** Grenoble's richest fifth (−9.0 → −0.4 %) and La Rochelle's
+- **What the large-site rule changed (24 December 2026).** Guipavas: land share
+  67.3 → 38.6 %, houses in total −64 → +5 %;
+  hence Brest métropole, land share 45.8 → 40.3 %, typical house −4.9 → +1.2 %.
+  Elsewhere large business sites carry more of the levy and houses less: across
+  the 221 communes the median change is −0.8 point for houses in total and
+  +5 points for commercial property. The commercial total moves by more than
+  50 points in ten communes and changes sign in 23. They are not named: a few
+  properties can make up most of that total. The poorest
+  fifth's total now falls in 14 of 17 territories (13 before): the Lille ring
+  joins them (+2.2 → −0.5 %).
+- **Moved most in November:** Grenoble's richest fifth (−9.0 → −0.4 %) and La Rochelle's
   (−3.5 → −0.6 %); PR #85 moved houses in the house-scale towns and the Lyon
   ring (Cahors +7.3 → +5.4 %, Figeac −3.5 → −5.6 %, La Rochelle
   −0.7 → −2.2 %, Lyon ring +44.0 → +39.9 %) as large vacant sites take more of
@@ -1444,7 +1481,8 @@ published file (CI test).
   - density elasticity 0.5 (German conversion coefficients, 0.45–0.54);
   - reference density at the 75th percentile of the zone label's realised
     floor-area ratio (at least 20 parcels, else zone type, else commune);
-  - plot capped at the commune's 99th percentile;
+  - plot capped at the commune's 99th percentile, non-residential plots above
+    it being valued as vacant land instead (`large_sites`);
   - surplus land beyond 2 × the zone's median plot at 0.25 up to 5,000 m² and
     at 0.75 beyond (PR #85), on every parcel of a house-scale zone (reference
     below 1), built or vacant, whatever stands on it (until 2026-11-11: on
@@ -1507,12 +1545,12 @@ published file (CI test).
 - **Top-down land share** — total land ÷ total built real-estate value should sit
   near INSEE's national balance sheet (44–51 % land at end-2023). Cahors came to ~53 % after
   the DPE construction-year fix (it was a degenerate 85 % before — see §6) and
-  is at 38.1 % with the per-type non-residential valuation. The 40–65 % range
+  is at 38.0 % with the per-type non-residential valuation. The 40–65 % range
   is a metro-wide reference, not a per-commune test (§3.7).
 - **Sign checks** — agricultural/natural land, outside the reform, bears none of
   the levy (1.1 % in Cahors before it was excluded); under-used constructible land pays *more* (the LVT
   incentive); the Montreuil income gradient is progressive (group totals,
-  central baseline: poorest fifth −10.5 %, richest +11.4 %).
+  central baseline: poorest fifth −10.5 %, richest +10.7 %).
 - **Today's-tax split** — the industrial reconstruction (WC75 ÷ 2020 rate),
   run on every commune in France, gives 5.7 % of the TFPB base, exactly the
   Cour des comptes figure; the CFE industrial line agrees commune by commune
@@ -1533,9 +1571,9 @@ Ranked by how much they move published (category/quintile) results.
      of the professional base nationally (8.6 % against the Cour des comptes'
      22 %). The published alternative is local: the business share implied by
      the 2017 taxe d'habitation (§3.5). It is higher than the central case in
-     the cities, so households pay more: Paris's poorest fifth goes from −25.3
-     to −15.2 %, Lyon's from −17.1 to −6.5 %, and Paris commercial bills from
-     +67.1 % to +13.0 % (median change; §3.7). The reform's new bills are the
+     the cities, so households pay more: Paris's poorest fifth goes from −25.6
+     to −15.5 %, Lyon's from −19.5 to −9.3 %, and Paris commercial bills from
+     +65.5 % to +12.0 % (median change; §3.7). The reform's new bills are the
      same in both cases; only the starting point moves. The undercount is
      not uniform: it is larger where many premises are vacant or occupied by
      public bodies and associations, as in Paris.
@@ -1679,10 +1717,10 @@ Ranked by how much they move published (category/quintile) results.
     share deducts the land roads take, not the cost of building them (VRD);
     `AU` land takes the density of its IRIS's same-use fabric and ignores the
     plan's own density target (OAP); a very large site in a dense zone (a rail
-    yard) keeps its whole area; built plots remain capped at the commune's 99th
-    percentile (to protect copropriété parks and estates) whereas vacant plots
-    are uncapped, so above that threshold a vacant plot is valued higher than an
-    identical built plot (removing the cap in house-scale zones would be a
+    yard) keeps its whole area; residential plots remain capped at the commune's
+    99th percentile (to protect copropriété parks and estates) whereas vacant
+    plots and large non-residential sites are uncapped, so above that threshold
+    a vacant plot is valued higher than an identical residential plot (removing the cap in house-scale zones would be a
     separate economic choice); (b) *built* shed-type business
     land (DRC, §3.4) remains anchored to DVF terrain-à-bâtir sales while *vacant*
     business land now uses site value × `activity_land_ratio`, opening a gap

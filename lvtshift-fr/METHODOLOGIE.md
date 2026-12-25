@@ -344,8 +344,8 @@ désormais lu deux fois :
   lus seuls. Les mots de l'espace ouvert ne comptent qu'en zone U.
 - **La BD TOPO.** La part de la parcelle couverte par l'espace public ouvert
   (*espace public* : parcs, squares, jardins), les cimetières, les terrains de
-  sport et l'eau, ou par les sites d'activité, de transport (hors parkings) et
-  d'équipement.
+  sport et l'eau, ou par les sites d'activité, de transport (hors parkings,
+  aérodromes compris depuis le 24 décembre 2026) et d'équipement.
 
 Le plan décide là où il déclare une vocation : l'impôt porte sur le sol à son
 usage permis, et la BD TOPO décrit l'usage actuel, si bien qu'un parking ou un
@@ -366,8 +366,8 @@ de sa zone^0,5. Le plafond de surface des parcelles bâties ne s'applique pas
 effective est celle d'une parcelle bâtie de même zone et de même taille
 (*Parcelle effective*, §3.7), si bien que bâtir sur une parcelle ne change pas
 la valeur de son terrain, jusqu'à la parcelle du 99ᵉ centile de la commune, où
-les parcelles bâties sont plafonnées (parcs de copropriété, domaines) et les
-nues non ; les bandes, le terrain AU et le foncier d'activité ont leurs propres
+les parcelles d'habitation sont plafonnées (parcs de copropriété, domaines) et
+les nues non ; les bandes, le terrain AU et le foncier d'activité ont leurs propres
 règles ci-dessous. En zone à l'échelle de la maison, cela donne : en entier jusqu'à deux fois la parcelle bâtie médiane de la zone ; au
 poids d'un jardin (0,25) jusqu'à `SITE_VALUE["subdivision_threshold_m2"]` =
 5 000 m², le domaine d'un terrain de maison avec grand jardin (EPTB, DVF) ;
@@ -526,6 +526,28 @@ densité = coefficient de référence de la zone      (usage permis)
     pas dans les zones plus denses, où une grande parcelle porte un grand
     bâtiment ; appliquée là, elle déplaçait du terrain des parcelles
     d'immeubles vers les maisons.
+- **Grands sites non résidentiels** (`SITE_VALUE["large_sites"]`, 24 décembre
+  2026). Une aérogare, un hôpital, un centre commercial ou un campus de bureaux
+  sur une parcelle au-delà du plafond (99ᵉ centile) reste hors de la
+  répartition de son IRIS. Il est évalué comme un terrain nu voisin de même
+  taille, de même zone et de même usage : le taux de l'IRIS × toute sa surface
+  utile, × `activity_land_ratio` pour le foncier d'activité (lu comme pour les
+  terrains nus, §3.4). Jusque-là, il comptait comme une parcelle au plafond, et
+  le reste de sa valeur de terrain retombait sur ses voisins. À Guipavas, le
+  terrain d'une seule aérogare était réparti avec 35 petites parcelles : les
+  terrains nus alentour, ceux de l'aéroport de Brest, ressortaient à
+  1 300 €/m², dix fois le taux de la commune, ce qui abaissait toutes les
+  autres cotisations de la commune. Garder le résiduel propre du site a été essayé puis écarté : un prix
+  au m² de logement appliqué à ces bâtiments donne de 0,1 à 2,3 fois le taux de
+  l'IRIS (10ᵉ–90ᵉ centiles, 251 sites dans 14 communes) ; en zone d'activité,
+  la somme de ces résiduels fait 0,49 fois le plein taux, proche du ratio de
+  0,45. Deux limites : les parcelles d'activité juste sous le plafond ne
+  prennent pas ce ratio, d'où une marche au plafond en foncier d'activité ; et
+  le total du terrain bâti de la commune n'égale plus la somme des résiduels.
+  Un site bâti diffère d'un terrain nu dans deux cas : en zone AU, il est déjà
+  viabilisé, donc aucune voirie n'est déduite ; en zone U lue comme espace
+  ouvert, il garde le taux du terrain bâti, puisqu'un bâtiment s'y dresse.
+  Les grands ensembles d'habitation restent répartis et plafonnés.
 - **Bâti et valeur de marché.** Le bâti garde son coût déprécié, et la valeur
   de marché devient terrain + bâti, sans bornage de la part foncière. Le site
   peut valoir plus que la valeur de marché, fondée sur le plancher, de ce qui
@@ -569,7 +591,7 @@ grandes parcelles et les maisons en zone dense. Les paramètres (la racine carr�
 et d'études françaises sur les ventes de terrains ; aucun n'est estimé sur des
 ventes françaises de biens bâtis. Sensibilité (Lyon, Villeurbanne, Cahors ; calculs de début novembre 2026 au
 taux scindé 4:1, pas encore refaits pour l'impôt sur le seul sol, qui porte la
-maison type à +75 % à Lyon et +64 % à Villeurbanne) :
+maison type à +70 % à Lyon et +67 % à Villeurbanne) :
 - **Élasticité à la densité.** À 0,3 ou 0,7 au lieu de 0,5, la maison type
   passe de +85 à +53 % à Lyon (+69 % en valeur centrale) et de +72 à +39 % à
   Villeurbanne (+55 %).
@@ -1078,8 +1100,9 @@ bougent du même facteur. Seules celles-là bougent, regroupées comme la valeur
 de site les regroupe (par IRIS, à défaut la commune entière ; l'un et l'autre
 notés dans le fichier annexe des ménages) : les parcelles évaluées au coût
 (hangars, grandes surfaces) et celles au plancher agricole ne bougent pas. Le
-terrain non bâti évalué à la valeur du site bouge du facteur de son IRIS (de la
-commune s'il en a pris le taux) sans entrer dans le total de l'IRIS
+terrain non bâti évalué à la valeur du site et les grands sites non
+résidentiels (§3.4) bougent du facteur de leur IRIS (de la commune s'ils en ont
+pris le taux) sans entrer dans le total de l'IRIS
 (`export_web._cost_shocked_land` ; revue de code du 12 novembre 2026 ; indicateur
 `site_vacant` du fichier annexe, 24 novembre 2026). Chaque
 hypothèse répartit de nouveau le produit de chaque commune et indique la part
@@ -1116,8 +1139,8 @@ un immeuble de 200 logements compte 200 fois) et, pour mémoire, la simple
 **médiane par parcelle**. Le site trace le total en barre et le ménage type en
 losange. La médiane par parcelle trompe là où les quartiers modestes mêlent
 beaucoup de petites maisons et quelques grands immeubles : à Villeurbanne, la
-parcelle médiane du quintile le plus pauvre paie +17,7 % et le groupe +0,1 %,
-alors que son ménage type paie −23,9 % (base centrale), car les grands
+parcelle médiane du quintile le plus pauvre paie +23,4 % et le groupe +1,5 %,
+alors que son ménage type paie −21,8 % (base centrale), car les grands
 immeubles, où vivent la plupart de ses ménages, sont les plus gagnants. Les logements viennent de BD TOPO
 (`nombre_de_logements`, réparti entre parcelles au prorata de l'emprise) ; les
 parcelles résidentielles sans décompte sont imputées (maison = 1 ; appartements =
@@ -1140,11 +1163,11 @@ comme des appartements payant trois fois plus, alors qu'en pourcentage
 l'immeuble (+9,6 %) payait deux fois moins que la maison (+20,6 %). Par logement,
 l'écart s'inversait : +34 € en immeuble collectif contre +287 € en maison. Depuis
 l'impôt sur le seul sol, la parcelle médiane d'un immeuble lyonnais paie
-−1 453 € et son logement type −170 €, une maison +873 € et +901 €. Le site affiche le chiffre par logement ; faute de décompte, il présente
+−1 504 € et son logement type −175 €, une maison +833 € et +856 €. Le site affiche le chiffre par logement ; faute de décompte, il présente
 celui d'une catégorie d'immeubles comme « par immeuble ». Le pourcentage du
 graphique reste une médiane par parcelle : les deux chiffres peuvent donc
 différer de signe, car le grand immeuble pèse davantage dans la médiane par
-logement (Sète, appartements en copropriété : +0,3 % par parcelle, −46 €
+logement (Sète, appartements en copropriété : +0,1 % par parcelle, −44 €
 par logement). La règle de diffusion est celle des groupes de revenu : au moins
 11 parcelles portant des logements, toutes décomptées, aucune ne réunissant plus
 d'un dixième des logements (`MAX_DWELLING_SHARE`). La limite était de la moitié
@@ -1158,7 +1181,7 @@ variation du ménage type en % (`share_dwellings_paying_more_pct`,
 perdants de la page Résultats, à côté de la part des parcelles. Chaque catégorie
 publie aussi sa **variation totale** (`total_change_pct`) : les médianes peuvent
 toutes baisser à produit constant quand une minorité paie beaucoup plus
-(La Rochelle, maisons : −1,1 % en médiane, +21,2 % au total). Le terrain nu, qui
+(La Rochelle, maisons : −3,2 % en médiane, +18,1 % au total). Le terrain nu, qui
 ne paie rien aujourd'hui et n'a donc pas de %, publie son total en euros
 (`total_change_eur`, au millier d'euros). Aucune catégorie ne publie les deux :
 la réforme étant à produit constant, les totaux en euros des catégories d'une
@@ -1182,14 +1205,14 @@ la borne. La règle du bâti entretenu (§3.1) valorise ces immeubles à un âge
 effectif de 30 ans, ce qui ramenait Paris à 83,3 % avec 34,8 % des parcelles
 bâties encore à la borne. Avec les deux termes du résiduel en surface habitable et
 les coûts recalés et la valorisation du non-résidentiel par type (§3.1, §3.4,
-§4), Paris ressort à **75,4 %** avec 3,6 % des parcelles bâties à la borne : sa
+§4), Paris ressort à **75,3 %** avec 3,6 % des parcelles bâties à la borne : sa
 part foncière est mesurée, non fixée par la borne. Aucune commune n'a plus de la
 moitié de ses parcelles bâties au plafond ; Neuilly-sur-Seine en a le plus
 (19,0 %), et le contrôle `land_share_clip` du preflight ne signale aucune
 commune. Lyon est à 60,4 %, la couronne parisienne à 63,8 % et la couronne
-lyonnaise à 54,5 %. Sur les 221 communes modélisées, 34 dépassent 65 % et 8 sont
-sous 40 % : cinq autour de Brest (de 25,2 % à Guilers à 34,9 % à Gouesnou),
-Capinghem 35,0 %, Cahors 38,1 % et Limeil-Brévannes 39,2 %. Chiffres du registre
+lyonnaise à 54,1 %. Sur les 221 communes modélisées, 34 dépassent 65 % et 9 sont
+sous 40 % : six autour de Brest (de 24,2 % à Guilers à 38,6 % à Guipavas),
+Capinghem 34,2 %, Cahors 38,0 % et Limeil-Brévannes 38,2 %. Chiffres du registre
 d'ingestion du 24 décembre 2026 (`docs/INGESTION_REGISTER.md`) ; la borne n'encadre plus que le résiduel qui fixe le
 total de terrain de chaque IRIS, et la part d'une parcelle peut la dépasser.
 Le champ `headline.built_at_cap_pct` enregistre la part des parcelles bâties à
@@ -1202,8 +1225,8 @@ la valeur terrains + logements fin 2023, 44 % pour les seuls ménages), non un t
 chaque commune devrait passer. Les communes limitrophes de Paris (elle-même à
 75 %) se situent naturellement entre 65 et 75 %, et le terrain fait 65 à 75 %
 de la valeur dans les quartiers de bureaux de premier rang (revue Gemini). Sur
-les 34 communes au-dessus de 65 %, 29 sont dans la petite couronne
-parisienne (Puteaux 72,3 %, Saint-Cloud 74,5 %, Clichy 72,4 %,
+les 34 communes au-dessus de 65 %, 30 sont dans la petite couronne
+parisienne (Puteaux 72,0 %, Saint-Cloud 74,2 %, Clichy 72,3 %,
 Courbevoie, Pantin…) ; le WARN du registre hors de la
 fourchette invite à regarder, il ne signale pas un échec.
 
@@ -1434,33 +1457,37 @@ le même modèle, la copie des données sources utilisée en novembre n'ayant pa
 conservée : écarts d'au plus 1,7 point pour un groupe de revenu (total et ménage type) et
 3,8 points pour une catégorie hors terrain nu, sans changement de signe. Les dix
 territoires ajoutés en décembre (de Lille à Équennes-Éramecourt) ont été recalculés
-le même jour avec des coûts de construction sourcés (§4).
+le même jour avec des coûts de construction sourcés (§4). Les 221 communes ont été
+recalculées le 24 décembre 2026 avec la règle des grands sites non résidentiels et
+les aérodromes en foncier d'activité (§3.4). Sans cette règle, 219 d'entre elles
+redonnent exactement les chiffres publiés auparavant ; les deux autres, Guipavas et
+Gouesnou, portent l'aéroport de Brest.
 Mêmes colonnes que ci-dessus, données publiées depuis :
 
 | | Part déplacée, % du produit | Maisons | 2–4 | 5+ | Commerce | Totaux Q1 / Q5 |
 |---|---|---|---|---|---|---|
-| Grenoble | 40,2 | +71,4 | +25,7 | −29,9 | +24,8 | −49,1 / −0,4 |
-| Annemasse | 36,3 | +103,9 | +13,5 | −34,5 | +13,2 | −19,6 / −14,4 |
-| Villeurbanne | 32,6 | +61,7 | +27,5 | −26,4 | +57,9 | +0,1 / −4,8 |
-| Roubaix | 39,6 | −23,8 | −29,2 | −42,5 | −20,9 | −33,3 / +48,5 |
-| Cahors | 38,6 | +5,4 | −16,6 | −39,5 | −38,1 | — / — |
-| Montreuil | 33,6 | +49,9 | +22,5 | −31,3 | +33,1 | −10,5 / +11,4 |
-| Figeac | 38,2 | −5,4 | −28,4 | −54,3 | −31,1 | — / — |
-| Sète | 33,7 | +38,0 | +0,4 | −37,5 | +33,3 | −21,9 / +5,1 |
-| La Rochelle | 36,4 | −2,2 | −16,5 | −37,2 | −1,7 | −9,3 / −0,6 |
-| Paris | 23,3 | +117,9 | +35,8 | −14,8 | +67,1 | −25,3 / +6,3 |
-| Lyon | 28,3 | +74,2 | +22,7 | −16,2 | +11,6 | −17,1 / +9,1 |
-| Paris extra-muros (petite couronne) | 35,1 | +40,2 | +12,8 | −35,5 | +28,4 | −7,9 / +2,1 |
-| Lyon extra-muros (Métropole hors Lyon) | 38,3 | +39,9 | 0,0 | −39,8 | −27,8 | −5,5 / −1,1 |
-| Lille | 37,2 | −8,6 | −21,1 | −20,0 | −75,4 | −3,2 / +7,6 |
-| Lille et première couronne (19 communes) | 38,0 | +10,9 | −13,2 | −27,1 | −62,3 | +2,2 / +9,4 |
-| Brest | 37,2 | +21,6 | −1,4 | −28,7 | −14,3 | −15,8 / +21,4 |
-| Brest et Brest métropole (8 communes) | 39,1 | −4,9 | −15,6 | −35,4 | −33,8 | −15,8 / +21,4 |
-| Bourg-en-Bresse *(REI 2024)* | 37,4 | +62,7 | +9,5 | −33,2 | +12,5 | +14,0 / +0,7 |
-| Angoulême | 38,9 | +6,9 | −21,3 | −52,8 | +4,1 | −11,8 / +11,3 |
-| Épernay | 39,2 | +41,5 | −0,3 | −44,5 | −19,5 | +11,6 / +21,9 |
+| Grenoble | 40,3 | +68,0 | +22,8 | −31,1 | +23,2 | −49,6 / −1,5 |
+| Annemasse | 36,1 | +100,8 | +11,7 | −34,3 | +14,0 | −23,7 / −13,0 |
+| Villeurbanne | 31,2 | +66,7 | +31,2 | −24,5 | +53,4 | +1,5 / −1,3 |
+| Roubaix | 39,4 | −26,4 | −31,5 | −44,0 | −22,8 | −35,5 / +39,2 |
+| Cahors | 38,7 | +6,0 | −16,1 | −39,6 | −37,5 | — / — |
+| Montreuil | 33,8 | +48,1 | +20,6 | −33,4 | +30,9 | −10,5 / +10,7 |
+| Figeac | 38,3 | −5,2 | −29,1 | −54,8 | −31,7 | — / — |
+| Sète | 33,5 | +37,6 | +0,1 | −37,5 | +33,8 | −21,6 / +3,4 |
+| La Rochelle | 36,3 | −3,2 | −17,4 | −37,4 | −1,4 | −10,6 / +1,2 |
+| Paris | 23,0 | +117,2 | +36,5 | −14,4 | +65,5 | −25,6 / +7,1 |
+| Lyon | 29,2 | +69,7 | +20,2 | −16,6 | +10,4 | −19,5 / +9,2 |
+| Paris extra-muros (petite couronne) | 34,9 | +38,5 | +11,5 | −36,5 | +25,9 | −10,2 / +0,7 |
+| Lyon extra-muros (Métropole hors Lyon) | 37,8 | +39,7 | +0,3 | −39,2 | −27,8 | −4,1 / +1,7 |
+| Lille | 36,3 | −11,2 | −23,4 | −22,4 | −75,7 | −8,1 / +4,6 |
+| Lille et première couronne (19 communes) | 36,9 | +9,1 | −14,8 | −29,1 | −61,4 | −0,5 / +6,9 |
+| Brest | 36,2 | +22,1 | −0,8 | −29,7 | −14,9 | −13,7 / +20,9 |
+| Brest et Brest métropole (8 communes) | 35,1 | +1,2 | −12,6 | −35,3 | −29,1 | −13,7 / +20,9 |
+| Bourg-en-Bresse *(REI 2024)* | 37,3 | +57,4 | +6,9 | −34,4 | +10,4 | +10,0 / +0,1 |
+| Angoulême | 38,3 | +3,0 | −23,7 | −53,4 | +2,6 | −13,1 / +9,8 |
+| Épernay | 39,6 | +36,9 | −3,9 | −45,8 | −21,5 | +7,9 / +19,3 |
 | Marboz *(REI 2024)* | 36,8 | +29,7 | −3,5 | −16,7 | −75,2 | — / — |
-| Gimont | 53,8 | −35,9 | −59,3 | −54,8 | −69,9 | — / — |
+| Gimont | 53,8 | −35,9 | −59,3 | −54,7 | −69,9 | — / — |
 | Équennes-Éramecourt *(8 ventes DVF)* | 37,9 | −17,5 | — | — | — | — / — |
 
 - **La correction joue dans les deux sens.** La part du terrain nu dans le
@@ -1471,14 +1498,24 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
 - **Robuste (panel élargi à 23 territoires / 221 communes uniques en décembre
   2026) :** les grands immeubles paient moins dans les 22 territoires qui en
   comptent (Équennes-Éramecourt n'en a pas) ; les maisons paient davantage dans
-  16 territoires sur 23 en cas central (18 en variante locale) ; le cinquième
+  17 territoires sur 23 en cas central (19 en variante locale) ; le cinquième
   le plus modeste s'en sort mieux que le plus aisé dans 15 des 17 territoires
   découpés par revenu (Brest compté une seule fois, le découpage de sa métropole
-  étant le sien ; exceptions : Villeurbanne +0,1 % contre −4,8 %, et
-  Bourg-en-Bresse +14,0 % contre +0,7 %). Pour les communes de l'Ain sans
+  étant le sien ; exceptions : Villeurbanne +1,5 % contre −1,3 %, et
+  Bourg-en-Bresse +10,0 % contre +0,1 %). Pour les communes de l'Ain sans
   exercice REI 2025 publié sur OFGL (Bourg-en-Bresse, Marboz), le modèle se
   replie automatiquement sur l'exercice 2024.
-- **Ce qui bouge le plus :** le cinquième le plus aisé de Grenoble (−9,0 →
+- **Ce que la règle des grands sites a changé (24 décembre 2026).** Guipavas :
+  part du sol 67,3 → 38,6 %, maisons au total −64 → +5 % ; d'où, pour Brest métropole, part du sol 45,8 → 40,3 % et maison type
+  −4,9 → +1,2 %. Ailleurs, les grands sites d'activité portent davantage du produit
+  et les maisons moins : sur les 221 communes, la variation médiane est de
+  −0,8 point pour l'ensemble des maisons et de +5 points pour les commerces.
+  L'impôt total des commerces bouge de plus de 50 points dans dix communes et
+  change de signe dans 23. Elles ne sont pas nommées : quelques propriétés
+  peuvent y faire l'essentiel de ce total. L'impôt total du cinquième le plus modeste baisse désormais
+  dans 14 territoires sur 17 (13 auparavant) : la couronne lilloise les rejoint
+  (+2,2 → −0,5 %).
+- **Ce qui a le plus bougé en novembre :** le cinquième le plus aisé de Grenoble (−9,0 →
   −0,4 %) et de La Rochelle (−3,5 → −0,6 %) ; la PR #85 fait bouger les
   maisons des villes pavillonnaires et de la couronne lyonnaise (Cahors
   +7,3 → +5,4 %, Figeac −3,5 → −5,6 %, La Rochelle −0,7 → −2,2 %, couronne
@@ -1611,7 +1648,8 @@ ces règles à l'export et sur chaque fichier publié (test CI).
     0,45–0,54) ;
   - densité de référence au 75ᵉ centile du coefficient d'occupation réalisé du
     libellé de zone (au moins 20 parcelles, sinon type de zone, sinon commune) ;
-  - parcelle plafonnée au 99ᵉ centile de la commune ;
+  - parcelle plafonnée au 99ᵉ centile de la commune, les parcelles non
+    résidentielles au-delà étant évaluées comme du terrain nu (`large_sites`) ;
   - terrain en surplus au-delà de 2 × la parcelle médiane de la zone compté
     à 0,25 jusqu'à 5 000 m² et à 0,75 au-delà (PR #85), sur toute parcelle
     d'une zone d'habitat individuel (référence inférieure à 1), bâtie ou nue,
@@ -1680,14 +1718,14 @@ ces règles à l'export et sur chaque fichier publié (test CI).
 - **Part foncière descendante** — terrain total ÷ valeur immobilière bâtie totale
   doit avoisiner le patrimoine national de l'INSEE (44–51 % de terrain fin 2023). Cahors
   atteignait ~53 % après la correction d'année de construction par DPE (contre
-  85 % dégénéré auparavant — voir §6) et se situe à 38,1 % avec la valorisation
+  85 % dégénéré auparavant — voir §6) et se situe à 38,0 % avec la valorisation
   du non-résidentiel par type. La fourchette 40–65 % est un repère
   métropolitain, non un test par commune (§3.7).
 - **Cohérence de signe** — le foncier agricole/naturel, hors de la réforme, ne
   porte rien du prélèvement (il en portait 1,1 % à Cahors avant son exclusion) ; le foncier constructible sous-utilisé paie
   *davantage* (l'incitation LVT) ; le gradient de revenu de Montreuil est
   progressif (totaux de groupe, base centrale : quintile le plus pauvre
-  −10,5 %, le plus aisé +11,4 %).
+  −10,5 %, le plus aisé +10,7 %).
 - **Répartition de la taxe actuelle** — la reconstitution industrielle (WC75 ÷
   taux 2020), appliquée à toutes les communes de France, donne 5,7 % de la base
   TFPB, exactement le chiffre de la Cour des comptes ; la ligne industrielle de
@@ -1709,8 +1747,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      22 % pour la Cour des comptes). La variante publiée est locale : la part
      des entreprises qu'implique la taxe d'habitation de 2017 (§3.5). Elle
      dépasse le cas central dans les villes, et les ménages y paient donc plus :
-     le premier quintile parisien passe de −25,3 à −15,2 %, le lyonnais de −17,1
-     à −6,5 %, et les cotisations commerciales de Paris de +67,1 % à +13,0 %
+     le premier quintile parisien passe de −25,6 à −15,5 %, le lyonnais de −19,5
+     à −9,3 %, et les cotisations commerciales de Paris de +65,5 % à +12,0 %
      (variation médiane ; §3.7). Les nouvelles cotisations sont identiques dans
      les deux cas ; seul le point de départ bouge. Le sous-comptage n'est pas
      uniforme : il est plus fort là où beaucoup de locaux sont vacants ou
@@ -1879,11 +1917,11 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
     de la voirie, pas son coût de réalisation (VRD) ; le terrain `AU` prend la
     densité du tissu de même vocation de son IRIS et ignore l'objectif de
     densité propre à la zone (OAP) ; un très grand terrain en zone dense (une
-    emprise ferroviaire) garde toute sa surface ; les parcelles bâties restent
-    plafonnées au 99ᵉ centile de la commune (pour protéger les parcs de
-    copropriété et les domaines) alors que les terrains nus ne le sont pas, si
-    bien qu'au-delà de ce seuil un terrain nu ressort plus cher qu'une parcelle
-    bâtie identique (lever ce plafond en zone pavillonnaire serait un choix
+    emprise ferroviaire) garde toute sa surface ; les parcelles d'habitation
+    restent plafonnées au 99ᵉ centile de la commune (pour protéger les parcs de
+    copropriété et les domaines) alors que les terrains nus et les grands sites
+    non résidentiels ne le sont pas, si bien qu'au-delà de ce seuil un terrain
+    nu ressort plus cher qu'une parcelle d'habitation identique (lever ce plafond en zone pavillonnaire serait un choix
     économique distinct) ;
     (b) le foncier d'activité *bâti*
     (CRD, §3.4) reste ancré sur les ventes DVF de terrains à bâtir alors que le

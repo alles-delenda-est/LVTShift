@@ -662,7 +662,8 @@ def _cost_shocked_land(df: pd.DataFrame, shock: float) -> np.ndarray:
     its total by weights, and a zero total gives no shares to scale.
     Building-less land valued at its IRIS's land per unit of weight
     (`_site_vacant`, estimate.vacant_site_value) moves by its IRIS's factor
-    without entering the IRIS total; one in an IRIS with no residual land was
+    without entering the IRIS total, as does a large non-residential site
+    (estimate._large_sites); one in an IRIS with no residual land was
     valued at the commune's rate and moves by the commune's factor."""
     land = df["taxable_land_value"].to_numpy(dtype=float)
     imp = df["taxable_improvement_value"].to_numpy(dtype=float)
@@ -1222,7 +1223,12 @@ def load_land_method(commune_key: str, out_dir: str = "output") -> dict:
     if rule not in ("zone", "max_own"):
         raise ValueError(f"{path}: unknown land_value.density_rule {rule!r}")
     out["density_rule"] = rule
-    for k in sorted(set(SITE_VALUE) - {"density_rule"}):
+    # large non-residential sites: every run from before the rule pooled them
+    sites = land.get("large_sites", "pooled")
+    if sites not in ("rate", "pooled"):
+        raise ValueError(f"{path}: unknown land_value.large_sites {sites!r}")
+    out["large_sites"] = sites
+    for k in sorted(set(SITE_VALUE) - {"density_rule", "large_sites"}):
         # a key added after the run was made: the value that reproduces what
         # that run did (SITE_VALUE_LEGACY)
         legacy = (land.get("au_net_share", SITE_VALUE_LEGACY[k])

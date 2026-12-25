@@ -186,8 +186,8 @@ export CSV seul : `run(..., make_report=False)`.
   l'estime commune par commune à partir de la taxe d'habitation de 2017, qui
   portait sur tous les logements occupés. En ville, l'écart déplace les
   résultats des ménages d'environ 10 points : premier quintile de revenu à
-  Paris −25,3 % (central) contre −15,2 % (variante locale), à Lyon −17,1 %
-  contre −6,5 %. Les nouvelles cotisations sont identiques ; seul le point de
+  Paris −25,6 % (central) contre −15,5 % (variante locale), à Lyon −19,5 %
+  contre −9,3 %. Les nouvelles cotisations sont identiques ; seul le point de
   départ bouge. Le site affiche les deux côte à côte sur chaque page de
   résultats (tableau « Incertitude sur la taxe actuelle des locaux
   professionnels », champ `baseline_sensitivity` des fichiers publiés). Un
@@ -234,7 +234,7 @@ export CSV seul : `run(..., make_report=False)`.
   reconstruction) : sans cela, 95,5 % des parcelles bâties parisiennes étaient
   à la borne de 85 %. Avec cette règle, les deux termes du résiduel en surface
   habitable, les coûts recalés et la valorisation du non-résidentiel, Paris
-  ressort à 75,4 % (3,6 % des parcelles bâties à la borne) ; aucune commune
+  ressort à 75,3 % (3,6 % des parcelles bâties à la borne) ; aucune commune
   n'a plus de la moitié de ses parcelles bâties au plafond (Neuilly-sur-Seine
   en a le plus, 19,0 %). La fourchette 40–65 % est un repère métropolitain,
   pas un test par commune : les communes limitrophes de Paris se situent

@@ -690,6 +690,16 @@ SITE_VALUE = {
     # Plot areas above this quantile of the commune's pooled parcels are capped
     # (parks of horizontal copropriétés, estates with farmland attached).
     "plot_cap_quantile": 0.99,
+    # A non-residential plot above that cap (airport terminal, hospital,
+    # shopping centre, office campus) stays out of its IRIS's pool and is valued
+    # as building-less land of its size, zone and use beside it would be: the
+    # IRIS's rate on its whole effective area, × activity_land_ratio on business
+    # land ("rate"). Pooled ("pooled", the rule until 2026-12-24), it weighed as
+    # a plot at the cap and the rest of its land value fell on its neighbours,
+    # built and vacant: beside Brest airport's terminal, vacant land came out at
+    # 1 300 €/m², ten times the commune's. The cap was meant for the parks of
+    # residential estates, which stay pooled.
+    "large_sites": "rate",
     # Surplus land: on a parcel (built or vacant) of a house-scale zone, plot
     # area beyond this multiple of the zone's median plot (it could be split
     # into that many typical plots) counts at surplus_plot_weight. Vacant plot

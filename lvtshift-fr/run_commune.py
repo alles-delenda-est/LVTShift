@@ -201,6 +201,10 @@ def classify_and_price_land(cfg, parcels, buildings, tab, deflator=None,
     factor = factor.mask(activity, factor * cfg.activity_land_ratio)
     parcels["vacant_price_factor"] = factor.where(vac & ~open_space, np.nan)
     parcels.loc[activity, "constructible_eur_m2"] *= cfg.activity_land_ratio
+    # the same reading for built parcels: only large non-residential sites use
+    # it (estimate._large_sites)
+    parcels["site_use_factor"] = np.where(uses["vacant_use"].eq(land_use.ACTIVITY),
+                                          cfg.activity_land_ratio, 1.0)
     if vac.any():
         a = pd.to_numeric(parcels["parcel_area_m2"], errors="coerce").fillna(0.0)
         tab_x = land_use.cross_check(plan[vac], open_sh[vac], act_sh[vac], a[vac] / 1e4,

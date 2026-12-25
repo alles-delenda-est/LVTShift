@@ -1,6 +1,6 @@
 # Construction costs for the ten December territories (2025 €)
 
-> Research note, 23 December 2026. Its central values follow the method of `construction-costs-2025.md` (flats) and `house-costs-2025.md` (houses) for the ten territories added on 1 December 2026, whose costs had no source. The arithmetic is in `new_territory_costs_calc.py`; run it to reproduce every figure. **Adopted by the project owner on 23 December 2026.**
+> Research note, 23 December 2026. Its central values follow the method of `construction-costs-2025.md` (flats) and `house-costs-2025.md` (houses) for the ten territories added on 1 December 2026, whose costs had no source. The arithmetic is in `new_territory_costs_calc.py`; run it to reproduce every figure. **Adopted by the project owner on 23 December 2026.** The results quoted below are those of that day: they predate the rule for large non-residential sites (24 December 2026, METHODOLOGY §3.4), which moved Brest métropole most.
 
 ## Values
 
