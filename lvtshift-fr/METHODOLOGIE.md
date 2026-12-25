@@ -923,9 +923,14 @@ logements du RPLS, placés sur une parcelle à 98,8 % ; 22,7 % sont exonérés e
 abattus ; Villeurbanne : 25,3 % des 21 711 exonérés et 21,2 % abattus. À
 Montreuil, la part de l'impôt actuel des parcelles sociales baisse de 23 % (65
 d'entre elles ne paient rien aujourd'hui), les autres parcelles payant la
-différence, et la catégorie paie −4,2 % au total après la réforme : les
+différence, et la catégorie paie environ 14 % de moins au total après la réforme
+sur le seul sol (données de décembre 2026 ; −4,2 % dans le calcul du 4 novembre
+au taux 4:1) : les
 résidences denses gagnent à un impôt foncier, même une fois leurs exonérations
-supprimées. La catégorie Logement social figure dans 17 des 23 territoires
+supprimées. Ce total cache de grands écarts : plus de six parcelles
+sociales sur dix paient davantage, la parcelle médiane environ moitié plus, tandis
+que les grandes résidences, qui pèsent le plus dans le total, paient moins.
+La catégorie Logement social figure dans 17 des 23 territoires
 publiés ; à Cahors, Figeac, Brest, Marboz et Gimont, elle rejoint « Autre » par
 les règles de diffusion, et le modèle n'en trouve pas à Équennes-Éramecourt.
 Retirer les résidences sociales des chiffres par ménage rend le total du
