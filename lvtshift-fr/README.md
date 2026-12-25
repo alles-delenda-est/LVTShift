@@ -28,7 +28,7 @@ L'objectif est double :
 
 ```
 config.py        communes, coûts de construction, benchmarks fonciers, URLs
-ingest.py        DVF, cadastre, BD TOPO, GPU, DPE, REI, contours IRIS, Filosofi
+ingest.py        DVF, cadastre, BD TOPO, BDNB, GPU, DPE, REI, contours IRIS, Filosofi
 estimate.py      valeur bâti (coût de remplacement déprécié)
                  -> hédonique DVF -> terrain « classer puis valoriser » -> taxe
 run_pipeline.py  orchestration + appel du solveur LVTShift réel
@@ -43,7 +43,7 @@ test_synthetic.py  test bout-en-bout sur données synthétiques (passe ✅)
 | Transactions | DVF géolocalisé (Etalab) | modèle hédonique de valeur de marché |
 | Parcelles | Cadastre Etalab | géométries, surfaces |
 | Bâtiments | **BD TOPO V3** (IGN, WFS Géoplateforme) | emprise, niveaux, hauteur, logements, usage, flag d'appariement Fichiers fonciers |
-| Année de construction | **DPE logements existants** (ADEME) | période de construction → dépréciation (BD TOPO `date_d_apparition` peu fiable/souvent nulle) |
+| Année de construction | **BDNB** (CSTB, d'après les Fichiers fonciers) ; à défaut **DPE** (ADEME) | année → dépréciation du logement (BD TOPO `date_d_apparition` peu fiable/souvent nulle) |
 | Recettes TFPB | REI (DGFiP), territorialisé par **OFGL** | cible exacte de neutralité budgétaire (foncier bâti `FB`, montant réel) |
 | Revenus | Filosofi IRIS (INSEE) | analyse distributive (quintiles) |
 | Foncier public exonéré | fichiers DGFiP des **personnes morales** (locaux et parcelles) | repérer le foncier public manifestement exonéré de TFPB (règle prudente) ; parcelles des bailleurs sociaux |
@@ -74,7 +74,7 @@ test_synthetic.py  test bout-en-bout sur données synthétiques (passe ✅)
    type a un coût en ratio du coût du logement collectif (hangar 0,25,
    bureaux 0,825, salle de sport 1,033…, hors TVA pour les types
    professionnels), une durée de vie et un plancher propres, et, sans année
-   connue, il est pris à mi-vie (le DPE ne date que le logement).
+   connue, il est pris à mi-vie (les années des Fichiers fonciers ne servent que pour le logement).
 2. **Valeur de marché** : effets fixes cellule×type sur les €/m² DVF
    (médiane rétrécie, shrinkage k=8) × surface habitable, volontairement simple
    et critiquable ;
@@ -131,7 +131,7 @@ statistiques ethniques. L'analyse d'équité se fait sur le revenu (Filosofi).
 |---|---|
 | VLC approximée par la surface plancher, calée sur les parts REI par groupe (facteur professionnel national) | VLC réelle par parcelle/local |
 | Surfaces bâti estimées (BD TOPO) | surfaces déclarées par local |
-| Année de construction inférée (DPE) | année de construction exacte par local |
+| Année de construction par groupe de bâtiments (BDNB) | année de construction par local |
 | Pas de typologie de propriétaires | table propriétaires (HLM, SCI, personnes physiques…) |
 | Pas de vacance | indicateur de vacance 5 ans glissants |
 | Exonérations approchées par la propriété publique (règle prudente) et, pour les bâtiments agricoles, par l'usage BD TOPO et le zonage ; exonérations temporaires ignorées | champs d'exonération par local |
@@ -186,8 +186,8 @@ export CSV seul : `run(..., make_report=False)`.
   l'estime commune par commune à partir de la taxe d'habitation de 2017, qui
   portait sur tous les logements occupés. En ville, l'écart déplace les
   résultats des ménages d'environ 10 points : premier quintile de revenu à
-  Paris −25,6 % (central) contre −15,5 % (variante locale), à Lyon −19,5 %
-  contre −9,3 %. Les nouvelles cotisations sont identiques ; seul le point de
+  Paris −25,8 % (central) contre −15,7 % (variante locale), à Lyon −21,7 %
+  contre −11,7 %. Les nouvelles cotisations sont identiques ; seul le point de
   départ bouge. Le site affiche les deux côte à côte sur chaque page de
   résultats (tableau « Incertitude sur la taxe actuelle des locaux
   professionnels », champ `baseline_sensitivity` des fichiers publiés). Un
@@ -234,9 +234,9 @@ export CSV seul : `run(..., make_report=False)`.
   reconstruction) : sans cela, 95,5 % des parcelles bâties parisiennes étaient
   à la borne de 85 %. Avec cette règle, les deux termes du résiduel en surface
   habitable, les coûts recalés et la valorisation du non-résidentiel, Paris
-  ressort à 75,3 % (3,6 % des parcelles bâties à la borne) ; aucune commune
+  ressort à 75,1 % (3,6 % des parcelles bâties à la borne) ; aucune commune
   n'a plus de la moitié de ses parcelles bâties au plafond (Neuilly-sur-Seine
-  en a le plus, 19,0 %). La fourchette 40–65 % est un repère métropolitain,
+  en a le plus, 18,7 %). La fourchette 40–65 % est un repère métropolitain,
   pas un test par commune : les communes limitrophes de Paris se situent
   naturellement entre 65 et 75 %.
   La part avant bornage est conservée (colonne `land_share_raw`) pour publier
@@ -278,13 +278,11 @@ export CSV seul : `run(..., make_report=False)`.
 - Locaux professionnels : la révision 2017 des valeurs locatives change le
   poids relatif résidentiel/professionnel ; la base calée en tient compte au
   niveau de la commune, pas au sein de chaque groupe.
-- Année de construction (DPE) : la période est issue des DPE (logements
-  **diagnostiqués** uniquement — biais de sélection), mappée à l'année médiane de
-  la tranche ; pour les logements sans DPE on retombe sur l'**année médiane
-  communale** (issue des DPE résidentiels) ; le non-résidentiel sans année
-  propre est pris à mi-vie.
-  Nette amélioration sur la base dégénérée précédente (bâti ≈ 0 quand l'année BD
-  TOPO est nulle), mais généralisation à documenter.
+- Année de construction : celle des Fichiers fonciers, publiée par la BDNB, par
+  groupe de bâtiments. Environ 10 points de plus de logements d'avant 1946 que
+  dans le recensement, et les rénovations n'y figurent pas. Le logement non daté
+  se replie sur le DPE puis sur l'année médiane communale ; le non-résidentiel
+  sans année propre est pris à mi-vie.
 - Revenus (Filosofi) : millésime 2021 (le dernier produit), à l'IRIS,
   **uniquement pour les communes ≥ 5 000 habitants** ; certains IRIS sont sous
   secret statistique (revenu manquant → exclus des quintiles). L'analyse par

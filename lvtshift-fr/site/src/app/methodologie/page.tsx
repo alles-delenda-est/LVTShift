@@ -271,8 +271,9 @@ export default function MethodologiePage() {
             habitable (emprise au sol × nombre d&apos;étages, ramenée à la
             surface habitable) × coût de construction au m² habitable ×
             coefficient de dépréciation linéaire calculé à partir de
-            l&apos;année de construction (fournie par les diagnostics
-            énergétiques DPE de l&apos;ADEME). Là où les prix du quartier
+            l&apos;année de construction (celle des Fichiers fonciers, publiée
+            par la Base de données nationale des bâtiments ; à défaut, celle
+            des diagnostics énergétiques DPE). Là où les prix du quartier
             dépassent nettement le coût de reconstruction, le bâti est
             entretenu et rénové en continu : un immeuble ancien y est
             valorisé comme s&apos;il avait au plus une trentaine
@@ -310,8 +311,8 @@ export default function MethodologiePage() {
             l&apos;on ne peut guère construire au-delà de l&apos;existant, seule
             une cour autour du bâtiment compte. Le sol passe ainsi des
             immeubles denses aux parcelles peu bâties : à Villeurbanne, les
-            maisons paient au total +130&nbsp;%, les grands immeubles
-            &minus;21&nbsp;%. Deux éléments reflètent encore l&apos;usage
+            maisons paient au total +127&nbsp;%, les grands immeubles
+            &minus;20,5&nbsp;%. Deux éléments reflètent encore l&apos;usage
             actuel : le total foncier de chaque quartier, tiré des prix de
             marché de ce qui y est bâti, et le prix du sol des entrepôts et
             hangars, plus bas que celui des terrains à bâtir, qui suit le type
@@ -1101,11 +1102,11 @@ export default function MethodologiePage() {
               marché et une valeur du bâti calculées toutes deux sur la surface
               habitable, des coûts de construction recalés et une
               valorisation propre aux locaux d&apos;activité, la part
-              foncière de Paris ressort à 75,3&nbsp;%, avec 3,6&nbsp;% des
+              foncière de Paris ressort à 75,1&nbsp;%, avec 3,6&nbsp;% des
               parcelles bâties dont le résiduel atteint le plafond : elle est
               désormais mesurée. Aucune commune n&apos;a plus de la moitié de
               ses parcelles bâties au plafond (Neuilly-sur-Seine en a le plus,
-              19,0&nbsp;%). Lyon est à 60,4&nbsp;%. Le plafond ne borne plus
+              18,7&nbsp;%). Lyon est à 59,9&nbsp;%. Le plafond ne borne plus
               que le résiduel, qui fixe le total de sol de chaque quartier :
               le sol de chaque parcelle, évalué comme s&apos;il était nu, peut
               ensuite le dépasser. Les prix de vente sont d&apos;abord ramenés en euros 2025 par
@@ -1127,10 +1128,10 @@ export default function MethodologiePage() {
               de fois qu&apos;elle a de logements. Une simple médiane par
               parcelle compterait un immeuble de 200 logements une seule fois,
               comme une maison. À Villeurbanne, elle montrerait les quartiers
-              les plus modestes en forte hausse (+23,4&nbsp;%), alors que leur ménage
-              type paie 21,8&nbsp;% de moins : les grands immeubles, où vivent la
+              les plus modestes en forte hausse (+23,7&nbsp;%), alors que leur ménage
+              type paie 23,7&nbsp;% de moins : les grands immeubles, où vivent la
               plupart de leurs ménages, sont les plus gagnants. Le groupe paie
-              pourtant 1,5&nbsp;% de plus au total, la hausse se concentrant sur
+              pourtant 2,7&nbsp;% de plus au total, la hausse se concentrant sur
               ses maisons et petits immeubles. Le nombre de logements vient
               de la BD TOPO de l&apos;IGN ; il est estimé pour 5 à 11&nbsp;% des
               parcelles résidentielles qui n&apos;en ont pas.

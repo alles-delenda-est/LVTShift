@@ -56,7 +56,7 @@ describe("socialSummary", () => {
   // protections page's sentence fails here first.
   it("matches the published payloads", () => {
     const communes = loadIndex().communes.map((c) => loadCommune(c.commune_key));
-    // 23 published territories (Dec 2026): 15 publish social-landlord totals, 11 pay less (−57.1 % to +6.3 %)
-    expect(socialSummary(communes)).toEqual({ published: 15, payLess: 11, min: -57.1, max: 6.3 });
+    // 23 published territories (Dec 2026): 15 publish social-landlord totals, 11 pay less (−65.4 % to +6.4 %)
+    expect(socialSummary(communes)).toEqual({ published: 15, payLess: 11, min: -65.4, max: 6.4 });
   });
 });

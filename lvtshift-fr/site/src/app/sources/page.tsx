@@ -37,9 +37,15 @@ const DATA_SOURCES: {
     licence: "Licence Ouverte / Etalab",
   },
   {
+    name: "Base de données nationale des bâtiments (BDNB), millésime 2026-02.b",
+    source: "CSTB, d'après les Fichiers fonciers (DGFiP, Cerema)",
+    role: "Année de construction des logements, par groupe de bâtiments (ancrage de la dépréciation)",
+    licence: "Licence Ouverte / Etalab",
+  },
+  {
     name: "DPE logements existants",
     source: "ADEME",
-    role: "Tranche de construction par bâtiment (ancrage de la dépréciation)",
+    role: "Tranche de construction des logements que la BDNB ne date pas",
     licence: "Licence Ouverte / Etalab",
   },
   {

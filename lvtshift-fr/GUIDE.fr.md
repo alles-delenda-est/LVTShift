@@ -112,7 +112,7 @@ python run_commune.py montreuil
 ```
 
 Ça télécharge les parcelles de la commune (cadastre), les ventes (DVF), les
-bâtiments (BD TOPO), l'année de construction (DPE) et le produit réel de taxe
+bâtiments (BD TOPO), l'année de construction (BDNB) et le produit réel de taxe
 foncière (REI via OFGL), puis lance le modèle et écrit le CSV + graphiques en
 euros. Communes pré-configurées : `villeurbanne`, `roubaix`, `cahors`, `figeac`,
 `montreuil`, `grenoble`, `annemasse`, `sete`, `larochelle`, `paris`, `lyon`, et

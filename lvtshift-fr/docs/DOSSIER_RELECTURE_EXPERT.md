@@ -1,6 +1,6 @@
 # Dossier de relecture experte — LVTShift-FR
 
-*Version de travail du 24 décembre 2026, pour une relecture espérée en janvier 2027. Temps de lecture : dix minutes. Le détail est dans [`METHODOLOGIE.md`](../METHODOLOGIE.md).*
+*Version de travail du 25 décembre 2026, pour une relecture espérée en janvier 2027. Temps de lecture : dix minutes. Le détail est dans [`METHODOLOGIE.md`](../METHODOLOGIE.md).*
 
 ## Ce que nous vous demandons
 
@@ -13,7 +13,7 @@ Si vous n'avez qu'une heure, regardez les choix 1 et 2.
 Il remplace, dans chaque commune, la taxe foncière sur le bâti, et celle sur le non-bâti hors terres agricoles, par une taxe sur la seule valeur du sol. Le produit reste le même dans chaque commune. Il calcule ensuite qui paierait plus et qui paierait moins, parcelle par parcelle, à partir de données ouvertes uniquement. Seuls des agrégats sont publiés.
 
 1. **Valeur des biens** : prix au m² tirés des ventes (DVF 2021–2025).
-2. **Valeur du bâti** : coût de reconstruction, déprécié selon l'âge.
+2. **Valeur du bâti** : coût de reconstruction, déprécié selon l'âge (année de construction des Fichiers fonciers, publiée par la BDNB).
 3. **Valeur du sol** : la différence entre les deux, totalisée par quartier (IRIS), puis répartie entre les parcelles selon leur surface et la densité que permet la zone.
 4. **Taxe actuelle** : reconstituée à partir du produit réel de chaque commune (REI 2025), puisque les bases de chaque parcelle ne sont pas ouvertes. À l'intérieur de chaque groupe (logements, locaux professionnels, industrie), elle est répartie selon la seule surface de plancher.
 5. **Comparaison** entre la taxe actuelle et la nouvelle.
@@ -31,7 +31,7 @@ Chaque résultat est calculé sous deux hypothèses sur la taxe actuelle (choix 
 | Le grand immeuble type (5 logements ou plus) paie moins | 22 territoires sur 22 | 22 sur 22 | Forte |
 | Les logements des quartiers les plus modestes s'en sortent mieux que ceux des plus aisés | 15 sur 17 | 15 sur 17 | Bonne pour le classement ; voir le choix 4 pour la définition |
 | La maison type paie plus | 17 sur 23 | 19 sur 23 | Moyenne : dépend du choix 3 |
-| L'impôt total des logements des quartiers les plus modestes baisse | 14 sur 17 | 10 sur 17 | Fragile : dépend du choix 1 |
+| L'impôt total des logements des quartiers les plus modestes baisse | 15 sur 17 | 12 sur 17 | Fragile : dépend du choix 1 |
 
 Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'est compté qu'une fois. Lille, Montreuil et Villeurbanne figurent aussi dans leur couronne : les 17 territoires ne sont donc pas indépendants.
 
@@ -41,7 +41,7 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 
 - **Ce que nous faisons.** La part des locaux professionnels est un indicateur tiré de la CFE, multiplié par un facteur national unique de 2,5. L'indicateur brut ne retrouve qu'environ 40 % de la base nationale (8,6 % contre 22 % selon la Cour des comptes).
 - **La variante.** Une part propre à chaque commune, déduite de la taxe d'habitation de 2017.
-- **L'enjeu.** Pour les quartiers les plus modestes, Paris passe de −25,6 % à −15,5 %, Lyon de −19,5 % à −9,3 % et Lille de −8,1 % à +6,9 %.
+- **L'enjeu.** Pour les quartiers les plus modestes, Paris passe de −25,8 % à −15,7 %, Lyon de −21,7 % à −11,7 % et Lille de −10,1 % à +4,5 %.
 - **Un cas où ce facteur échoue.** À Englos (couronne lilloise), il porterait la part des locaux professionnels à 131 % de la base. Le modèle rejette ce chiffre et y répartit la taxe à la seule surface. Les 220 autres communes sont calées.
 - **Le second point faible.** À surface égale, deux logements d'une même commune paient aujourd'hui le même impôt dans le modèle. En réalité, l'impôt suit une valeur locative de 1970 qui dépend du quartier, du confort et de la catégorie. Cela touche tous les résultats par revenu.
 - **Questions.** Laquelle des deux hypothèses devrait être le cas central ? La répartition à la surface fausse-t-elle les résultats par revenu, et dans quel sens ?
@@ -49,9 +49,10 @@ Les deux exceptions au classement sont Villeurbanne et Bourg-en-Bresse. Brest n'
 ### Choix 2. Le coût du bâti, donc la valeur du sol
 
 - **Ce que nous faisons.** Le sol est un reste : toute erreur sur le bâti s'y reporte.
-- **L'enjeu.** Un coût du bâti de ±20 % déplace la part du sol à Lyon de 52 à 69 %, et à Paris de 70 à 80 %. Quand les revenus sont classés commune par commune, le signe des quartiers les plus modestes en dépend dans la couronne lilloise (−3,4 à +1,6 %). Classés à l'échelle d'une couronne, il en dépend dans la couronne lyonnaise (−7,7 à +1,3 %).
+- **L'enjeu.** Un coût du bâti de ±20 % déplace la part du sol à Lyon de 52 à 68 %, et à Paris de 70 à 80 %. Pour les quartiers les plus modestes, le signe en dépend dans deux territoires sur 17 : Épernay (−10,1 à +5,8 %, −0,7 % en cas central) et Bourg-en-Bresse (−2,2 à +10,6 %, +5,7 % en cas central). Le compte de 15 sur 17 passe donc à 16 ou à 14 selon le coût retenu. Dans les couronnes, il tient de peu : −5,3 à −0,1 % dans la couronne lilloise (revenus classés commune par commune) et −11,4 à −0,3 % dans la couronne lyonnaise (classés à l'échelle de la couronne).
 - **Points faibles.** Le passage de la surface habitable à la surface brute (±0,05 déplace la valeur du bâti d'environ 7 %) est le maillon le moins sourcé. Les coûts viennent de sources publiques pour Paris, Lyon, leurs couronnes et les dix territoires ajoutés en décembre. Grenoble, Annemasse, Roubaix, Cahors, Figeac, Sète et La Rochelle gardent des valeurs pilotes.
-- **À Brest, le coût du bâti est peut-être trop élevé.** Dans six communes de la métropole, le sol ne vaut plus que 24 à 39 % du total. À Guilers et à Bohars, 20 et 25 % des parcelles bâties atteignent la limite basse que le modèle fixe au sol (15 %). Avec le bas de la fourchette de coûts, les quartiers les plus modestes de Brest paient 10,5 % de moins au lieu de 13,7 %, et les plus aisés 16,8 % de plus au lieu de 20,9 % : aucun signe ne change.
+- **À Brest, le coût du bâti est peut-être trop élevé.** Dans six communes de la métropole, le sol ne vaut plus que 26 à 39 % du total. À Guilers et à Bohars, 14 et 18 % des parcelles bâties atteignent la limite basse que le modèle fixe au sol (15 %). Avec le bas de la fourchette de coûts, les quartiers les plus modestes de Brest paient 9,7 % de moins au lieu de 12,5 %, et les plus aisés 21,8 % de plus au lieu de 26,0 % : aucun signe ne change.
+- **L'âge des logements.** Chaque logement prend l'année de construction inscrite dans les Fichiers fonciers (91 % de l'emprise dans la commune médiane). Jusqu'au 24 décembre, presque tous les logements d'une commune avaient un même âge par défaut. Ces fichiers comptent environ 10 points de plus de logements d'avant 1946 que le recensement, et ignorent les rénovations.
 - **La dépréciation est un jugement.** Un logement perd sa valeur sur 80 ans, jusqu'à un plancher de 25 %. Là où les prix dépassent nettement le coût de reconstruction, son âge est plafonné à 30 ans. Sans ce plafond, 95,5 % des parcelles bâties de Paris atteignaient la limite haute du sol (85 %). La sensibilité à ce choix n'est pas encore publiée.
 - **Questions.** Le coût du logement social neuf est-il un bon indicateur du parc privé ancien ? Le plafond de 30 ans est-il défendable ?
 
@@ -91,7 +92,7 @@ La liste complète est à la section 6 de la méthodologie.
 - **Une commune.** `python run_commune.py villeurbanne`. Le programme télécharge la version du jour des sources publiques ; l'option `--cache-dir` permet de la conserver.
 - **Tests.** `python test_units.py`, `python test_synthetic.py`, puis `pytest` (installé par `requirements-ci.txt`).
 
-Les 221 communes ont été recalculées et republiées le 24 décembre 2026, avec la règle des grands sites non résidentiels et les aérodromes en foncier d'activité. Sans cette règle, 219 d'entre elles redonnent exactement les chiffres publiés auparavant ; les deux autres portent l'aéroport de Brest.
+Les 221 communes ont été recalculées et republiées le 24 décembre 2026, avec la règle des grands sites non résidentiels et les aérodromes en foncier d'activité. Sans cette règle, 219 d'entre elles redonnent exactement les chiffres publiés auparavant ; les deux autres portent l'aéroport de Brest. Elles l'ont été de nouveau le 25 décembre, à partir des mêmes données d'entrée, avec l'année de construction de chaque logement : les chiffres publiés sont ceux de ce dernier calcul.
 
 **Ce que nous avons vérifié le 23 décembre 2026 :**
 

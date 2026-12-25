@@ -70,7 +70,8 @@ modèle ne simule pas :
 | Parcelles | Cadastre Etalab | GeoJSON par commune | dernier | géométrie, surface officielle (`contenance`) |
 | Transactions | DVF géolocalisé (Etalab) | CSV par commune | 5 ans glissants | valeur de marché hédonique ; comparables terrains à bâtir |
 | Bâtiments | BD TOPO V3 (IGN) | WFS `BDTOPO_V3:batiment`, emprise communale | courant | emprise, niveaux, hauteur, logements, usage, flag d'appariement FF |
-| Année de construction | DPE logements existants (ADEME) | API data-fair par `code_insee_ban` | depuis 07/2021 | dépréciation (tranche → année) |
+| Année de construction du logement | BDNB (CSTB), d'après les Fichiers fonciers | archive départementale, tables `batiment_groupe_ffo_bat` et `rel_batiment_groupe_parcelle` | millésime 2026-02.b | dépréciation |
+| Période de construction (repli) | DPE logements existants (ADEME) | API data-fair par `code_insee_ban` | depuis 07/2021 | dépréciation, là où les Fichiers fonciers ne donnent pas d'année (tranche → année) |
 | Zonage | GPU `zone_urba` (IGN) | WFS, emprise communale | PLU/PLUi courant | constructibilité (U/AU vs A/N) des parcelles non bâties et, en zone U, leur vocation déclarée (`libelong`, `destdomi`) ; critère A/N des bâtiments agricoles exonérés (§3.5) |
 | Occupation du sol | BD TOPO V3 (IGN) : `zone_d_activite_ou_d_interet`, `cimetiere`, `terrain_de_sport`, `equipement_de_transport`, `surface_hydrographique` | WFS, emprise communale | édition courante | contrôle croisé de l'usage du foncier urbain non bâti : espace ouvert, ou sites d'activité et de transport (§3.4) |
 | Prix agricoles | SAFER « Le prix des terres » | barème départemental (config) | édition 2025 (marché 2024) | €/m² du foncier non constructible |
@@ -117,7 +118,7 @@ valeur_bâti       = surface_habitable × coût_hab × dépréciation
 valeur_marché     = €/m² hédonique × surface_habitable          (§3.3)
 ```
 
-`année_construction` provient du DPE pour le logement (§3.2) ;
+`année_construction` provient des Fichiers fonciers pour le logement (§3.2) ;
 `coût_construction_€m2`, `house_cost_eur_m2`, `dep_years`, `dep_floor` sont en
 config par commune (§4) ; `type` est le `type_local` dominant de la parcelle
 (les types autres qu'appartement et maison prennent les ratios de surface des
@@ -169,8 +170,8 @@ aux 25 % du logement car les hangars subissent une obsolescence fonctionnelle
 Sources : `docs/research/nonres-valuation-2025.md` §2–3 et
 `docs/research/nonres_costs_calc.py`.
 
-*Âge des bâtiments non résidentiels.* Le DPE diagnostique des logements : ses
-années et la médiane communale DPE ne datent plus que le logement. Un bâtiment
+*Âge des bâtiments non résidentiels.* Les années des Fichiers fonciers, celles du
+DPE et la médiane communale DPE ne datent que le logement. Un bâtiment
 non résidentiel garde son année BD TOPO s'il en a une ; sinon il est pris à
 **mi-vie** (coefficient (1 + plancher) ÷ 2, soit 0,575 pour un hangar), et non à
 l'âge médian des logements. La règle du bâti entretenu ci-dessous est une règle
@@ -272,15 +273,38 @@ décrivaient surtout. La catégorie fixe la surface de prix (€/m² de maison o
 d'appartement, §3.3) et le groupe publié. La taxe actuelle suit l'usage des
 bâtiments, pas la catégorie (§3.5).
 
-**3.2 Année de construction (ancrage de la dépréciation)** — le
-`date_d_apparition` de BD TOPO est une date de première apparition en base, pas
-une année de construction, et est souvent nulle (100 % à Cahors). On utilise donc
-la tranche `periode_construction` du DPE, mappée à une année médiane de tranche
-(`avant 1948`→1930, `1948-1974`→1961, … `après 2021`→2022), jointe spatialement
-aux parcelles (médiane par parcelle). Les parcelles sans point DPE prennent
-l'**année médiane communale pondérée par les logements** en repli, afin que l'âge
-ne dégénère jamais en « inconnu ». Les deux ne valent que pour le logement ; les
-bâtiments non résidentiels sans année propre sont pris à mi-vie (§3.1).
+**3.2 Année de construction (ancrage de la dépréciation)** — le logement prend
+l'année de construction inscrite dans les Fichiers fonciers, que la BDNB (CSTB,
+Licence Ouverte 2.0) publie par groupe de bâtiments avec les parcelles
+cadastrales qu'il occupe (`ingest.fetch_tax_file_year`). Une parcelle qui porte
+plusieurs groupes prend leur année médiane, pondérée par les logements. On date
+ainsi 91 % de l'emprise des logements dans la commune médiane (de 72 à
+97 %).
+
+Là où les Fichiers fonciers ne donnent pas d'année, surtout pour des dépendances,
+l'ancienne règle s'applique : la tranche `periode_construction` du DPE, ramenée à
+une année médiane (`avant 1948`→1930, `1948-1974`→1961, … `après 2021`→2022) et
+jointe à la parcelle, puis le `date_d_apparition` de BD TOPO (une date de première
+apparition en base, souvent nulle), puis la période médiane des DPE de la commune.
+Tout cela ne vaut que pour le logement ; les bâtiments non résidentiels sans année
+propre sont pris à mi-vie (§3.1).
+
+*Pourquoi la règle a changé (décembre 2026).* Le DPE passait auparavant en premier,
+et peu de points DPE tombent à l'intérieur d'une parcelle : 87 % de l'emprise
+des logements de la commune médiane portaient une seule et même année, la médiane
+de ses DPE. Presque toutes les maisons d'une commune avaient donc le même âge. À
+Guipavas, 93 % des logements étaient datés de 1985 ; selon les Fichiers fonciers,
+le premier dixième est antérieur à 1951 et le dernier postérieur à 2016.
+
+*Vérifications.* Pour les mêmes bâtiments, rapprochés par leur numéro national
+(RNB), Fichiers fonciers et DPE donnent la même tranche dans 85 % des cas à
+Guipavas, 73 % à Cahors et 72 % à Montreuil, avec un écart médian de 0 à 1 an. Par
+rapport au recensement de 2023 (INSEE, résidences principales par période
+d'achèvement : avant 1946, 1946-70, 1971-90, 1991-2005, 2006-20), la commune
+médiane compte 11 % de ses maisons et 13 % de ses appartements dans une autre
+période (16 et 15 communes publiées). Les Fichiers fonciers comptent environ
+10 points de plus de logements d'avant 1946 que le recensement. L'année retenue est
+celle de la construction : une rénovation ultérieure ne la change pas.
 
 **3.3 Valeur de marché** — une hédonique log-linéaire volontairement simple sur
 DVF (`estimate.fit_hedonic` / `market_value`) : médiane cellule×type du log €/m²,
@@ -591,7 +615,7 @@ grandes parcelles et les maisons en zone dense. Les paramètres (la racine carr�
 et d'études françaises sur les ventes de terrains ; aucun n'est estimé sur des
 ventes françaises de biens bâtis. Sensibilité (Lyon, Villeurbanne, Cahors ; calculs de début novembre 2026 au
 taux scindé 4:1, pas encore refaits pour l'impôt sur le seul sol, qui porte la
-maison type à +70 % à Lyon et +67 % à Villeurbanne) :
+maison type à +68 % à Lyon et +64 % à Villeurbanne) :
 - **Élasticité à la densité.** À 0,3 ou 0,7 au lieu de 0,5, la maison type
   passe de +85 à +53 % à Lyon (+69 % en valeur centrale) et de +72 à +39 % à
   Villeurbanne (+55 %).
@@ -1134,8 +1158,8 @@ un immeuble de 200 logements compte 200 fois) et, pour mémoire, la simple
 **médiane par parcelle**. Le site trace le total en barre et le ménage type en
 losange. La médiane par parcelle trompe là où les quartiers modestes mêlent
 beaucoup de petites maisons et quelques grands immeubles : à Villeurbanne, la
-parcelle médiane du quintile le plus pauvre paie +23,4 % et le groupe +1,5 %,
-alors que son ménage type paie −21,8 % (base centrale), car les grands
+parcelle médiane du quintile le plus pauvre paie +23,7 % et le groupe +2,7 %,
+alors que son ménage type paie −23,7 % (base centrale), car les grands
 immeubles, où vivent la plupart de ses ménages, sont les plus gagnants. Les logements viennent de BD TOPO
 (`nombre_de_logements`, réparti entre parcelles au prorata de l'emprise) ; les
 parcelles résidentielles sans décompte sont imputées (maison = 1 ; appartements =
@@ -1158,12 +1182,12 @@ comme des appartements payant trois fois plus, alors qu'en pourcentage
 l'immeuble (+9,6 %) payait deux fois moins que la maison (+20,6 %). Par logement,
 l'écart s'inversait : +34 € en immeuble collectif contre +287 € en maison. Depuis
 l'impôt sur le seul sol, la parcelle médiane d'un immeuble lyonnais paie
-−1 504 € et son logement type −175 €, une maison +833 € et +856 €. Le site affiche le chiffre par logement ; faute de décompte, il présente
+−1 391 € et son logement type −171 €, une maison +803 € et +826 €. Le site affiche le chiffre par logement ; faute de décompte, il présente
 celui d'une catégorie d'immeubles comme « par immeuble ». Le pourcentage du
 graphique reste une médiane par parcelle : les deux chiffres peuvent donc
 différer de signe, car le grand immeuble pèse davantage dans la médiane par
-logement (Sète, appartements en copropriété : +0,1 % par parcelle, −44 €
-par logement). La règle de diffusion est celle des groupes de revenu : au moins
+logement (ainsi à Sète pour les appartements en copropriété, +0,1 % par parcelle et −44 €
+par logement dans les fichiers du 24 décembre 2026). La règle de diffusion est celle des groupes de revenu : au moins
 11 parcelles portant des logements, toutes décomptées, aucune ne réunissant plus
 d'un dixième des logements (`MAX_DWELLING_SHARE`). La limite était de la moitié
 jusqu'en novembre 2026 : une médiane pondérée par les logements tombe sur tout
@@ -1176,7 +1200,7 @@ variation du ménage type en % (`share_dwellings_paying_more_pct`,
 perdants de la page Résultats, à côté de la part des parcelles. Chaque catégorie
 publie aussi sa **variation totale** (`total_change_pct`) : les médianes peuvent
 toutes baisser à produit constant quand une minorité paie beaucoup plus
-(La Rochelle, maisons : −3,2 % en médiane, +18,1 % au total). Le terrain nu, qui
+(La Rochelle, maisons : −3,7 % en médiane, +17,5 % au total). Le terrain nu, qui
 ne paie rien aujourd'hui et n'a donc pas de %, publie son total en euros
 (`total_change_eur`, au millier d'euros). Aucune catégorie ne publie les deux :
 la réforme étant à produit constant, les totaux en euros des catégories d'une
@@ -1200,15 +1224,15 @@ la borne. La règle du bâti entretenu (§3.1) valorise ces immeubles à un âge
 effectif de 30 ans, ce qui ramenait Paris à 83,3 % avec 34,8 % des parcelles
 bâties encore à la borne. Avec les deux termes du résiduel en surface habitable et
 les coûts recalés et la valorisation du non-résidentiel par type (§3.1, §3.4,
-§4), Paris ressort à **75,3 %** avec 3,6 % des parcelles bâties à la borne : sa
+§4), Paris ressort à **75,1 %** avec 3,6 % des parcelles bâties à la borne : sa
 part foncière est mesurée, non fixée par la borne. Aucune commune n'a plus de la
 moitié de ses parcelles bâties au plafond ; Neuilly-sur-Seine en a le plus
-(19,0 %), et le contrôle `land_share_clip` du preflight ne signale aucune
-commune. Lyon est à 60,4 %, la couronne parisienne à 63,8 % et la couronne
-lyonnaise à 54,1 %. Sur les 221 communes modélisées, 34 dépassent 65 % et 9 sont
-sous 40 % : six autour de Brest (de 24,2 % à Guilers à 38,6 % à Guipavas),
-Capinghem 34,2 %, Cahors 38,0 % et Limeil-Brévannes 38,2 %. Chiffres du registre
-d'ingestion du 24 décembre 2026 (`docs/INGESTION_REGISTER.md`) ; la borne n'encadre plus que le résiduel qui fixe le
+(18,7 %), et le contrôle `land_share_clip` du preflight ne signale aucune
+commune. Lyon est à 59,9 %, la couronne parisienne à 62,6 % et la couronne
+lyonnaise à 52,1 %. Sur les 221 communes modélisées, 28 dépassent 65 % et 10 sont
+sous 40 % : Brest (39,4 %) et cinq communes voisines (de 26,0 % à Guilers à 35,2 %
+à Plougastel-Daoulas), Cahors 32,2 %, Givors 34,9 %, Villetaneuse 36,7 % et Dugny
+38,7 %. Chiffres du registre d'ingestion du 25 décembre 2026 (`docs/INGESTION_REGISTER.md`) ; la borne n'encadre plus que le résiduel qui fixe le
 total de terrain de chaque IRIS, et la part d'une parcelle peut la dépasser.
 Le champ `headline.built_at_cap_pct` enregistre la part des parcelles bâties à
 la borne, et le site qualifie la part foncière de « plafonnée » quand elle
@@ -1220,8 +1244,8 @@ la valeur terrains + logements fin 2023, 44 % pour les seuls ménages), non un t
 chaque commune devrait passer. Les communes limitrophes de Paris (elle-même à
 75 %) se situent naturellement entre 65 et 75 %, et le terrain fait 65 à 75 %
 de la valeur dans les quartiers de bureaux de premier rang (revue Gemini). Sur
-les 34 communes au-dessus de 65 %, 30 sont dans la petite couronne
-parisienne (Puteaux 72,0 %, Saint-Cloud 74,2 %, Clichy 72,3 %,
+les 28 communes au-dessus de 65 %, 25 sont dans la petite couronne
+parisienne (Puteaux 71,4 %, Saint-Cloud 73,7 %, Clichy 71,7 %,
 Courbevoie, Pantin…) ; le WARN du registre hors de la
 fourchette invite à regarder, il ne signale pas un échec.
 
@@ -1461,29 +1485,29 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
 
 | | Part déplacée, % du produit | Maisons | 2–4 | 5+ | Commerce | Totaux Q1 / Q5 |
 |---|---|---|---|---|---|---|
-| Grenoble | 40,3 | +68,0 | +22,8 | −31,1 | +23,2 | −49,6 / −1,5 |
-| Annemasse | 36,1 | +100,8 | +11,7 | −34,3 | +14,0 | −23,7 / −13,0 |
-| Villeurbanne | 31,2 | +66,7 | +31,2 | −24,5 | +53,4 | +1,5 / −1,3 |
-| Roubaix | 39,4 | −26,4 | −31,5 | −44,0 | −22,8 | −35,5 / +39,2 |
-| Cahors | 38,7 | +6,0 | −16,1 | −39,6 | −37,5 | — / — |
-| Montreuil | 33,8 | +48,1 | +20,6 | −33,4 | +30,9 | −10,5 / +10,7 |
-| Figeac | 38,3 | −5,2 | −29,1 | −54,8 | −31,7 | — / — |
-| Sète | 33,5 | +37,6 | +0,1 | −37,5 | +33,8 | −21,6 / +3,4 |
-| La Rochelle | 36,3 | −3,2 | −17,4 | −37,4 | −1,4 | −10,6 / +1,2 |
-| Paris | 23,0 | +117,2 | +36,5 | −14,4 | +65,5 | −25,6 / +7,1 |
-| Lyon | 29,2 | +69,7 | +20,2 | −16,6 | +10,4 | −19,5 / +9,2 |
-| Paris extra-muros (petite couronne) | 34,9 | +38,5 | +11,5 | −36,5 | +25,9 | −10,2 / +0,7 |
-| Lyon extra-muros (Métropole hors Lyon) | 37,8 | +39,7 | +0,3 | −39,2 | −27,8 | −4,1 / +1,7 |
-| Lille | 36,3 | −11,2 | −23,4 | −22,4 | −75,7 | −8,1 / +4,6 |
-| Lille et première couronne (19 communes) | 36,9 | +9,1 | −14,8 | −29,1 | −61,4 | −0,5 / +6,9 |
-| Brest | 36,2 | +22,1 | −0,8 | −29,7 | −14,9 | −13,7 / +20,9 |
-| Brest et Brest métropole (8 communes) | 35,1 | +1,2 | −12,6 | −35,3 | −29,1 | −13,7 / +20,9 |
-| Bourg-en-Bresse *(REI 2024)* | 37,3 | +57,4 | +6,9 | −34,4 | +10,4 | +10,0 / +0,1 |
-| Angoulême | 38,3 | +3,0 | −23,7 | −53,4 | +2,6 | −13,1 / +9,8 |
-| Épernay | 39,6 | +36,9 | −3,9 | −45,8 | −21,5 | +7,9 / +19,3 |
-| Marboz *(REI 2024)* | 36,8 | +29,7 | −3,5 | −16,7 | −75,2 | — / — |
-| Gimont | 53,8 | −35,9 | −59,3 | −54,7 | −69,9 | — / — |
-| Équennes-Éramecourt *(8 ventes DVF)* | 37,9 | −17,5 | — | — | — | — / — |
+| Grenoble | 41,1 | +69,0 | +21,1 | −30,4 | +25,2 | −53,9 / +2,1 |
+| Annemasse | 35,9 | +97,8 | +11,7 | −34,8 | +17,2 | −24,3 / −10,7 |
+| Villeurbanne | 31,4 | +64,0 | +28,7 | −23,8 | +53,4 | +2,7 / −0,1 |
+| Roubaix | 40,5 | −17,0 | −29,9 | −50,8 | −12,6 | −29,6 / +30,1 |
+| Cahors | 44,4 | +4,9 | −3,5 | −35,8 | −29,5 | — / — |
+| Montreuil | 33,8 | +47,4 | +19,5 | −33,5 | +30,2 | −10,7 / +11,1 |
+| Figeac | 42,5 | +0,5 | −28,6 | −48,0 | −21,6 | — / — |
+| Sète | 33,1 | +33,5 | +2,1 | −32,0 | +38,6 | −14,3 / +3,3 |
+| La Rochelle | 36,4 | −3,7 | −17,9 | −37,0 | −1,6 | −11,9 / +2,5 |
+| Paris | 23,0 | +117,0 | +36,6 | −14,4 | +65,0 | −25,8 / +7,3 |
+| Lyon | 29,3 | +68,1 | +20,6 | −15,3 | +10,7 | −21,7 / +10,2 |
+| Paris extra-muros (petite couronne) | 35,2 | +41,8 | +13,3 | −36,6 | +26,7 | −12,0 / +1,8 |
+| Lyon extra-muros (Métropole hors Lyon) | 37,9 | +40,3 | −0,2 | −40,0 | −26,4 | −5,5 / +3,3 |
+| Lille | 36,3 | −9,4 | −21,7 | −21,1 | −76,6 | −10,1 / +6,0 |
+| Lille et première couronne (19 communes) | 37,0 | +10,8 | −13,8 | −28,3 | −61,7 | −2,3 / +8,3 |
+| Brest | 38,7 | +6,6 | −6,3 | −22,2 | −11,1 | −12,5 / +26,0 |
+| Brest et Brest métropole (8 communes) | 38,3 | −2,1 | −14,5 | −29,0 | −25,3 | −12,5 / +26,0 |
+| Bourg-en-Bresse *(REI 2024)* | 38,1 | +45,3 | +12,8 | −31,1 | +14,8 | +5,7 / −1,9 |
+| Angoulême | 40,7 | +3,9 | −23,1 | −54,7 | +8,8 | −21,7 / +20,2 |
+| Épernay | 41,3 | +40,1 | −4,6 | −45,3 | −18,0 | −0,7 / +32,7 |
+| Marboz *(REI 2024)* | 43,8 | +47,8 | −11,4 | −9,1 | −70,4 | — / — |
+| Gimont | 62,1 | −51,0 | −67,1 | −63,0 | −70,1 | — / — |
+| Équennes-Éramecourt *(8 ventes DVF)* | 41,1 | −18,3 | — | — | — | — / — |
 
 - **La correction joue dans les deux sens.** La part du terrain nu dans le
   produit baisse là où les ventes de terrains à bâtir le plaçaient au-dessus du
@@ -1496,8 +1520,8 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   17 territoires sur 23 en cas central (19 en variante locale) ; le cinquième
   le plus modeste s'en sort mieux que le plus aisé dans 15 des 17 territoires
   découpés par revenu (Brest compté une seule fois, le découpage de sa métropole
-  étant le sien ; exceptions : Villeurbanne +1,5 % contre −1,3 %, et
-  Bourg-en-Bresse +10,0 % contre +0,1 %). Pour les communes de l'Ain sans
+  étant le sien ; exceptions : Villeurbanne +2,7 % contre −0,1 %, et
+  Bourg-en-Bresse +5,7 % contre −1,9 %). Pour les communes de l'Ain sans
   exercice REI 2025 publié sur OFGL (Bourg-en-Bresse, Marboz), le modèle se
   replie automatiquement sur l'exercice 2024.
 - **Ce que la règle des grands sites a changé (24 décembre 2026).** Guipavas :
@@ -1507,9 +1531,21 @@ Mêmes colonnes que ci-dessus, données publiées depuis :
   −0,8 point pour l'ensemble des maisons et de +5 points pour les commerces.
   L'impôt total des commerces bouge de plus de 50 points dans dix communes et
   change de signe dans 23. Elles ne sont pas nommées : quelques propriétés
-  peuvent y faire l'essentiel de ce total. L'impôt total du cinquième le plus modeste baisse désormais
-  dans 14 territoires sur 17 (13 auparavant) : la couronne lilloise les rejoint
+  peuvent y faire l'essentiel de ce total. L'impôt total du cinquième le plus modeste baissait alors
+  dans 14 territoires sur 17 (13 auparavant) : la couronne lilloise les rejoignait
   (+2,2 → −0,5 %).
+- **Ce que les années de construction ont changé (25 décembre 2026, §3.2).** Dater
+  chaque logement, au lieu de donner un seul âge à la commune, déplace l'impôt entre
+  propriétés plus qu'entre communes : 1,4 % du produit change de payeur dans la
+  commune médiane, mais 16 % à Cahors, 11 % à Brest et 0,1 % à Paris, où les prix
+  élevés plafonnent déjà l'âge à 30 ans. La part du sol baisse de 1,1 point dans la
+  commune médiane (Cahors 38,0 → 32,2 %, Brest 44,6 → 39,4 %, Roubaix
+  41,6 → 45,0 %). L'ensemble des maisons bouge de moins de 5 points dans 185 communes
+  sur 221. L'impôt total du cinquième le plus modeste baisse désormais dans
+  15 territoires sur 17 (12 en variante locale) : Épernay les rejoint
+  (+7,9 → −0,7 %), de si peu que des coûts de construction plus bas de 20 %
+  inverseraient le signe (+5,8 %). À Guilers et à Bohars, 14 et 18 % des parcelles bâties sont à la
+  borne basse de 15 % pour le sol, contre 20 et 25 % auparavant.
 - **Ce qui a le plus bougé en novembre :** le cinquième le plus aisé de Grenoble (−9,0 →
   −0,4 %) et de La Rochelle (−3,5 → −0,6 %) ; la PR #85 fait bouger les
   maisons des villes pavillonnaires et de la couronne lyonnaise (Cahors
@@ -1713,14 +1749,14 @@ ces règles à l'export et sur chaque fichier publié (test CI).
 - **Part foncière descendante** — terrain total ÷ valeur immobilière bâtie totale
   doit avoisiner le patrimoine national de l'INSEE (44–51 % de terrain fin 2023). Cahors
   atteignait ~53 % après la correction d'année de construction par DPE (contre
-  85 % dégénéré auparavant — voir §6) et se situe à 38,0 % avec la valorisation
+  85 % dégénéré auparavant — voir §6) et se situe à 32,2 % avec la valorisation
   du non-résidentiel par type. La fourchette 40–65 % est un repère
   métropolitain, non un test par commune (§3.7).
 - **Cohérence de signe** — le foncier agricole/naturel, hors de la réforme, ne
   porte rien du prélèvement (il en portait 1,1 % à Cahors avant son exclusion) ; le foncier constructible sous-utilisé paie
   *davantage* (l'incitation LVT) ; le gradient de revenu de Montreuil est
   progressif (totaux de groupe, base centrale : quintile le plus pauvre
-  −10,5 %, le plus aisé +10,7 %).
+  −10,7 %, le plus aisé +11,1 %).
 - **Répartition de la taxe actuelle** — la reconstitution industrielle (WC75 ÷
   taux 2020), appliquée à toutes les communes de France, donne 5,7 % de la base
   TFPB, exactement le chiffre de la Cour des comptes ; la ligne industrielle de
@@ -1742,8 +1778,8 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
      22 % pour la Cour des comptes). La variante publiée est locale : la part
      des entreprises qu'implique la taxe d'habitation de 2017 (§3.5). Elle
      dépasse le cas central dans les villes, et les ménages y paient donc plus :
-     le premier quintile parisien passe de −25,6 à −15,5 %, le lyonnais de −19,5
-     à −9,3 %, et les cotisations commerciales de Paris de +65,5 % à +12,0 %
+     le premier quintile parisien passe de −25,8 à −15,7 %, le lyonnais de −21,7
+     à −11,7 %, et les cotisations commerciales de Paris de +65,0 % à +12,1 %
      (variation médiane ; §3.7). Les nouvelles cotisations sont identiques dans
      les deux cas ; seul le point de départ bouge. Le sous-comptage n'est pas
      uniforme : il est plus fort là où beaucoup de locaux sont vacants ou
@@ -1816,14 +1852,17 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    - **Foncier non bâti.** Le foncier non bâti **n'utilise pas** le résiduel :
      le message clé (le sous-utilisé paie plus) est indépendant de la qualité
      des données bâti.
-3. **Année de construction.** Issue du DPE (logements *résidentiels*
-   diagnostiqués → biais de sélection) ; le repli médian communal s'applique au
-   logement non diagnostiqué. Les bâtiments non résidentiels sans année BD TOPO
-   sont pris à mi-vie, hypothèse neutre et non mesure (le jeu DPE tertiaire n'a
-   pas été examiné). Tranche→année par
-   point médian (atténué pour l'ancien d'avant 1948, qui touche le plancher de
-   dépréciation). Nette amélioration sur la base dégénérée antérieure, mais
-   généralisation à documenter.
+3. **Année de construction.** Le logement prend l'année des Fichiers fonciers, une
+   par groupe de bâtiments : les ailes d'un même ensemble construites à des
+   décennies d'écart partagent une année. Ces fichiers comptent environ 10 points
+   de plus de logements d'avant 1946 que le recensement (§3.2) et ignorent les
+   rénovations, que la règle du bâti entretenu ne couvre que là où les prix sont
+   élevés. Le logement non daté se replie sur le DPE et la médiane communale. Les
+   bâtiments non résidentiels sans année BD TOPO sont pris à mi-vie, hypothèse
+   neutre et non mesure. Les prix de vente au m² ne dépendent pas non plus de
+   l'âge : logements anciens et récents d'un quartier ont le même prix. Là où le
+   récent se vend plus cher, les secteurs récents où les ventes sont rares
+   reçoivent trop peu de valeur de sol, et les secteurs anciens trop.
 4. **Coûts de construction et base de surface.** Les coûts de Paris, de la petite
    couronne, des territoires lyonnais et des dix territoires ajoutés en décembre
    2026 sont calés, avec des fourchettes
@@ -1848,7 +1887,7 @@ Classées par impact sur les résultats publiés (catégorie/quintile).
    bâti entre parcelles disparaît. Avant la règle du bâti entretenu, c'était le cas
    de Paris (95,5 % à la borne), de Lyon et de 53 autres communes. Aucune commune
    n'a désormais plus de la moitié de ses parcelles bâties à une borne ;
-   Neuilly-sur-Seine en a le plus au plafond (19,0 %), Paris 3,6 % (§3.7). Le
+   Neuilly-sur-Seine en a le plus au plafond (18,7 %), Paris 3,6 % (§3.7). Le
    contrôle `land_share_clip` du preflight le signale. Le plafond d'âge effectif (30 ans) et
    la rampe (q 1,2–2,5) sont des choix raisonnés ; publier une sensibilité sur ces
    paramètres reste à faire (THEORY.md).
@@ -2050,7 +2089,7 @@ Chaque compromis lié aux données ouvertes correspond à un champ précis des
 Fichiers fonciers (CEREMA/DGFiP) qui le résoudrait : le proxy de VLC (surface
 plancher calée sur les parts REI par groupe, avec un facteur professionnel
 national) → la VLC réelle par parcelle ; les surfaces bâti estimées → les surfaces déclarées
-par local ; l'année de construction inférée par DPE → l'année exacte ;
+par local ; l'année de construction par groupe de bâtiments → par local ;
 l'appariement spatial bâtiment↔parcelle → les liens MAJIC natifs ; l'absence de
 typologie de propriétaires / vacance / exonérations → ces champs directement. Le
 pilote va jusqu'ici sur données ouvertes ; l'*acte d'engagement* transforme chaque
@@ -2073,7 +2112,7 @@ Communes : `villeurbanne`, `roubaix`, `cahors`, `figeac`, `montreuil`,
 `grenoble`, `annemasse`, `sete`, `larochelle`, `paris`, `lyon` (et chaque commune
 des couronnes, par clé ASCII, p. ex. `boulogne-billancourt`). Options :
 `--layers` (strates REI), `--baseline floor` (taxe actuelle à la seule surface
-plancher, sensibilité d'avant le calage), `--no-dpe` (année BD TOPO seule, pour la comparaison de
+plancher, sensibilité d'avant le calage), `--no-tax-year` (logement daté par les DPE et la médiane communale, comme avant décembre 2026), `--no-dpe` (sans les DPE, pour la comparaison de
 dépréciation), `--no-report` (CSV seul), `--cache-dir` (réutilise les
 téléchargements ; reprise possible). Territoires :
 

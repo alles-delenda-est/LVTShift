@@ -26,8 +26,8 @@ describe("socialTotalSentence", () => {
 describe("categoryNotes on published payloads", () => {
   it("Paris: social housing total rises, so the note says « hausse »", () => {
     const notes = categoryNotes(publishedCategories(loadCommune("paris").by_category));
-    expect(notes.social?.totalSentence).toMatch(/en hausse de 1,7/);
-    expect(notes.industrial?.median).toBe(`−87,5${NBSP}%`);
+    expect(notes.social?.totalSentence).toMatch(/en hausse de 1,6/);
+    expect(notes.industrial?.median).toBe(`−87,4${NBSP}%`);
     expect(notes.collective).not.toBeNull();
   });
   it("Cahors: no published social housing category, so no social note", () => {
@@ -38,7 +38,7 @@ describe("categoryNotes on published payloads", () => {
   it("Grenoble: industrial median rises; the note gives the local figure", () => {
     const notes = categoryNotes(publishedCategories(loadCommune("grenoble").by_category));
     expect(notes.industrial?.median).toMatch(/^\+/);
-    expect(notes.social?.totalSentence).toMatch(/en baisse de 25,0/);
+    expect(notes.social?.totalSentence).toMatch(/en baisse de 29,8/);
   });
   it("no rows, no notes", () => {
     expect(hasCategoryNotes(categoryNotes([]))).toBe(false);

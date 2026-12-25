@@ -121,6 +121,7 @@ def test_get_cache_roundtrip(monkeypatch, tmp_path):
     hits = []
 
     class Resp:
+        status, headers = 200, {}
         def __enter__(self):
             return self
 

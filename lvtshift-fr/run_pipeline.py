@@ -168,7 +168,8 @@ def run(parcels: pd.DataFrame, buildings: pd.DataFrame, dvf: pd.DataFrame,
         baseline_split: dict | None = None,
         site_value: dict | None = None,
         social_summary: dict | None = None,
-        unbuilt_replaced: dict | None = None) -> pd.DataFrame:
+        unbuilt_replaced: dict | None = None,
+        building_years: str = "certificates") -> pd.DataFrame:
     """parcels: idpar, parcel_area_m2, cell, type_local, category_fr
        buildings / dvf / iris_income: see estimate.py docstrings.
        cfg: CommuneConfig for the commune being modelled (construction cost,
@@ -186,6 +187,9 @@ def run(parcels: pd.DataFrame, buildings: pd.DataFrame, dvf: pd.DataFrame,
        social_summary: commune-level counts from social_housing.parcel_social,
        recorded in the households meta (parcels then carry social_share,
        hlm_tax_factor and landlord_key).
+       building_years: where housing's construction years come from, recorded
+       for the export: "tax_files" (BDNB first, ingest.fetch_tax_file_year) or
+       "certificates" (DPE and the commune median only).
        unbuilt_replaced: the tax on non-agricultural unbuilt land that the
        reform replaces (ingest.fetch_rei_unbuilt_replaced): its "amount" joins
        the revenue held constant and is shared, as today's tax, over the
@@ -347,7 +351,7 @@ def run(parcels: pd.DataFrame, buildings: pd.DataFrame, dvf: pd.DataFrame,
           f"€{commune_tfpb_produit:,.0f} + unbuilt replaced €{unbuilt_total:,.0f})")
 
     _write_households(p, buildings, out_dir, name, land_method(cfg, site_value),
-                      social_summary)
+                      social_summary, building_years)
     _write_baseline(p, baseline, out_dir, name)
     if make_report:
         _write_report(out, out_dir, cfg)
@@ -539,7 +543,8 @@ def land_method(cfg, site_value: dict | None = None) -> dict:
 
 def _write_households(p: pd.DataFrame, buildings: pd.DataFrame, out_dir: str,
                       name: str, land: dict | None = None,
-                      social: dict | None = None) -> None:
+                      social: dict | None = None,
+                      building_years: str = "certificates") -> None:
     """Sidecar to the standard export (whose 16 columns are fixed upstream):
     same rows in the same order, with new_tax repeated so a reader can check
     the alignment. Local only — output/ is git-ignored and never published.
@@ -592,6 +597,7 @@ def _write_households(p: pd.DataFrame, buildings: pd.DataFrame, out_dir: str,
             "rows": int(len(side))}
     if land is not None:            # how built land was valued (export provenance)
         meta["land_value"] = land
+    meta["building_years"] = building_years
     if social is not None:          # commune-level social housing counts
         meta["social_housing"] = social
     (Path(out_dir) / f"{name}.households.meta.json").write_text(
