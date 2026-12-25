@@ -1596,12 +1596,14 @@ groupes le reconstituerait. Une tranche de part du bâti est aussi fusionnée
 lorsqu'une parcelle porte plus d'un dixième de sa valeur, de sa variation ou de
 son impôt, aujourd'hui ou après la réforme, et la tranche des parcelles sans
 bâtiment lorsque le total des terrains nus est masqué, car les deux réunissent
-presque les mêmes parcelles (décembre 2026). Un groupe resté trop petit (quintile de revenu,
+presque les mêmes parcelles : elle doit alors en compter au moins 11 autres
+(décembre 2026). Un groupe resté trop petit (quintile de revenu,
 « Autres », très petite commune) garde son effectif mais aucune de ses valeurs ; un quintile où un seul immeuble porte plus
 d'un dixième des logements, ou qui compte moins de 11 parcelles portant des
 logements, ne publie pas ses chiffres par ménage. Les valeurs en
 euros des tranches sont arrondies au millier. `assert_aggregate_only` vérifie
-ces règles à l'export et sur chaque fichier publié (test CI).
+ces règles à l'export et sur chaque fichier publié (test CI), sauf celles du
+dixième, qui demandent les parcelles et ne s'appliquent qu'à l'export.
 
 ## 4. Paramètres et hypothèses clés
 

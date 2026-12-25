@@ -551,15 +551,43 @@ def test_withheld_vacant_total_hides_the_vacant_band():
     assert "vacant" not in bands and bands["vacant+lt10"] == 80
 
 
+@pytest.mark.parametrize("lt10", [0, 1, 10, 11])
+def test_a_merge_with_a_near_empty_band_hides_nothing(lt10):
+    # with few parcels in the next band, "vacant+lt10" is the vacant band renamed
+    df = _band_df()
+    v = df.index[df["taxable_improvement_value"] == 0.0]
+    df.loc[v[-1], "current_tax"] = 4.5   # 10.3 % of the category, 8 % once merged
+    df = df.drop(df.index[df["taxable_improvement_value"] == 5.0][lt10:])
+    bands = _bands(df)
+    first = "vacant+lt10" if lt10 == 11 else "vacant+lt10+r10_25"
+    assert bands[first] == (51 if lt10 == 11 else 80 + lt10)
+    ew._check_small_groups({"by_category": ew.build_by_category(df),
+                            "by_improvement_ratio": ew.build_buckets(df)})
+
+
 def test_guard_refuses_the_vacant_band_beside_a_withheld_total():
     cat = {"category": "Vacant Land", "parcels": 53, "total_change_pct": None,
            "total_change_eur": None}
     band = {"bucket": "vacant", "parcels": 55, "value_eur": 1000.0}
-    bad = {"by_category": [cat], "by_improvement_ratio": [band]}
-    with pytest.raises(AssertionError, match="vacant band"):
+    rest = {"bucket": "ge50", "parcels": 100, "value_eur": 1000.0}
+    bad = {"by_category": [cat], "by_improvement_ratio": [band, rest]}
+    with pytest.raises(AssertionError, match="withheld vacant-land total"):
         ew._check_small_groups(bad)
-    ew._check_small_groups({**bad, "by_improvement_ratio": [{**band, "bucket": "vacant+lt10"}]})
+    renamed = {**band, "bucket": "vacant+lt10", "parcels": 63}      # 10 others
+    with pytest.raises(AssertionError, match="withheld vacant-land total"):
+        ew._check_small_groups({**bad, "by_improvement_ratio": [renamed, rest]})
+    ew._check_small_groups({**bad, "by_improvement_ratio": [{**renamed, "parcels": 64}, rest]})
+    ew._check_small_groups({**bad, "by_improvement_ratio": [band]})   # the whole commune
     ew._check_small_groups({**bad, "by_category": [{**cat, "total_change_eur": 5000.0}]})
+
+
+@pytest.mark.parametrize("names", [
+    ["Vacant"], ["vacant+r10_25"], ["lt10+vacant"], ["vacant+vacant"], ["vacant", "vacant+lt10"], [""],
+])
+def test_guard_refuses_a_relabelled_band(names):
+    rows = [{"bucket": b, "parcels": 100, "value_eur": 1000.0} for b in names]
+    with pytest.raises(AssertionError, match="known bands"):
+        ew._check_small_groups({"by_improvement_ratio": rows})
 
 
 def test_small_group_guard():

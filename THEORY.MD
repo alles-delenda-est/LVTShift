@@ -115,7 +115,8 @@ both, giving ranges where they differ.
   must be re-read whenever the model's scope changes, not only when counts move.
 - A disclosure rule must hold for every artefact, not just the payloads: a
   folded commune's figures turned up in a reviewer's reply copied into the
-  research folder, and in a test fixture.
+  research folder, and in a test fixture. The building-share table, in the data
+  files but on no page, had the size rule and not the one-tenth rule.
 
 ## Open Questions
 
