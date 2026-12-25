@@ -218,13 +218,55 @@ def classify_and_price_land(cfg, parcels, buildings, tab, deflator=None,
     return parcels
 
 
+def date_housing(buildings, tax_year):
+    """Housing takes the tax-file construction year of its parcel where there is
+    one and keeps its year otherwise; other building types are left alone."""
+    housing = estimate.building_type(buildings).eq("residential")
+    year = buildings["idpar"].map(tax_year.set_index("idpar")["year_built_tax"])
+    dated = housing & year.notna()
+    out = buildings.copy()
+    out["year_built"] = year.where(dated, buildings["year_built"])
+    fl = buildings["footprint_m2"]
+    return out, float(fl[dated].sum() / fl[housing].sum()) if housing.any() else 0.0
+
+
+def housing_years(cfg, parcels, buildings, use_dpe=True, use_tax_year=True):
+    """Date the housing -> (buildings, source): "tax_files" once the tax files'
+    years are applied, else "certificates". The run publishes that source."""
+    # Construction year of housing: the tax files' year (BDNB), below. Where it is
+    # missing: the DPE construction era of the parcel, then BD TOPO's
+    # date_d_apparition (unreliable, often null), then the commune's DPE median.
+    # DPE diagnoses dwellings, so its years date housing only; other building
+    # types keep their BD TOPO year or are taken at mid-life (improvement_value).
+    if use_dpe:
+        dpe_year, dpe_median = ingest.fetch_dpe_parcel_year(cfg, parcels)
+        housing = estimate.building_type(buildings).eq("residential")
+        if len(dpe_year):
+            buildings = buildings.merge(dpe_year, on="idpar", how="left")
+            buildings["year_built"] = buildings["year_built_dpe"].where(
+                housing, np.nan).fillna(buildings["year_built"])
+            buildings = buildings.drop(columns=["year_built_dpe"])
+        # data-driven fallback for parcels with no DPE and no BD TOPO year,
+        # so depreciation never degenerates to the all-NaN -> zero-building case
+        if dpe_median is not None:
+            buildings["year_built"] = buildings["year_built"].mask(
+                housing & buildings["year_built"].isna(), dpe_median)
+    if use_tax_year:
+        buildings, dated = date_housing(
+            buildings, ingest.fetch_tax_file_year(cfg, parcels))
+        print(f"  [{cfg.name}] housing footprint dated by the tax files: {dated:.1%}")
+        return buildings, "tax_files"
+    return buildings, "certificates"
+
+
 def prepare(cfg, layers, use_dpe=True, use_exemptions=True, deflator=None,
-            use_social=True, use_bdtopo_land_use=True):
+            use_social=True, use_bdtopo_land_use=True, use_tax_year=True):
     """Fetch + shape all inputs for one commune. `deflator` (see
     estimate.deflator_factors) brings terrain-à-bâtir prices to reference-year €.
     use_social: model social housing's exemptions today and its landlord
     category (social_housing.py); the commune-level counts are returned in
-    parcels.attrs["social_housing"].
+    parcels.attrs["social_housing"], the source of housing's years in
+    parcels.attrs["building_years"].
     use_bdtopo_land_use: cross-check the use of building-less urban land
     against BD TOPO's land cover (land_use.py); False reads the plan alone."""
     parcels = ingest.fetch_parcels(cfg)
@@ -247,24 +289,7 @@ def prepare(cfg, layers, use_dpe=True, use_exemptions=True, deflator=None,
                   f"({100 * fl[rural].sum() / fl.sum():.1f}% of all)")
         buildings = buildings[~rural].reset_index(drop=True)
 
-    # Construction year: BD TOPO's date_d_apparition is unreliable/often null,
-    # so anchor depreciation on the DPE construction era per parcel where present
-    # (fallback: BD TOPO year, then median-age imputation in improvement_value).
-    # DPE diagnoses dwellings, so its years date housing only; other building
-    # types keep their BD TOPO year or are taken at mid-life (improvement_value).
-    if use_dpe:
-        dpe_year, dpe_median = ingest.fetch_dpe_parcel_year(cfg, parcels)
-        housing = estimate.building_type(buildings).eq("residential")
-        if len(dpe_year):
-            buildings = buildings.merge(dpe_year, on="idpar", how="left")
-            buildings["year_built"] = buildings["year_built_dpe"].where(
-                housing, np.nan).fillna(buildings["year_built"])
-            buildings = buildings.drop(columns=["year_built_dpe"])
-        # data-driven fallback for parcels with no DPE and no BD TOPO year,
-        # so depreciation never degenerates to the all-NaN -> zero-building case
-        if dpe_median is not None:
-            buildings["year_built"] = buildings["year_built"].mask(
-                housing & buildings["year_built"].isna(), dpe_median)
+    buildings, years_source = housing_years(cfg, parcels, buildings, use_dpe, use_tax_year)
 
     # Parcels: official area (fallback to geometry), centroid -> grid cell
     pg = ingest.parcels_to_gdf(parcels)
@@ -333,6 +358,7 @@ def prepare(cfg, layers, use_dpe=True, use_exemptions=True, deflator=None,
           f"sales, {parcels['cell'].nunique()} grid cells")
     print("  land_type:", parcels["land_type"].value_counts().to_dict())
     parcels.attrs["social_housing"] = social_summary
+    parcels.attrs["building_years"] = years_source
     return parcels, buildings, sales, tfpb, iris_income
 
 
@@ -349,6 +375,9 @@ def main():
     ap.add_argument("--no-dpe", action="store_true",
                     help="don't anchor construction year on DPE (BD TOPO only) "
                          "— for the depreciation side-by-side")
+    ap.add_argument("--no-tax-year", action="store_true",
+                    help="don't date housing from the tax files (BDNB); DPE and the "
+                         "commune median only (before/after comparison)")
     ap.add_argument("--no-exemptions", action="store_true",
                     help="don't flag exempt public property (before/after comparison)")
     ap.add_argument("--no-social-housing", action="store_true",
@@ -400,7 +429,8 @@ def main():
         cfg, tuple(args.layers), use_dpe=not args.no_dpe,
         use_exemptions=not args.no_exemptions, deflator=deflator,
         use_social=not args.no_social_housing,
-        use_bdtopo_land_use=not args.no_bdtopo_land_use)
+        use_bdtopo_land_use=not args.no_bdtopo_land_use,
+        use_tax_year=not args.no_tax_year)
     social_summary = parcels.attrs.get("social_housing")
 
     split = None
@@ -429,7 +459,8 @@ def main():
     out = rp.run(parcels, buildings, sales, tfpb, iris_income=iris_income,
                  out_dir=args.out_dir, make_report=not args.no_report, cfg=cfg,
                  deflator=deflator, baseline_split=split, site_value=site_value,
-                 social_summary=social_summary, unbuilt_replaced=unbuilt)
+                 social_summary=social_summary, unbuilt_replaced=unbuilt,
+                 building_years=parcels.attrs["building_years"])
 
     print("\n--- sanity checks -------------------------------------")
     print(f"rows exported: {len(out)}")

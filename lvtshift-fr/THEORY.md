@@ -39,7 +39,8 @@ The pipeline is a value-decomposition chain, and the decisive discipline is that
   cost, VAT excluded for businesses (warehouse 0.25, retail box 0.47, office
   0.83). Housing depreciation is market-conditional: where IRIS prices far exceed
   rebuild cost, effective age is capped at 30 years (maintained stock);
-  construction eras come from DPE, which dates dwellings only. Other buildings
+  housing ages come from the tax files (BDNB), one year per building group; before
+  December 2026 nine tenths of housing carried its commune's median year. Other buildings
   have their own lives (sheds 40 years) and, undated, sit at mid-life.
 - **land value** = classify-then-price, then **site value** for built land. The
   residual (market − building) sets each IRIS's land total only; within the
@@ -292,11 +293,11 @@ band, so error propagates visibly rather than silently.
   probably a sample effect (bespoke Rhône houses vs outer-IdF catalogue houses).
   The ten territories added in December 2026 follow the same method; Grenoble,
   Annemasse, Roubaix, Cahors, Figeac, Sète and La Rochelle keep single pilot costs.
-- **The 40–65 % band is a metro-wide reference, not a per-commune test.** 34
+- **The 40–65 % band is a metro-wide reference, not a per-commune test.** 28
   communes now sit above it, nearly all contiguous to Paris (itself 75 %), where
-  Gemini judges 65–75 % normal; 9 are below, six of them in the Brest métropole
-  (sourced costs of December 2026). Neuilly (78 %) and
-  Fleurieu-sur-Saône (71 %) remain the ones to check.
+  Gemini judges 65–75 % normal; 10 are below, six of them in the Brest métropole
+  (sourced costs of December 2026). Neuilly (78 %) remains the one to check;
+  dating each home brought Fleurieu-sur-Saône from 71 to 61 %.
 - **Maintained-stock parameters are judgement calls** (30-year cap, 1.2–2.5 ramp),
   informed by the literature but not estimated; a DPE condition signal would ground
   effective age in the building rather than the neighbourhood price.
@@ -306,5 +307,6 @@ band, so error propagates visibly rather than silently.
 - **Income data limits.** Filosofi 2021 is the last vintage, IRIS income exists only
   for communes of 5 000+ inhabitants, and small communes cannot form five quintiles,
   so no income chart is published for them.
-- **DPE selection bias.** DPE covers diagnosed residential dwellings, for both the
-  construction-era anchor and the habitable-area measurement.
+- **Age data.** Tax-file years ignore renovation and hold about 10 points more
+  pre-1946 housing than the census. DPE, which covers diagnosed dwellings only, still
+  underlies the habitable-area measurement.

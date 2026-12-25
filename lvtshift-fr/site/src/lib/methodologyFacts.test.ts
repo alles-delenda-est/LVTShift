@@ -17,7 +17,7 @@ const payloads = index.map((c) => loadCommune(c.commune_key));
 describe("methodology facts on the published data", () => {
   it("counts the communes outside the land-share band", () => {
     expect(outsideLandShareBand(panelLandShares(index, loadCommune).values())).toEqual({
-      above: 34, below: 9, of: 221,
+      above: 28, below: 10, of: 221,
     });
   });
 
@@ -63,8 +63,8 @@ describe("methodology facts on the published data", () => {
   });
 
   it("reads the poorest fifth in Paris and Lyon", () => {
-    expect(poorestTotals(loadCommune("paris"))).toEqual({ central: -25.6, local: -15.5 });
-    expect(poorestTotals(loadCommune("lyon"))).toEqual({ central: -19.5, local: -9.3 });
+    expect(poorestTotals(loadCommune("paris"))).toEqual({ central: -25.8, local: -15.7 });
+    expect(poorestTotals(loadCommune("lyon"))).toEqual({ central: -21.7, local: -11.7 });
   });
 
   it("dates the two Ain communes by the tax year actually used", () => {

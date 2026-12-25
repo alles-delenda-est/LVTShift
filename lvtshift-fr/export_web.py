@@ -1343,6 +1343,28 @@ def _territory_tax_year(present: list, out_dir: str):
 UNBUILT_KEYS = {"replaced", "amount_eur", "non_agricultural_share", "garden_share"}
 
 
+BUILDING_YEARS = ("tax_files", "certificates")
+
+
+def load_building_years(commune_key: str, out_dir: str = "output") -> str:
+    """Where the run took housing's construction years from (households sidecar
+    meta): the tax files, or the energy certificates and the commune median
+    alone (every run from before the field existed)."""
+    from config import COMMUNES
+    path = Path(out_dir) / f"{_slug(COMMUNES[commune_key])}.households.meta.json"
+    rec = json.loads(path.read_text("utf-8")) if path.exists() else {}
+    src = rec.get("building_years", "certificates") if isinstance(rec, dict) else None
+    if src not in BUILDING_YEARS:
+        raise ValueError(f"{path}: unknown building_years {src!r}")
+    return src
+
+
+def _territory_building_years(present: list, out_dir: str) -> str:
+    """The members' common source of construction years, else "mixed"."""
+    srcs = {load_building_years(k, out_dir) for k in present}
+    return srcs.pop() if len(srcs) == 1 else "mixed"
+
+
 def load_unbuilt(commune_key: str, out_dir: str = "output") -> dict:
     """The unbuilt-land tax the run replaced (baseline sidecar): whether the
     TFPNB and TAFNB on non-agricultural unbuilt land joined the levy, the
@@ -1449,6 +1471,7 @@ def build_commune_payload(commune_key: str, out_dir: str = "output") -> dict:
             "current_tax_baseline": baseline,
             "unbuilt_tax": load_unbuilt(commune_key, out_dir),
             "land_value": load_land_method(commune_key, out_dir),
+            "building_years": load_building_years(commune_key, out_dir),
             "social_housing": social_provenance(
                 [load_social_counts(commune_key, out_dir)], df, by_category),
             "land_share_bounds": list(cfg.land_share_bounds),
@@ -1625,6 +1648,7 @@ def build_territory_payload(territory_key: str, out_dir: str = "output") -> dict
             "current_tax_baseline": tb,
             "unbuilt_tax": _territory_unbuilt(present, out_dir),
             "land_value": _territory_land_method(present, out_dir),
+            "building_years": _territory_building_years(present, out_dir),
             "social_housing": social_provenance(
                 [load_social_counts(k, out_dir) for k in present], df, by_category),
             "exempt_public_parcels": df.attrs.get("exempt_parcels", 0),

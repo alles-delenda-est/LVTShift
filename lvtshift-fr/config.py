@@ -217,14 +217,23 @@ DATA_SOURCES = {
     # development land vs agricultural/natural land). Queried by commune bbox.
     "gpu_zone_urba_layer": "wfs_du:zone_urba",
 
+    # BDNB (CSTB, Licence Ouverte 2.0): construction year of each building group
+    # from the tax files (fichiers fonciers), linked to cadastral parcels. One
+    # archive per department; ingest reads two of its tables by HTTP ranges, not
+    # the whole file (0.2-1.4 GB). The release is pinned so runs are repeatable.
+    "bdnb_departement_zip": (
+        "https://open-data.s3.fr-par.scw.cloud/bdnb_millesime_2026-02-b/"
+        "millesime_2026-02-b_dep{dep}/open_data_millesime_2026-02-b_dep{dep}_csv.zip"
+    ),
+
     # DPE logements existants (ADEME, depuis juillet 2021): data-fair API,
     # filter by code_insee_ban. We use `periode_construction` (era band) +
     # `_geopoint` to anchor depreciation per parcel — far better than BD TOPO's
     # date_d_apparition, which is the database first-appearance date (often
     # null: 100 % of Cahors buildings) not a true construction year.
     # Caveat: residential only, and covers diagnosed dwellings (sale/rental/
-    # renovation), so it under-covers never-traded and non-residential stock —
-    # used where present, with a documented fallback.
+    # renovation), so it under-covers never-traded and non-residential stock.
+    # Second choice, for housing the BDNB does not date.
     "dpe_lines": (
         "https://data.ademe.fr/data-fair/api/v1/datasets/"
         "meg-83tjwtg8dyz4vv7h1dqe/lines"

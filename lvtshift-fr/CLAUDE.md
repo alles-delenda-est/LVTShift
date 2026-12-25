@@ -13,7 +13,8 @@ shift of the taxe foncière onto land value. Read `THEORY.md` first to orient.
 
 ```
 config.py        communes, construction costs, land benchmarks, data endpoints
-ingest.py        all fetchers: cadastre, DVF, BD TOPO buildings, DPE year,
+ingest.py        all fetchers: cadastre, DVF, BD TOPO buildings,
+                 construction years (BDNB tax files, else DPE),
                  GPU zoning, terrain-à-bâtir comparables, REI (OFGL), IRIS, Filosofi
 estimate.py      improvement value, hedonic market value, classify-then-price
                  land value, current-tax baseline

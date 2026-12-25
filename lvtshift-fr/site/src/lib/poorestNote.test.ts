@@ -7,12 +7,12 @@ describe("poorestNote", () => {
   it("reads Villeurbanne's published figures", () => {
     const n = poorestNote(loadCommune("villeurbanne"));
     expect(n).not.toBeNull();
-    expect(n!.q1Total).toBe(1.5);
-    expect(n!.q5Total).toBe(-1.3);
+    expect(n!.q1Total).toBe(2.7);
+    expect(n!.q5Total).toBe(-0.1);
     expect(n!.q1Household).toBeLessThan(0);
     expect(n!.housesTotal).toBeGreaterThan(100);
     expect(n!.q1Income).toBeLessThan(n!.q5Income);
-    expect(n!.q1Band).toEqual([0.5, 2.2]);   // above zero: the heading can say "plus"
+    expect(n!.q1Band).toEqual([2.2, 3]);   // above zero: the heading can say "plus"
   });
 
   it("stays silent elsewhere, or once the poorest no longer fare worse", () => {

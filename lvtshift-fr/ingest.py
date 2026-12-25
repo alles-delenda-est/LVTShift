@@ -21,6 +21,7 @@ import urllib.parse
 import http.client
 import urllib.request
 import zipfile
+import zlib
 from pathlib import Path
 
 import pandas as pd
@@ -74,12 +75,27 @@ def _get(url: str, timeout: int = 180, retries: int = 5) -> bytes:
         if cache.exists():
             return cache.read_bytes()
     print(f"  GET {url[:120]}{'...' if len(url) > 120 else ''}")
-    req = urllib.request.Request(url, headers={"User-Agent": "lvtshift-fr/0.1"})
+    body = _download(url, timeout, retries)[0]
+    if cache is not None and _cacheable(body):
+        _store(cache, body)
+    return body
+
+
+def _download(url: str, timeout: int = 180, retries: int = 5,
+              headers: dict | None = None, method: str = "GET",
+              max_bytes: int | None = None) -> tuple:
+    """(body, status, headers) of one request, with exponential-backoff retries.
+    With max_bytes, at most one byte more is read: enough to see it is too long."""
+    req = urllib.request.Request(url, method=method, headers={
+        "User-Agent": "lvtshift-fr/0.1", **(headers or {})})
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                body = r.read()
-            break
+                body = r.read() if max_bytes is None else r.read(max_bytes + 1)
+                if max_bytes is not None and len(body) <= max_bytes and r.length:
+                    # a limited read does not itself signal a cut-off transfer
+                    raise http.client.IncompleteRead(body, r.length)
+                return body, r.status, r.headers
         except urllib.error.HTTPError as e:
             if e.code not in _RETRY_HTTP or attempt == retries:
                 raise
@@ -90,15 +106,78 @@ def _get(url: str, timeout: int = 180, retries: int = 5) -> bytes:
         wait = 2 ** attempt * 5
         print(f"  [retry {attempt + 1}/{retries} in {wait}s] {url[:80]}")
         time.sleep(wait)
-    if cache is not None and _cacheable(body):
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        # per-process temp name: parallel batch workers may fetch the same URL
-        tmp = cache.with_suffix(f".{os.getpid()}.part")
-        tmp.write_bytes(body)
-        try:
-            tmp.replace(cache)   # atomic: a crashed run never leaves a torn file
-        except OSError:          # Windows: another worker holds the file open
-            tmp.unlink(missing_ok=True)
+
+
+def _store(cache: Path, body: bytes) -> None:
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    # per-process temp name: parallel batch workers may fetch the same URL
+    tmp = cache.with_suffix(f".{os.getpid()}.part")
+    tmp.write_bytes(body)
+    try:
+        tmp.replace(cache)   # atomic: a crashed run never leaves a torn file
+    except OSError:          # Windows: another worker holds the file open
+        tmp.unlink(missing_ok=True)
+
+
+class _RemoteFile(io.RawIOBase):
+    """Read-only, seekable view of a remote file through HTTP range requests,
+    so zipfile can read one member of a large archive without downloading it."""
+
+    def __init__(self, url: str):
+        self.url, self.pos = url, 0
+        size = _download(url, method="HEAD")[2].get("Content-Length")
+        if size is None:
+            raise RuntimeError(f"no file size given for {url[:80]}")
+        self.size = int(size)
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, offset, whence=io.SEEK_SET):
+        self.pos = {io.SEEK_SET: 0, io.SEEK_CUR: self.pos,
+                    io.SEEK_END: self.size}[whence] + offset
+        return self.pos
+
+    def readinto(self, buf):
+        if self.pos >= self.size or not len(buf):
+            return 0
+        end = min(self.pos + len(buf), self.size) - 1
+        data, status, _ = _download(
+            self.url, headers={"Range": f"bytes={self.pos}-{end}"},
+            max_bytes=end - self.pos + 1)
+        # a server that ignores Range answers 200 with the whole (large) file
+        if status != 206 or len(data) != end - self.pos + 1:
+            raise RuntimeError(f"range request not honoured by {self.url[:80]}")
+        buf[:len(data)] = data
+        self.pos += len(data)
+        return len(data)
+
+
+# The largest member read is about 70 MB (Nord): refuse anything far beyond that.
+_MAX_MEMBER_BYTES = 500_000_000
+
+
+def _get_zip_member(url: str, member: str) -> bytes:
+    """One member of a remote zip, cached like a download of its own. zipfile
+    checks the member's CRC, so a truncated read raises instead of returning."""
+    cache = None
+    if CACHE_DIR:
+        cache = Path(CACHE_DIR) / hashlib.sha256(f"{url}#{member}".encode()).hexdigest()
+        if cache.exists():
+            return cache.read_bytes()
+    print(f"  GET {url.rsplit('/', 1)[-1]} # {member}")
+    with zipfile.ZipFile(io.BufferedReader(_RemoteFile(url), 4 << 20)) as z:
+        if z.getinfo(member).file_size > _MAX_MEMBER_BYTES:
+            raise RuntimeError(f"{member} is unexpectedly large")
+        body = z.read(member)
+    if cache is not None and body:
+        _store(cache, body)
     return body
 
 
@@ -399,6 +478,60 @@ def _per_code(fn, cfg, parcels: pd.DataFrame) -> pd.DataFrame:
         print(f"  [{cfg.name}] no parcels for data codes {sorted(missing)}")
     return pd.concat([fn(_sub_cfg(cfg, c), groups[c]) for c in codes if c in groups],
                      ignore_index=True)
+
+
+def fetch_tax_file_year(cfg, parcels: pd.DataFrame) -> pd.DataFrame:
+    """Construction year of each parcel's housing, from the tax files -> idpar,
+    year_built_tax.
+
+    The BDNB (CSTB) publishes, per building group, the construction year held in
+    the fichiers fonciers and the cadastral parcels the group stands on. It dates
+    over 99 % of residential groups, where the energy certificates (DPE) reach
+    about one built parcel in ten. A parcel with several groups takes their
+    median year, each weighted by its dwellings.
+
+    Only housing groups count (a residential use, or at least one dwelling).
+    Raises IngestUnavailable if the archive cannot be read or no parcel matches:
+    a silent fallback would publish a commune under another rule than the rest.
+    """
+    url = SRC["bdnb_departement_zip"].format(dep=cfg.departement.lower())
+    try:
+        year, link = (_get_zip_member(url, f"csv/{t}.csv") for t in (
+            "batiment_groupe_ffo_bat", "rel_batiment_groupe_parcelle"))
+        year = pd.read_csv(io.BytesIO(year), sep=";", usecols=[
+            "batiment_groupe_id", "annee_construction", "usage_niveau_1_txt", "nb_log"])
+        link = pd.read_csv(io.BytesIO(link), sep=";", dtype=str,
+                           usecols=["batiment_groupe_id", "parcelle_id"])
+    except (OSError, RuntimeError, KeyError, ValueError, zipfile.BadZipFile,
+            zlib.error, http.client.HTTPException) as exc:   # ValueError: a column has moved
+        raise IngestUnavailable("BDNB construction years",
+                                f"department {cfg.departement}: {exc}") from exc
+    link = link[link["parcelle_id"].isin(parcels["idpar"])]
+    out = tax_file_year_per_parcel(link.merge(year, on="batiment_groupe_id"))
+    if out.empty:
+        raise IngestUnavailable("BDNB construction years",
+                                f"no dated housing on the parcels of {cfg.name}")
+    print(f"  [{cfg.name}] BDNB: tax-file construction year on {len(out)} parcels "
+          f"(median {out['year_built_tax'].median():.0f})")
+    return out
+
+
+def tax_file_year_per_parcel(groups: pd.DataFrame) -> pd.DataFrame:
+    """Dwelling-weighted median construction year per parcel -> idpar,
+    year_built_tax. `groups`: one row per building group and parcel, columns
+    parcelle_id, annee_construction, usage_niveau_1_txt, nb_log."""
+    g = groups.copy()
+    g["year"] = pd.to_numeric(g["annee_construction"], errors="coerce")
+    g["n"] = pd.to_numeric(g["nb_log"], errors="coerce").fillna(0)
+    housing = g["usage_niveau_1_txt"].fillna("").str.startswith("Résidentiel") | g["n"].gt(0)
+    # outside this range the field holds a typing error, not a year
+    g = g[housing & g["year"].between(1000, 2100)]
+    g = g.assign(n=g["n"].clip(lower=1)).sort_values(["parcelle_id", "year"])
+    cum = g.groupby("parcelle_id")["n"].cumsum()
+    total = g.groupby("parcelle_id")["n"].transform("sum")
+    first = g[cum >= total / 2].drop_duplicates("parcelle_id")
+    return (first[["parcelle_id", "year"]].reset_index(drop=True)
+            .rename(columns={"parcelle_id": "idpar", "year": "year_built_tax"}))
 
 
 # DPE construction-period band -> representative build year (band midpoint).

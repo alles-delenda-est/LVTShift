@@ -157,6 +157,9 @@ export interface Commune {
        *  their whole area ("rate"), or were shared with it ("pooled", older runs) */
       large_sites?: "rate" | "pooled";
     };
+    /** where housing's construction years come from: the tax files (BDNB), or
+     *  energy certificates and a commune median (older runs) */
+    building_years?: "tax_files" | "certificates" | "mixed";
     /** the tax on non-agricultural unbuilt land (TFPNB, TAFNB) that the reform
      *  replaces: whether the run counted it, the amount, the non-agricultural
      *  share of the commune's TFPNB (communes only) and the part shared over
