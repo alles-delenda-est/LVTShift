@@ -821,8 +821,10 @@ today's tax falls by 23 % (65 of them pay nothing today), the other parcels
 making up the difference, and the category pays about 14 % less in total under
 the land-only reform (payloads of December 2026; −4.2 % in the 4:1 run of
 4 November): dense
-estates gain from a land tax even once their exemptions end. The Social Housing
-category is shown in 17 of the 23 published territories; in Cahors, Figeac,
+estates gain from a land tax even once their exemptions end. The total hides a
+wide spread: more than six social parcels in ten pay more, the median one about
+half as much again, while the large estates that weigh most in the total pay
+less. The Social Housing category is shown in 17 of the 23 published territories; in Cahors, Figeac,
 Brest, Marboz and Gimont it joins "Other" under the disclosure rules, and the
 model finds none in Équennes-Éramecourt. Taking social estates out of the
 household figures makes the poorest fifth's total less favourable where they
