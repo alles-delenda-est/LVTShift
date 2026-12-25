@@ -818,8 +818,9 @@ abated, against a national estimate of 20–25 % exempt (`legal_report.md` §6.2
 Montreuil: 23.7 % of 18,755 exempt and 41.8 % abated; Villeurbanne: 25.3 % of
 21,711 exempt and 21.2 % abated. In Montreuil the social parcels' share of
 today's tax falls by 23 % (65 of them pay nothing today), the other parcels
-making up the difference, and the category pays −4.2 % in total under the
-reform: dense
+making up the difference, and the category pays about 14 % less in total under
+the land-only reform (payloads of December 2026; −4.2 % in the 4:1 run of
+4 November): dense
 estates gain from a land tax even once their exemptions end. The Social Housing
 category is shown in 17 of the 23 published territories; in Cahors, Figeac,
 Brest, Marboz and Gimont it joins "Other" under the disclosure rules, and the
